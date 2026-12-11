@@ -1,0 +1,533 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+//! File transfers on this PC (docs/protocol/files.md): sending what the
+//! user picks or drops, opening what arrived, and a Windows notification
+//! when files from a phone are saved.
+
+use crate::i18n::tr;
+use std::path::{Path, PathBuf};
+
+use nectarlink_core::{DeviceId, Direction, Error, NodeEvent, Transfer, TransferState};
+
+use crate::{
+    bridge::app::{describe, show_message},
+    core_host,
+    platform::toast::{self, Toast},
+};
+
+/// The toast "device" for received-file notifications; their key is the
+/// saved file's path (or `req:<id>` for a pending incoming transfer request).
+pub const TOAST_GROUP: &str = "files";
+/// The "Open" toast action.
+pub const ACTION_OPEN: &str = "open";
+/// The "Show in folder" toast action.
+pub const ACTION_SHOW: &str = "show";
+/// The "Accept" toast action for an incoming LocalSend transfer request.
+pub const ACTION_ACCEPT: &str = "accept";
+/// The "Decline" toast action for an incoming LocalSend transfer request.
+pub const ACTION_DECLINE: &str = "decline";
+
+/// What a transfer is called: its file or folder's name, or how many.
+pub fn title(t: &Transfer) -> String {
+    match t.names.as_slice() {
+        [one] => one.clone(),
+        names if names.len() == t.files => tr!("Transfers", "%1 files", names.len()),
+        names => tr!("Transfers", "%1 items", names.len()),
+    }
+}
+
+/// Sends files and folders to a device; the transfer list shows how it goes.
+pub fn send(device: DeviceId, paths: Vec<PathBuf>) {
+    send_with_mode(device, paths, Arrival::Save, None);
+}
+
+/// Like [`send`], and once they're on their way to a device that's online,
+/// shows `sent`: what to do on the phone (apps to install, #762).
+pub fn send_saying(device: DeviceId, paths: Vec<PathBuf>, sent: String) {
+    send_with_mode(device, paths, Arrival::Save, Some(sent));
+}
+
+/// Hands off a document to a device and asks the receiver to open it with its
+/// default app once it arrives.
+pub fn send_handoff(device: DeviceId, paths: Vec<PathBuf>) {
+    send_with_mode(device, paths, Arrival::Open, None);
+}
+
+/// Sends the drop to the phone's system share chooser when it arrives.
+#[cfg(windows)]
+pub fn send_share(device: DeviceId, paths: Vec<PathBuf>) {
+    send_with_mode(device, paths, Arrival::Share, None);
+}
+
+enum Arrival {
+    Save,
+    Open,
+    #[cfg(windows)]
+    Share,
+}
+
+fn send_with_mode(device: DeviceId, paths: Vec<PathBuf>, arrival: Arrival, sent: Option<String>) {
+    let Some(node) = core_host::node() else { return };
+    core_host::spawn(async move {
+        let files = match tokio::task::spawn_blocking(move || nectarlink_core::outgoing_paths(&paths)).await {
+            Ok(Ok(files)) if !files.is_empty() => files,
+            Ok(Ok(_)) => return show_message(tr!("Transfers", "There's nothing to send in there.")),
+            Ok(Err(Error::TooLarge)) => {
+                return show_message(tr!("Transfers", "That's too many files to send at once."));
+            }
+            Ok(Err(e)) => return show_message(describe(&e)),
+            Err(_) => return,
+        };
+        let res = match arrival {
+            Arrival::Save => node.send_files(device, files).await,
+            Arrival::Open => node.send_handoff_files(device, files).await,
+            #[cfg(windows)]
+            Arrival::Share => node.send_share_files(device, files).await,
+        };
+        match res {
+            Ok(transfer_id) => {
+                let queued = crate::bridge::app::show_offline_queued_toast(device, Some(transfer_id));
+                if let Some(sent) = sent.filter(|_| !queued) {
+                    show_message(sent);
+                }
+            }
+            Err(Error::Denied) => show_message(tr!("Transfers", "Files are turned off for that device.")),
+            Err(e) => show_message(describe(&e)),
+        }
+    });
+}
+
+/// Accepts an incoming transfer waiting in `TransferState::Requested`.
+pub fn accept(id: &str) {
+    if let Some(node) = core_host::node() {
+        node.accept_transfer(id);
+    }
+}
+
+pub fn cancel(id: &str) {
+    if let Some(node) = core_host::node() {
+        node.cancel_transfer(id);
+        let _ = node.cancel_queue_item(id);
+    }
+}
+
+/// Cancels a single queued outgoing item by ID.
+pub fn cancel_queue_item(id: &str) {
+    let id_owned = id.trim();
+    if id_owned.is_empty() {
+        return;
+    }
+    cancel(id_owned);
+}
+
+/// Cancels all active (`Waiting` / `Sending`) queued items for `device` (or all paired devices when `None`).
+pub fn cancel_all_queued(device: Option<DeviceId>) {
+    if let Some(node) = core_host::node() {
+        let _ = node.cancel_all_queue_items(device);
+    }
+}
+
+/// Retries a failed or expired queue item by ID.
+pub fn retry_queue_item(id: &str) {
+    let Some(node) = core_host::node() else { return };
+    let id_trimmed = id.trim();
+    if id_trimmed.is_empty() {
+        return;
+    }
+    if let Err(e) = node.retry_queue_item(id_trimmed) {
+        show_message(describe(&e));
+    }
+}
+
+/// Clears all failed and expired items from the send queue (for `device`, or all peers when `None`).
+pub fn clear_finished_queue(device: Option<DeviceId>) {
+    if let Some(node) = core_host::node() {
+        let _ = node.clear_finished_queue(device);
+    }
+}
+
+/// How a file or folder picker went, from QML's `PickerOpener` (#1328):
+/// `opened`, `fallback` (Qt's own picker, after Windows' didn't show),
+/// `reopened` (one Qt still counted as open was closed first) or `failed`.
+/// Each goes to the log; a picker that never opened is also said in a toast.
+pub fn picker_shown(what: &str, outcome: &str) {
+    // Only names QML passes reach the log, whatever it's given.
+    let what: String = what.chars().filter(|c| c.is_ascii_alphanumeric() || *c == '_').take(32).collect();
+    match outcome {
+        "opened" => tracing::info!(what, "opened the file picker"),
+        "fallback" => tracing::warn!(what, "the system's file picker didn't show; opened Qt's"),
+        "reopened" => tracing::warn!(what, "a file picker was still counted as open; opened it again"),
+        _ => tracing::warn!(what, outcome, "the file picker didn't open"),
+    }
+    if let Some(message) = picker_problem(outcome) {
+        show_message(message);
+    }
+}
+
+/// What the person is told after a picker `outcome`: only when none opened.
+fn picker_problem(outcome: &str) -> Option<String> {
+    match outcome {
+        "opened" | "fallback" | "reopened" => None,
+        _ => Some(tr!(
+            "Transfers",
+            "The file picker didn't open. You can drag files onto this window instead."
+        )),
+    }
+}
+
+/// Serializes the current `send_queue` into `(json, waiting_count, has_failed_or_expired)`.
+pub fn send_queue_snapshot() -> (String, i32, bool) {
+    use nectarlink_core::{QueueKind, QueueStatus};
+
+    core_host::host().hub.read(|s| {
+        let mut waiting_count: i32 = 0;
+        let mut has_failed_or_expired = false;
+        let mut arr = Vec::with_capacity(s.send_queue.len());
+
+        for item in &s.send_queue {
+            let (status_str, reason) = match &item.status {
+                QueueStatus::Waiting => {
+                    waiting_count = waiting_count.saturating_add(1);
+                    ("waiting", "")
+                }
+                QueueStatus::Sending => {
+                    waiting_count = waiting_count.saturating_add(1);
+                    ("sending", "")
+                }
+                QueueStatus::Failed { error } => {
+                    has_failed_or_expired = true;
+                    ("failed", error.as_str())
+                }
+                QueueStatus::Expired { error } => {
+                    has_failed_or_expired = true;
+                    ("expired", error.as_str())
+                }
+            };
+            let icon = match item.kind {
+                QueueKind::Folder => "folder",
+                QueueKind::Files | QueueKind::HandoffDocument | QueueKind::Recording => "file",
+                QueueKind::Clipboard | QueueKind::ClipboardImage => "clipboard",
+                QueueKind::Link => "link",
+                QueueKind::TaskNotify => "task",
+                QueueKind::CameraRequest => "camera",
+            };
+            let device_name = s.name_of(&item.peer).filter(|n| !n.trim().is_empty()).unwrap_or_else(|| {
+                if item.peer_name.trim().is_empty() {
+                    tr!("App", "your phone")
+                } else {
+                    item.peer_name.clone()
+                }
+            });
+            let progress = if item.bytes_total == 0 {
+                0.0
+            } else {
+                (item.bytes_done as f64 / item.bytes_total as f64).clamp(0.0, 1.0)
+            };
+            // A sending item whose transfer has its own row in Transfers;
+            // Home shows that row and leaves this one out of the queue.
+            let live = s.transfers.iter().any(|t| t.transfer.id == item.id);
+            let over_bluetooth = s
+                .devices
+                .iter()
+                .find(|d| d.id == item.peer)
+                .is_some_and(|d| waits_on_bluetooth(item.kind, &d.link));
+            arr.push(serde_json::json!({
+                "id": item.id,
+                "deviceId": item.peer.to_string(),
+                "deviceName": device_name,
+                "kind": item.kind.as_str(),
+                "icon": icon,
+                "title": item.title,
+                "subtitle": item.detail,
+                "status": status_str,
+                "reason": reason,
+                "totalBytes": item.bytes_total,
+                "doneBytes": item.bytes_done,
+                "progress": progress,
+                "filesTotal": item.files_total,
+                "filesDone": item.files_done,
+                "createdAt": item.created_at,
+                "expiresAt": item.expires_at,
+                "attempts": item.attempts,
+                "live": live,
+                "overBluetooth": over_bluetooth,
+            }));
+        }
+
+        let json = serde_json::Value::Array(arr).to_string();
+        (json, waiting_count, has_failed_or_expired)
+    })
+}
+
+/// Whether a queued item is held only because the device is reached over
+/// Bluetooth, which carries light messages (clipboard text, links, tasks)
+/// but no files, pictures or camera: those wait for Wi-Fi or a cable.
+fn waits_on_bluetooth(kind: nectarlink_core::QueueKind, link: &nectarlink_core::LinkState) -> bool {
+    use nectarlink_core::QueueKind;
+    let heavy = !matches!(kind, QueueKind::Clipboard | QueueKind::Link | QueueKind::TaskNotify);
+    heavy
+        && matches!(
+            link,
+            nectarlink_core::LinkState::Online { path: nectarlink_core::ConnectionPath::Bluetooth, .. }
+        )
+}
+
+/// Pauses an active transfer (`Waiting` or `Running`).
+pub fn pause(id: &str) {
+    if let Some(node) = core_host::node() {
+        node.pause_transfer(id);
+    }
+}
+
+/// Resumes a paused transfer (`TransferState::Paused`).
+pub fn resume(id: &str) {
+    if let Some(node) = core_host::node() {
+        node.resume_transfer(id);
+    }
+}
+
+/// Opens a received file with its app (or a folder in File Explorer).
+pub fn open(path: &Path) {
+    if path.to_str().is_some_and(|s| s.starts_with("req:")) {
+        crate::bridge::app::request_activation();
+        return;
+    }
+    #[cfg(windows)]
+    if let Err(e) = std::process::Command::new("explorer").arg(native_windows_path(path)).spawn() {
+        tracing::warn!(error = %e, "can't open a received file");
+    }
+    #[cfg(target_os = "macos")]
+    if let Err(e) = std::process::Command::new("open").arg(path).spawn() {
+        tracing::warn!(error = %e, "can't open a received file");
+    }
+    #[cfg(target_os = "linux")]
+    if let Err(e) = crate::platform::shell::open_file(path) {
+        tracing::warn!(error = %e, "can't open a received file");
+    }
+}
+
+/// Shows a received file or folder in File Explorer, selected.
+pub fn show_in_folder(path: &Path) {
+    if path.to_str().is_some_and(|s| s.starts_with("req:")) {
+        crate::bridge::app::request_activation();
+        return;
+    }
+    #[cfg(windows)]
+    {
+        use std::os::windows::process::CommandExt;
+        // raw_arg: a normal argument with a space in it gets quoted whole, and
+        // Explorer then ignores it and opens Documents.
+        if let Err(e) = std::process::Command::new("explorer").raw_arg(explorer_select_arg(path)).spawn() {
+            tracing::warn!(error = %e, "can't show a received file");
+        }
+    }
+    #[cfg(target_os = "macos")]
+    if let Err(e) = std::process::Command::new("open").arg("-R").arg(path).spawn() {
+        tracing::warn!(error = %e, "can't show a received file");
+    }
+    #[cfg(target_os = "linux")]
+    if let Err(e) = crate::platform::shell::select_in_explorer(path) {
+        tracing::warn!(error = %e, "can't show a received file");
+    }
+}
+
+/// Most files selected at once by [`show_files_in_folder`]; a bigger batch
+/// still opens its folder with this many picked out.
+const MAX_SHOWN_FILES: usize = 200;
+
+/// Shows copied files in their destination folder, selecting them where the
+/// platform allows it (`SHOpenFolderAndSelectItems` on Windows, `open -R` on
+/// macOS, `FileManager1.ShowItems` on Linux), or just opens `folder` when
+/// none of them is there any more (#1342). Runs off the calling thread.
+pub fn show_files_in_folder(folder: &Path, files: &[PathBuf]) {
+    let folder = folder.to_path_buf();
+    let files = files.to_vec();
+    let _ = std::thread::Builder::new().name("show-files".into()).spawn(move || {
+        let existing: Vec<&Path> =
+            files.iter().map(PathBuf::as_path).filter(|p| p.exists()).take(MAX_SHOWN_FILES).collect();
+        // Files a failed placement left elsewhere: show where they are.
+        let target = match existing.first().and_then(|first| first.parent()) {
+            Some(parent) if existing.iter().all(|p| p.parent() == Some(parent)) => parent.to_path_buf(),
+            Some(_) => return show_in_folder(existing[0]),
+            None => folder,
+        };
+        if !target.exists() {
+            return;
+        }
+        if let Err(e) = crate::platform::shell::select_in_folder(&target, &existing) {
+            tracing::warn!(error = %e, "can't show copied files");
+        }
+    });
+}
+
+/// Converts forward slashes in `path` to Windows backslashes (Explorer opens
+/// Desktop when given `/`).
+#[cfg(windows)]
+fn native_windows_path(path: &Path) -> std::ffi::OsString {
+    use std::os::windows::ffi::{OsStrExt, OsStringExt};
+    let native: Vec<u16> = path
+        .as_os_str()
+        .encode_wide()
+        .map(|c| if c == u16::from(b'/') { u16::from(b'\\') } else { c })
+        .collect();
+    std::ffi::OsString::from_wide(&native)
+}
+
+/// What Explorer needs to select `path`: `/select,"C:\folder\file"`, with the
+/// quotes around the path only and backslashes (with `/` it opens the Desktop).
+#[cfg(windows)]
+fn explorer_select_arg(path: &Path) -> std::ffi::OsString {
+    let mut arg = std::ffi::OsString::from("/select,\"");
+    arg.push(native_windows_path(path));
+    arg.push("\"");
+    arg
+}
+
+#[cfg(all(test, windows))]
+mod select_tests {
+    use super::*;
+
+    #[test]
+    fn only_the_path_is_quoted() {
+        let arg = explorer_select_arg(Path::new(r"C:\Users\me\My Files\final deck.pptx"));
+        assert_eq!(arg, r#"/select,"C:\Users\me\My Files\final deck.pptx""#);
+    }
+
+    #[test]
+    fn forward_slashes_become_backslashes() {
+        let arg = explorer_select_arg(Path::new("C:/Users/me/Downloads/a.rar"));
+        assert_eq!(arg, r#"/select,"C:\Users\me\Downloads\a.rar""#);
+        assert_eq!(
+            native_windows_path(Path::new("C:/Users/me/Downloads/a.rar")),
+            r"C:\Users\me\Downloads\a.rar"
+        );
+    }
+}
+
+/// A Windows notification when files from a phone or LocalSend peer are requested or saved.
+pub fn on_event(event: &NodeEvent) {
+    let NodeEvent::Transfer(t) = event else { return };
+    // Photos the user asked to open or copy say nothing about being saved.
+    if t.direction != Direction::Incoming || crate::photos::handles(&t.id) || crate::photo_backup::claims(t) {
+        return;
+    }
+    if t.state == TransferState::Requested {
+        let device = core_host::host()
+            .hub
+            .read(|s| s.name_of(&t.device))
+            .or_else(|| {
+                core_host::node()
+                    .and_then(|n| n.localsend_peers().into_iter().find(|p| p.id == t.device).map(|p| p.alias))
+            })
+            .unwrap_or_else(|| tr!("Transfers", "Nearby device"));
+        toast::show(Toast {
+            device: TOAST_GROUP.into(),
+            key: format!("req:{}", t.id),
+            title: tr!("Transfers", "%1 wants to send %2", device, title(t)),
+            body: tr!(
+                "Transfers",
+                "Accept in NectarLink to save to %1",
+                core_host::folder_label(&core_host::downloads_dir())
+            ),
+            attribution: "LocalSend".into(),
+            icon: None,
+            image: None,
+            actions: vec![
+                (ACTION_ACCEPT.into(), tr!("Transfers", "Accept")),
+                (ACTION_DECLINE.into(), tr!("Transfers", "Decline")),
+            ],
+            reply: None,
+            silent: false,
+            progress: None,
+            call: false,
+        });
+        return;
+    }
+    let TransferState::Done { saved } = &t.state else { return };
+    if t.recording {
+        return crate::recordings::on_done(t.clone());
+    }
+    let Some(first) = saved.first() else { return };
+    if saved.len() <= 10 {
+        let _ = crate::clipboard::copy_received_files_to_clipboard(saved);
+    }
+    let auto_open = t.open_on_arrival
+        && crate::settings::open_shared_files()
+        && saved.len() == 1
+        && first.is_file()
+        && first.file_name().and_then(|n| n.to_str()).is_some_and(nectarlink_core::is_safe_handoff_document);
+    if auto_open {
+        open(first);
+    }
+    let device = core_host::host()
+        .hub
+        .read(|s| s.name_of(&t.device))
+        .or_else(|| {
+            core_host::node()
+                .and_then(|n| n.localsend_peers().into_iter().find(|p| p.id == t.device).map(|p| p.alias))
+        })
+        .unwrap_or_else(|| tr!("App", "your phone"));
+    let title = title(t);
+    // Where these files went, which may not be where files go now.
+    let folder = core_host::folder_label(first.parent().unwrap_or(first));
+    if core_host::take_passed_over_notice() {
+        show_message(tr!(
+            "Transfers",
+            "The folder chosen for received files isn't available, so they're saved in %1. Check Settings › Files & Sync.",
+            folder
+        ));
+    }
+    toast::show(Toast {
+        device: TOAST_GROUP.into(),
+        key: first.to_string_lossy().into_owned(),
+        title,
+        body: if auto_open {
+            tr!("Transfers", "From %1, opened from %2", device, folder)
+        } else {
+            tr!("Transfers", "From %1, saved in %2", device, folder)
+        },
+        attribution: "NectarLink".into(),
+        icon: None,
+        image: None,
+        actions: vec![
+            (ACTION_OPEN.into(), tr!("Transfers", "Open")),
+            (ACTION_SHOW.into(), tr!("Transfers", "Show in folder")),
+        ],
+        reply: None,
+        silent: false,
+        progress: None,
+        call: false,
+    });
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn only_a_picker_that_never_opened_is_told() {
+        for shown in ["opened", "fallback", "reopened"] {
+            assert_eq!(picker_problem(shown), None, "{shown}");
+        }
+        for not_shown in ["failed", "", "anything else"] {
+            let said = picker_problem(not_shown).expect("told");
+            assert!(said.contains("didn't open") && said.contains("drag files"), "{said}");
+        }
+    }
+
+    #[test]
+    fn only_heavy_items_over_bluetooth_wait_for_wifi_or_a_cable() {
+        use nectarlink_core::{ConnectionPath, LinkState, QueueKind};
+        let on = |path| LinkState::Online { path, rtt_ms: 40 };
+        let bt = on(ConnectionPath::Bluetooth);
+        for kind in [QueueKind::ClipboardImage, QueueKind::Files, QueueKind::Folder, QueueKind::CameraRequest]
+        {
+            assert!(waits_on_bluetooth(kind, &bt), "{kind:?}");
+            assert!(!waits_on_bluetooth(kind, &on(ConnectionPath::Lan)), "{kind:?} over Wi-Fi");
+            assert!(!waits_on_bluetooth(kind, &LinkState::Offline { last_seen: None }), "{kind:?} offline");
+            assert!(!waits_on_bluetooth(kind, &LinkState::Connecting), "{kind:?} connecting");
+        }
+        for light in [QueueKind::Clipboard, QueueKind::Link, QueueKind::TaskNotify] {
+            assert!(!waits_on_bluetooth(light, &bt), "{light:?} goes over Bluetooth");
+        }
+    }
+}

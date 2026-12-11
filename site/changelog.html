@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Changelog — Cloud Link</title>
+  <meta name="description" content="Histórico de versões, melhorias de privacidade e atualizações do Cloud Link para Windows e Android." />
+  <link rel="icon" type="image/png" href="icon.png" />
+  <style>
+    :root {
+      --bg: #09090b;
+      --surface: #111113;
+      --hairline: rgba(255, 255, 255, 0.08);
+      --hairline-strong: rgba(255, 255, 255, 0.14);
+      --text-primary: #f4f4f5;
+      --text-secondary: #a1a1aa;
+      --text-muted: #71717a;
+      --accent: #38bdf8;
+      --status-lan: #34d399;
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+      --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { color-scheme: dark; }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+
+    .container { max-width: 820px; margin: 0 auto; padding: 0 24px; }
+
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(9, 9, 11, 0.78);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid var(--hairline);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 56px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 0.95rem; }
+    .brand img { width: 24px; height: 24px; border-radius: 6px; }
+    .nav-links { display: flex; gap: 20px; font-size: 0.875rem; color: var(--text-secondary); }
+    .nav-links a:hover, .nav-links a.active { color: var(--text-primary); }
+
+    .page-head { padding: 56px 0 32px; }
+    .page-head h1 { font-size: 2rem; font-weight: 600; letter-spacing: -0.025em; margin-bottom: 8px; }
+    .page-head p { color: var(--text-secondary); font-size: 0.96rem; }
+
+    .release {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+    .release-header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; padding-bottom: 16px; margin-bottom: 20px;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .version-row { display: flex; align-items: center; gap: 10px; }
+    .version-tag { font-size: 1.1rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .sig-status {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-secondary);
+    }
+    .sig-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--status-lan); }
+    .date { font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+
+    .group { margin-top: 16px; }
+    .group:first-of-type { margin-top: 0; }
+    .group h2 { font-size: 0.875rem; font-weight: 500; color: var(--text-primary); margin-bottom: 8px; }
+    .group ul { list-style: none; display: grid; gap: 6px; }
+    .group li { position: relative; padding-left: 16px; color: var(--text-secondary); font-size: 0.9rem; }
+    .group li::before { content: "–"; position: absolute; left: 0; color: var(--text-muted); }
+    code { font-family: var(--font-mono); font-size: 0.82rem; color: var(--text-primary); background: rgba(255,255,255,0.06); padding: 1px 5px; border-radius: 4px; }
+
+    .ext-link {
+      display: inline-block; margin-top: 16px;
+      font-size: 0.85rem; font-weight: 500; color: var(--accent);
+    }
+    .ext-link:hover { text-decoration: underline; }
+
+    footer {
+      border-top: 1px solid var(--hairline);
+      padding: 32px 0; margin-top: 48px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px;
+      font-size: 0.85rem; color: var(--text-muted);
+    }
+    footer a:hover { color: var(--text-primary); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="index.html" class="brand">
+        <img src="icon.png" alt="Cloud Link" />
+        <span>Cloud Link</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Início</a>
+        <a href="changelog.html" class="active">Changelog</a>
+        <a href="https://github.com/hebergutenberg/cloud-link/releases" target="_blank" rel="noopener">Releases</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-head">
+      <h1>Changelog</h1>
+      <p>Histórico de versões, ajustes de privacidade e atualizações do Cloud Link.</p>
+    </div>
+
+    <div id="dynamic-releases"></div>
+
+    <article class="release">
+      <div class="release-header">
+        <div class="version-row">
+          <span class="version-tag">v1.0.0 — Lançamento inicial</span>
+          <span class="sig-status"><span class="sig-dot" aria-hidden="true"></span>Atual</span>
+        </div>
+        <span class="date">2026-12-11</span>
+      </div>
+
+      <div class="group">
+        <h2>Identidade e idioma</h2>
+        <ul>
+          <li>Lançamento da versão própria Cloud Link para Windows e Android</li>
+          <li>Português do Brasil (<code>pt-BR</code>) definido como idioma padrão no Desktop e no Android</li>
+          <li>Nova logo e ícones gerados para Desktop e Android (<code>mdpi</code> a <code>xxxhdpi</code>)</li>
+          <li>Novo identificador de pacote Android: <code>com.hebergutenberg.cloudlink</code></li>
+        </ul>
+      </div>
+
+      <div class="group">
+        <h2>Privacidade e atualizações</h2>
+        <ul>
+          <li>Removida qualquer associação com domínios e servidores externos de terceiros</li>
+          <li>Desativados relatórios externos de crash e contagem diária anônima (<code>DAILY_COUNT_DEFAULT = false</code>)</li>
+          <li>Auto-updater apontado exclusivamente para <code>hebergutenberg/cloud-link</code> com chave própria (<code>cloudlink-2026</code>)</li>
+        </ul>
+      </div>
+    </article>
+
+    <footer>
+      <span>Cloud Link · Criado por Heber Freitas — PriceDEV · GPL-3.0 / MPL-2.0</span>
+      <a href="index.html">Voltar para o início</a>
+    </footer>
+  </main>
+
+  <script>
+    (async () => {
+      try {
+        const res = await fetch('https://api.github.com/repos/hebergutenberg/cloud-link/releases?per_page=10');
+        if (!res.ok) return;
+        const list = await res.json();
+        if (!Array.isArray(list) || list.length === 0) return;
+        const container = document.getElementById('dynamic-releases');
+        container.innerHTML = list.map((rel, idx) => {
+          const date = rel.published_at ? new Date(rel.published_at).toISOString().slice(0, 10) : '';
+          const badge = idx === 0 ? '<span class="sig-status"><span class="sig-dot" aria-hidden="true"></span>Mais recente</span>' : '';
+          const body = (rel.body || 'Nova versão publicada no GitHub Releases.')
+            .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+            .replace(/\n/g, '<br>');
+          return `
+            <article class="release">
+              <div class="release-header">
+                <div class="version-row">
+                  <span class="version-tag">${rel.name || rel.tag_name}</span>
+                  ${badge}
+                </div>
+                <span class="date">${date}</span>
+              </div>
+              <div style="color:var(--text-secondary);font-size:0.9rem;">${body}</div>
+              <a class="ext-link" href="${rel.html_url}" target="_blank" rel="noopener">Ver arquivos e download no GitHub →</a>
+            </article>`;
+        }).join('');
+      } catch (_) {}
+    })();
+  </script>
+</body>
+</html>

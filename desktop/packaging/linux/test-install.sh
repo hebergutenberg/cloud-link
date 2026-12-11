@@ -1,0 +1,139 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Tests install.sh and the package scripts without building the app: makes
+# the .deb, .rpm and tarball around a stand-in program (/bin/true), then has
+# install.sh install and remove them in clean containers, as root on Ubuntu
+# 24.04, Fedora 40 and Arch, and as a user without sudo.
+#
+# Needs dpkg-deb, rpmbuild, readelf, Qt lrelease, Python 3 and docker
+# (or podman: DOCKER=podman).
+
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+DOCKER="${DOCKER:-docker}"
+WORK="$(mktemp -d -t nectarlink-test-install-XXXXXX)"
+trap 'rm -rf "${WORK}"' EXIT
+DIST="${WORK}/dist"
+mkdir -p "${DIST}" "${WORK}/qt"/{lib,plugins,qml}
+
+# A private Qt that's empty, so the packages need no Qt from the system.
+cp /bin/true "${WORK}/nectarlink-desktop"
+printf '%s\n' 'stale catalogue' > "${WORK}/nectarlink_xx.qm"
+cat > "${WORK}/qmake" <<EOF
+#!/bin/sh
+case "\$2" in
+    QT_INSTALL_PREFIX) echo "${WORK}/qt" ;;
+    QT_INSTALL_LIBS) echo "${WORK}/qt/lib" ;;
+    QT_INSTALL_PLUGINS) echo "${WORK}/qt/plugins" ;;
+    QT_INSTALL_QML) echo "${WORK}/qt/qml" ;;
+esac
+EOF
+chmod +x "${WORK}/qmake"
+# The QML modules and single plugins the packages copy (qt-bundle.sh), as
+# stand-ins, and notices written beforehand, so no Rust build is needed.
+while IFS= read -r module; do
+    mkdir -p "${WORK}/qt/qml/${module}"
+    printf 'module %s\n' "${module//\//.}" > "${WORK}/qt/qml/${module}/qmldir"
+done < <(bash "${SCRIPT_DIR}/qt-bundle.sh" --qml-modules)
+mapfile -t PLUGIN_FILES < <(bash "${SCRIPT_DIR}/qt-bundle.sh" --plugin-files)
+for plugin in "${PLUGIN_FILES[@]}"; do
+    mkdir -p "$(dirname "${WORK}/qt/plugins/${plugin}")"
+    printf '%s\n' 'stand-in plugin' > "${WORK}/qt/plugins/${plugin}"
+done
+IBUS_PLUGIN=plugins/platforminputcontexts/libibusplatforminputcontextplugin.so
+printf '%s\n' 'stand-in notices' > "${WORK}/notices.txt"
+
+export BIN_PATH="${WORK}/nectarlink-desktop" QMAKE="${WORK}/qmake" OUT_DIR="${DIST}" VERSION=9.9.9
+export NOTICES="${WORK}/notices.txt"
+"${SCRIPT_DIR}/build-deb.sh" >/dev/null
+"${SCRIPT_DIR}/build-rpm.sh" >/dev/null
+"${SCRIPT_DIR}/build-tarball.sh" >/dev/null
+# A clean build must generate and ship Brazilian Portuguese, rather than
+# depend on .qm files left over from a previous release build.
+dpkg-deb -x "${DIST}/nectarlink_9.9.9_$(dpkg --print-architecture).deb" "${WORK}/deb-content"
+test -s "${WORK}/deb-content/usr/share/nectarlink/nectarlink_pt_BR.qm"
+test ! -e "${WORK}/deb-content/usr/share/nectarlink/nectarlink_xx.qm"
+# The license and notices, and the QML modules qt-bundle.sh lists.
+test -s "${WORK}/deb-content/usr/share/doc/nectarlink/LICENSE"
+test -s "${WORK}/deb-content/usr/share/doc/nectarlink/THIRD-PARTY-NOTICES.txt"
+test -f "${WORK}/deb-content/usr/lib/nectarlink/qml/QtQuick/Controls/Basic/qmldir"
+# Typing through IBus and Fcitx 5, and compose keys: Qt's input method plugins.
+test -s "${WORK}/deb-content/usr/lib/nectarlink/${IBUS_PLUGIN}"
+for plugin in "${PLUGIN_FILES[@]}"; do
+    test -s "${WORK}/deb-content/usr/lib/nectarlink/plugins/${plugin}"
+done
+rpm -qlp "${DIST}/nectarlink-9.9.9-1.$(uname -m).rpm" > "${WORK}/rpm-content"
+grep -qx /usr/share/doc/nectarlink/THIRD-PARTY-NOTICES.txt "${WORK}/rpm-content"
+grep -qx "/usr/lib/nectarlink/${IBUS_PLUGIN}" "${WORK}/rpm-content"
+tar -tzf "${DIST}/Nectarlink-9.9.9-linux-$(uname -m).tar.gz" > "${WORK}/tar-content"
+grep -q '^Nectarlink-9.9.9-linux-[^/]*/nectarlink_pt_BR.qm$' "${WORK}/tar-content"
+grep -q '^Nectarlink-9.9.9-linux-[^/]*/THIRD-PARTY-NOTICES.txt$' "${WORK}/tar-content"
+grep -q '^Nectarlink-9.9.9-linux-[^/]*/LICENSE$' "${WORK}/tar-content"
+for plugin in "${PLUGIN_FILES[@]}"; do
+    grep -qxF "Nectarlink-9.9.9-linux-$(uname -m)/plugins/${plugin}" "${WORK}/tar-content"
+done
+if grep -q '/nectarlink_xx.qm$' "${WORK}/tar-content"; then
+    echo "error: stale catalogue was included in the tarball" >&2
+    exit 1
+fi
+# One copy of each catalogue, beside the program.
+if grep -q '/share/nectarlink/' "${WORK}/tar-content"; then
+    echo "error: the tarball carries a second copy of the catalogues" >&2
+    exit 1
+fi
+# The packages are xz inside; the names stay the same.
+ar t "${DIST}/nectarlink_9.9.9_$(dpkg --print-architecture).deb" | grep -qx 'data.tar.xz'
+test "$(rpm -qp --queryformat '%{PAYLOADCOMPRESSOR}' "${DIST}"/nectarlink-9.9.9-1.*.rpm)" = xz
+cp "${SCRIPT_DIR}/install.sh" "${DIST}/install.sh"
+(cd "${DIST}" && sha256sum ./*.deb ./*.rpm ./*.tar.gz | sed 's| \./| |' > SHA256SUMS.txt)
+chmod -R a+rX "${WORK}"
+
+check() {
+    local name="$1" image="$2" script="$3"
+    echo "--- ${name} (${image})"
+    if "${DOCKER}" run --rm -v "${DIST}:/dist:ro" -e NECTARLINK_ASSETS_DIR=/dist "${image}" sh -euc "${script}" \
+        > "${WORK}/${name}.log" 2>&1; then
+        grep -E '^(\[|      [A-Z])' "${WORK}/${name}.log" || true
+        echo "--- ${name}: passed"
+    else
+        cat "${WORK}/${name}.log"
+        echo "--- ${name}: FAILED" >&2
+        exit 1
+    fi
+}
+
+ROOT_ROUND_TRIP='
+    sh /dist/install.sh
+    nectarlink-desktop --version >/dev/null
+    test -f /etc/udev/rules.d/70-nectarlink-uinput.rules
+    sh /dist/install.sh --uninstall
+    hash -r
+    if command -v nectarlink-desktop; then
+        echo "nectarlink-desktop is still installed" >&2
+        exit 1
+    fi
+    ! test -e /etc/udev/rules.d/70-nectarlink-uinput.rules'
+
+check deb docker.io/library/ubuntu:24.04 "${ROOT_ROUND_TRIP}"
+check rpm registry.fedoraproject.org/fedora:40 "${ROOT_ROUND_TRIP}"
+check tarball docker.io/library/archlinux:latest "${ROOT_ROUND_TRIP}"
+check home-folder docker.io/library/ubuntu:24.04 '
+    useradd -m user
+    su user -c "NECTARLINK_ASSETS_DIR=/dist sh /dist/install.sh"
+    su user -c "~/.local/bin/nectarlink-desktop --version" >/dev/null
+    test -f /home/user/.local/share/applications/nectarlink.desktop
+    su user -c "NECTARLINK_ASSETS_DIR=/dist sh /dist/install.sh --uninstall"
+    ! test -e /home/user/.local/bin/nectarlink-desktop'
+check bad-checksum docker.io/library/ubuntu:24.04 '
+    mkdir /tampered && cp /dist/* /tampered/
+    echo tampered >> /tampered/nectarlink_9.9.9_amd64.deb
+    if NECTARLINK_ASSETS_DIR=/tampered sh /tampered/install.sh > /tmp/tampered.log 2>&1; then
+        cat /tmp/tampered.log
+        echo "installer accepted a tampered package" >&2
+        exit 1
+    fi
+    cat /tmp/tampered.log
+    grep -F "match SHA256SUMS.txt; it may be damaged or tampered with." /tmp/tampered.log
+    ! command -v nectarlink-desktop'
+echo "All install.sh checks passed."
