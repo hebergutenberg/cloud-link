@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cloud Link — Android e PC na mesma rede</title>
+  <meta name="description" content="Ponte local e criptografada entre Android e Windows para notificações, arquivos, área de transferência, espelhamento de tela e webcam. Sem nuvem e sem telemetria." />
+  <link rel="icon" type="image/png" href="icon.png" />
+  <style>
+    :root {
+      --bg: #09090b;
+      --surface: #111113;
+      --surface-2: #18181b;
+      --hairline: rgba(255, 255, 255, 0.08);
+      --hairline-strong: rgba(255, 255, 255, 0.14);
+      --text-primary: #f4f4f5;
+      --text-secondary: #a1a1aa;
+      --text-muted: #71717a;
+      --accent: #38bdf8;
+      --status-lan: #34d399;
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+      --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { color-scheme: dark; }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text-primary);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      min-height: 100vh;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+      border-radius: 8px;
+    }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+    /* Quiet translucent navigation (Apple Design) */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(9, 9, 11, 0.78);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid var(--hairline);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 56px;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-weight: 600; font-size: 0.95rem; letter-spacing: -0.01em;
+    }
+    .brand img { width: 24px; height: 24px; border-radius: 6px; }
+    .nav-links {
+      display: flex; align-items: center; gap: 24px;
+      font-size: 0.875rem; color: var(--text-secondary);
+    }
+    .nav-links a { transition: color 120ms ease-out; }
+    .nav-links a:hover { color: var(--text-primary); }
+
+    /* Controls — instant press feedback (:active) */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      height: 40px; padding: 0 18px; border-radius: 10px;
+      font-size: 0.9rem; font-weight: 500;
+      transition: background 140ms ease-out, border-color 140ms ease-out, transform 100ms ease-out;
+      cursor: pointer; user-select: none;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary {
+      background: var(--text-primary);
+      color: var(--bg);
+    }
+    .btn-primary:hover { background: #ffffff; }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text-primary);
+      border: 1px solid var(--hairline-strong);
+    }
+    .btn-secondary:hover { background: var(--surface-2); border-color: rgba(255,255,255,0.22); }
+    .btn-sm { height: 32px; padding: 0 12px; font-size: 0.825rem; border-radius: 8px; }
+
+    /* Signature detail */
+    .sig-status {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--font-mono); font-size: 0.78rem;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+    .sig-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--status-lan);
+    }
+
+    /* Split Hero */
+    .hero {
+      padding: 72px 0 80px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 48px;
+      align-items: center;
+    }
+    .hero-copy h1 {
+      font-size: clamp(2.1rem, 4vw, 3.1rem);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin: 16px 0 20px;
+      color: var(--text-primary);
+    }
+    .hero-copy p {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      max-width: 480px;
+      margin-bottom: 28px;
+    }
+    .hero-actions {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
+    }
+    .hero-meta {
+      margin-top: 16px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* The Moment — realistic PC ↔ Android bridge preview */
+    .preview-shell {
+      background: var(--surface);
+      border: 1px solid var(--hairline-strong);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .preview-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .device-pair {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 0.85rem; font-weight: 500;
+    }
+    .device-pair span.sep { color: var(--text-muted); }
+    .preview-row {
+      background: var(--bg);
+      border: 1px solid var(--hairline);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .preview-row-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .icon-box {
+      width: 32px; height: 32px; border-radius: 8px; flex-shrink: 0;
+      background: var(--surface-2);
+      border: 1px solid var(--hairline);
+      display: inline-flex; align-items: center; justify-content: center;
+      color: var(--text-secondary);
+    }
+    .row-title { font-size: 0.875rem; font-weight: 500; color: var(--text-primary); }
+    .row-sub { font-size: 0.8rem; color: var(--text-muted); }
+    .row-meta {
+      font-family: var(--font-mono); font-size: 0.78rem;
+      color: var(--text-secondary); font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .progress-track {
+      width: 100%; height: 4px; border-radius: 999px;
+      background: var(--surface-2); margin-top: 8px; overflow: hidden;
+    }
+    .progress-fill {
+      width: 68%; height: 100%; border-radius: 999px;
+      background: var(--accent);
+    }
+
+    /* Trust facts — quiet inline strip */
+    .facts {
+      border-top: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+      padding: 28px 0;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+    .fact strong { display: block; font-size: 0.925rem; font-weight: 500; margin-bottom: 4px; }
+    .fact span { font-size: 0.84rem; color: var(--text-muted); }
+
+    /* Features — varied bento rhythm (not 6 identical boxes) */
+    .features { padding: 80px 0; }
+    .section-head { margin-bottom: 36px; max-width: 560px; }
+    .section-head h2 {
+      font-size: 1.65rem; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 8px;
+    }
+    .section-head p { font-size: 0.96rem; color: var(--text-secondary); }
+
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 16px;
+      padding: 24px;
+      display: flex; flex-direction: column; gap: 12px;
+      transition: border-color 160ms ease-out, background 160ms ease-out;
+    }
+    .card:hover { border-color: var(--hairline-strong); background: #141417; }
+    .span-7 { grid-column: span 7; }
+    .span-5 { grid-column: span 5; }
+    .span-4 { grid-column: span 4; }
+    .span-6 { grid-column: span 6; }
+
+    .card-head { display: flex; align-items: center; gap: 10px; color: var(--text-secondary); }
+    .card h3 { font-size: 1rem; font-weight: 500; color: var(--text-primary); }
+    .card p { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.55; }
+
+    svg.ico {
+      width: 18px; height: 18px;
+      stroke: currentColor; stroke-width: 1.5;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    footer {
+      border-top: 1px solid var(--hairline);
+      padding: 32px 0;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 16px; font-size: 0.85rem; color: var(--text-muted);
+    }
+    footer .links { display: flex; gap: 20px; }
+    footer a:hover { color: var(--text-primary); }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; padding: 48px 0 56px; gap: 36px; }
+      .facts { grid-template-columns: repeat(2, 1fr); }
+      .span-7, .span-5, .span-4, .span-6 { grid-column: span 12; }
+    }
+    @media (max-width: 560px) {
+      .nav-links { display: none; }
+      .facts { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="index.html" class="brand">
+        <img src="icon.png" alt="Cloud Link" />
+        <span>Cloud Link</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#recursos">Recursos</a>
+        <a href="changelog.html">Changelog</a>
+        <a href="https://github.com/hebergutenberg/cloud-link" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <a id="nav-dl" class="btn btn-primary btn-sm" href="https://github.com/hebergutenberg/cloud-link/releases/latest" target="_blank" rel="noopener">Baixar</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="sig-status">
+          <span class="sig-dot" aria-hidden="true"></span>
+          <span>LAN · Criptografado ponta a ponta</span>
+        </div>
+        <h1>Seu Android e seu PC na mesma rede, sem nuvem</h1>
+        <p>
+          Notificações, mensagens, área de transferência, transferência de arquivos em velocidade máxima,
+          espelhamento de tela e celular como webcam — direto entre seus dispositivos, em Português do Brasil e sem telemetria.
+        </p>
+        <div class="hero-actions">
+          <a id="dl-win" class="btn btn-primary" href="https://github.com/hebergutenberg/cloud-link/releases/latest" target="_blank" rel="noopener">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+            Baixar para Windows
+          </a>
+          <a id="dl-android" class="btn btn-secondary" href="https://github.com/hebergutenberg/cloud-link/releases/latest" target="_blank" rel="noopener">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M12 18h.01"/></svg>
+            Baixar APK Android
+          </a>
+        </div>
+        <div id="latest-version" class="hero-meta">Windows 10/11 · Android 8.0+ · Português (BR)</div>
+      </div>
+
+      <div class="preview-shell" aria-label="Prévia da conexão Cloud Link">
+        <div class="preview-bar">
+          <div class="device-pair">
+            <span>Desktop Windows</span>
+            <span class="sep">↔</span>
+            <span>Pixel 9</span>
+          </div>
+          <div class="sig-status">
+            <span class="sig-dot" aria-hidden="true"></span>
+            <span>Wi-Fi · 2 ms</span>
+          </div>
+        </div>
+
+        <div class="preview-row">
+          <div class="preview-row-left" style="flex:1;">
+            <span class="icon-box">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+            </span>
+            <div style="flex:1; min-width:0;">
+              <div class="row-title">Relatorio_Projeto.pdf</div>
+              <div class="progress-track"><div class="progress-fill"></div></div>
+            </div>
+          </div>
+          <span class="row-meta">48,2 MB/s</span>
+        </div>
+
+        <div class="preview-row">
+          <div class="preview-row-left">
+            <span class="icon-box">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </span>
+            <div>
+              <div class="row-title">Código de verificação</div>
+              <div class="row-sub">Copiado para a área de transferência do PC</div>
+            </div>
+          </div>
+          <span class="row-meta">Agora</span>
+        </div>
+
+        <div class="preview-row">
+          <div class="preview-row-left">
+            <span class="icon-box">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>
+            </span>
+            <div>
+              <div class="row-title">Espelhamento de tela</div>
+              <div class="row-sub">Pronto em janela dedicada com áudio</div>
+            </div>
+          </div>
+          <span class="row-meta">120 fps</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="facts" aria-label="Garantias de privacidade">
+      <div class="fact">
+        <strong>Zero telemetria</strong>
+        <span>Sem analytics, sem conta e sem envio de dados para terceiros</span>
+      </div>
+      <div class="fact">
+        <strong>Ponta a ponta</strong>
+        <span>Sessão criptografada diretamente entre celular e computador</span>
+      </div>
+      <div class="fact">
+        <strong>Auto-updater próprio</strong>
+        <span>Atualizações assinadas direto do repositório oficial</span>
+      </div>
+      <div class="fact">
+        <strong>Português do Brasil</strong>
+        <span>Idioma padrão em todas as telas do Windows e Android</span>
+      </div>
+    </section>
+
+    <section id="recursos" class="features">
+      <div class="section-head">
+        <h2>Uma ponte direta para o dia a dia</h2>
+        <p>Cada recurso funciona localmente pela sua rede Wi-Fi ou cabo USB, com controles individuais de permissão por dispositivo.</p>
+      </div>
+
+      <div class="bento">
+        <div class="card span-7">
+          <div class="card-head">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <h3>Notificações, mensagens e chamadas</h3>
+          </div>
+          <p>Responda mensagens de SMS, WhatsApp e Telegram direto do computador, copie códigos 2FA em um clique e atenda ou recuse chamadas sem tirar o celular do bolso.</p>
+        </div>
+
+        <div class="card span-5">
+          <div class="card-head">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <h3>Área de transferência</h3>
+          </div>
+          <p>Copie em um dispositivo e cole no outro na hora, com histórico criptografado e bloqueio automático para senhas.</p>
+        </div>
+
+        <div class="card span-4">
+          <div class="card-head">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+            <h3>Arquivos e fotos</h3>
+          </div>
+          <p>Envie arquivos e pastas nos dois sentidos na velocidade máxima do Wi-Fi, com retomada automática e backup organizado de fotos.</p>
+        </div>
+
+        <div class="card span-4">
+          <div class="card-head">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>
+            <h3>Espelhamento e apps</h3>
+          </div>
+          <p>Espelhe a tela do celular em até 120 FPS com áudio ou abra aplicativos do Android em janelas independentes no Windows.</p>
+        </div>
+
+        <div class="card span-4">
+          <div class="card-head">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+            <h3>Webcam, áudio e Deck</h3>
+          </div>
+          <p>Use o celular como webcam no Meet, Zoom e OBS, como caixa de som/microfone do PC ou como painel de atalhos estilo Stream Deck.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>Cloud Link · Criado por Heber Freitas — PriceDEV · GPL-3.0 / MPL-2.0</span>
+      <div class="links">
+        <a href="changelog.html">Changelog</a>
+        <a href="https://github.com/hebergutenberg/cloud-link/releases" target="_blank" rel="noopener">Releases</a>
+        <a href="https://github.com/hebergutenberg/cloud-link" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (async () => {
+      try {
+        const res = await fetch('https://api.github.com/repos/hebergutenberg/cloud-link/releases/latest');
+        if (!res.ok) return;
+        const rel = await res.json();
+        const assets = rel.assets || [];
+        const win = assets.find(a => /x64-setup\.exe$/i.test(a.name)) || assets.find(a => /\.exe$/i.test(a.name));
+        const apk = assets.find(a => /\.apk$/i.test(a.name));
+        if (win) {
+          document.getElementById('dl-win').href = win.browser_download_url;
+          document.getElementById('nav-dl').href = win.browser_download_url;
+        }
+        if (apk) document.getElementById('dl-android').href = apk.browser_download_url;
+        if (rel.tag_name) {
+          document.getElementById('latest-version').textContent = `Versão ${rel.tag_name} · Windows 10/11 · Android 8.0+ · Português (BR)`;
+        }
+      } catch (_) {}
+    })();
+  </script>
+</body>
+</html>
