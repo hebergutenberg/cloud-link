@@ -688,11 +688,11 @@ class AppUpdater(context: Context) {
     companion object {
         private const val TAG = "AppUpdater"
         /** The channels' signed feeds: `<FEEDS><channel>.sig.json`. */
-        private const val FEEDS = "https://raw.githubusercontent.com/thtbee/nectarlink/channels/"
+        private const val FEEDS = "https://raw.githubusercontent.com/hebergutenberg/cloud-link/channels/"
 
         /** The only place an update is downloaded from. */
-        private const val RELEASE_DOWNLOADS = "https://github.com/thtbee/nectarlink/releases/download/"
-        private const val NOTES = "https://github.com/thtbee/nectarlink/"
+        private const val RELEASE_DOWNLOADS = "https://github.com/hebergutenberg/cloud-link/releases/download/"
+        private const val NOTES = "https://github.com/hebergutenberg/cloud-link/"
         private const val FEED_SCHEMA = 1
         /** The highest `seq` taken per channel: `feedSeq.<channel>`. */
         private const val FEED_SEQ = "feedSeq."

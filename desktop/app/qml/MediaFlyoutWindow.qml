@@ -15,7 +15,7 @@ Window {
     // Its size is fixed: its text keeps the design size whatever Text size says (#733).
     readonly property bool fixedText: true
 
-    title: qsTr("NectarLink Now playing")
+    title: qsTr("Cloud Link Now playing")
     property bool initialNoActivate: false
     property bool noActivate: initialNoActivate
     flags: Qt.Tool | Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint
@@ -286,7 +286,7 @@ Window {
                             variant: "tonal"
                             size: "sm"
                             text: qsTr("Open")
-                            Accessible.name: qsTr("Open NectarLink")
+                            Accessible.name: qsTr("Open Cloud Link")
                             onClicked: {
                                 flyoutWin.dismiss(false)
                                 flyoutWin.openAppRequested()

@@ -67,7 +67,7 @@ Column {
         reason: !deviceCard.blocked ? ""
             : deviceCard.logic.wasAsked(deviceCard.deviceId, deviceCard.block.ask) ? qsTranslate("SettingsPage", "Sent. Finish on %1.").arg(deviceCard.deviceName)
             : deviceCard.block.text
-        description: needsProgramFiles ? qsTranslate("SettingsPage", "Needs NectarLink in its default folder, Program Files. Reinstall it there to use this; your settings and pairings stay.")
+        description: needsProgramFiles ? qsTranslate("SettingsPage", "Needs Cloud Link in its default folder, Program Files. Reinstall it there to use this; your settings and pairings stay.")
                                        : deviceCard.unlockDescription
         Row {
             spacing: 8
@@ -148,7 +148,7 @@ Column {
                     failed: qsTranslate("SettingsPage", "Couldn't set it up. Try again."),
                     registered: "",
                     register_failed: qsTranslate("SettingsPage", "Windows didn't allow it. Turn it off and on to try again."),
-                    needs_program_files: qsTranslate("SettingsPage", "Windows only loads this from NectarLink in Program Files. Reinstall it in its default folder, then turn this off and on.")
+                    needs_program_files: qsTranslate("SettingsPage", "Windows only loads this from Cloud Link in Program Files. Reinstall it in its default folder, then turn this off and on.")
                 }
                 unlockSetup.message = messages[result] !== undefined ? messages[result] : ""
                 unlockSetup.resultRevision++

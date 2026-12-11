@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-or-later
+﻿// SPDX-License-Identifier: GPL-3.0-or-later
 package app.nectarlink.android.ui
 
 /**
@@ -13,7 +13,7 @@ internal object StoreLinks {
     const val RELEASES = ""
     /** Reports still go to the report service; the app doesn't link their issues on GitHub. */
     const val ISSUES = ""
-    const val PRIVACY = "https://nectarlink.org/privacy"
+    const val PRIVACY = "https://github.com/hebergutenberg/cloud-link/blob/main/docs/guide/privacy-and-security.md"
     /** The hosts these point at. */
     val HOSTS: Set<String> = setOf("nectarlink.org")
 }

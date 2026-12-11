@@ -32,7 +32,7 @@ Window {
         return turned ? f.height / f.width : f.width / f.height
     }
 
-    title: deviceName.length > 0 ? qsTr("Camera · %1").arg(deviceName) : qsTr("Phone camera · NectarLink")
+    title: deviceName.length > 0 ? qsTr("Camera · %1").arg(deviceName) : qsTr("Phone camera · Cloud Link")
     color: "black"
     flags: Qt.Window | Qt.FramelessWindowHint | (onTop ? Qt.WindowStaysOnTopHint : 0)
     // Room for the controls either way up.

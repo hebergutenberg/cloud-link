@@ -169,7 +169,7 @@
     <message>
         <location filename="rust_strings.h" line="8"/>
         <source>%1. Open NectarLink to allow or deny it.</source>
-        <translation>%1. Відкрийте NectarLink, щоб дозволити чи заборонити.</translation>
+        <translation>%1. Відкрийте Cloud Link, щоб дозволити чи заборонити.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="9"/>
@@ -345,7 +345,7 @@
         <location filename="../qml/components/AgentsSection.qml" line="105"/>
         <location filename="../qml/components/AgentsSection.qml" line="110"/>
         <source>Let AI agents use NectarLink</source>
-        <translation>Дозволити ШІ-агентам користуватися NectarLink</translation>
+        <translation>Дозволити ШІ-агентам користуватися Cloud Link</translation>
     </message>
     <message>
         <location filename="../qml/components/AgentsSection.qml" line="107"/>
@@ -355,7 +355,7 @@
     <message>
         <location filename="../qml/components/AgentsSection.qml" line="108"/>
         <source>AI assistants on this PC can read and act through NectarLink, with your approval.</source>
-        <translation>ШІ-асистенти на цьому ПК можуть читати й діяти через NectarLink за вашим дозволом.</translation>
+        <translation>ШІ-асистенти на цьому ПК можуть читати й діяти через Cloud Link за вашим дозволом.</translation>
     </message>
     <message>
         <location filename="../qml/components/AgentsSection.qml" line="196"/>
@@ -617,27 +617,27 @@
     <message>
         <location filename="rust_strings.h" line="30"/>
         <source>NectarLink · %1</source>
-        <translation>NectarLink · %1</translation>
+        <translation>Cloud Link · %1</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="31"/>
         <source>NectarLink · %1 devices connected</source>
-        <translation>NectarLink · підключено пристроїв: %1</translation>
+        <translation>Cloud Link · підключено пристроїв: %1</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="32"/>
         <source>NectarLink · 1 device connected</source>
-        <translation>NectarLink · підключено 1 пристрій</translation>
+        <translation>Cloud Link · підключено 1 пристрій</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="33"/>
         <source>NectarLink · no devices paired</source>
-        <translation>NectarLink · немає спарених пристроїв</translation>
+        <translation>Cloud Link · немає спарених пристроїв</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="34"/>
         <source>NectarLink · not connected</source>
-        <translation>NectarLink · не підключено</translation>
+        <translation>Cloud Link · не підключено</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="36"/>
@@ -647,7 +647,7 @@
     <message>
         <location filename="rust_strings.h" line="38"/>
         <source>Open NectarLink</source>
-        <translation>Відкрити NectarLink</translation>
+        <translation>Відкрити Cloud Link</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="39"/>
@@ -662,7 +662,7 @@
     <message>
         <location filename="rust_strings.h" line="41"/>
         <source>Quit NectarLink</source>
-        <translation>Вийти з NectarLink</translation>
+        <translation>Вийти з Cloud Link</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="42"/>
@@ -762,7 +762,7 @@
     <message>
         <location filename="rust_strings.h" line="26"/>
         <source>Installing. NectarLink reopens by itself.</source>
-        <translation>Встановлення. NectarLink відкриється знову сам.</translation>
+        <translation>Встановлення. Cloud Link відкриється знову сам.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="35"/>
@@ -895,7 +895,7 @@
     <message>
         <location filename="rust_strings.h" line="80"/>
         <source>The phone needs %1, so NectarLink leaves it as it is.</source>
-        <translation>%1 потрібен телефону, тому NectarLink його не чіпає.</translation>
+        <translation>%1 потрібен телефону, тому Cloud Link його не чіпає.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="81"/>
@@ -962,7 +962,7 @@
     <message>
         <location filename="../qml/pages/AppsPage.qml" line="81"/>
         <source>Set up Wireless debugging in NectarLink on the phone to open its apps here.</source>
-        <translation>Налаштуйте бездротове налагодження в NectarLink на телефоні, щоб відкривати тут його застосунки.</translation>
+        <translation>Налаштуйте бездротове налагодження в Cloud Link на телефоні, щоб відкривати тут його застосунки.</translation>
     </message>
     <message>
         <location filename="../qml/pages/AppsPage.qml" line="257"/>
@@ -1153,7 +1153,7 @@
     <message>
         <location filename="../qml/pages/AppsPage.qml" line="80"/>
         <source>Opening apps in windows needs Elevated running on the phone. Set it up in NectarLink on the phone, or plug the phone into this PC with USB debugging on. A cable also needs adb on this PC: Settings › Install on a phone gets it.</source>
-        <translation>Для відкриття застосунків у вікнах на телефоні має працювати Elevated. Налаштуйте його в NectarLink на телефоні або підключіть телефон до цього ПК з увімкненим налагодженням через USB. Для кабелю на цьому ПК також потрібен adb: його завантажить Налаштування › Встановити на телефон.</translation>
+        <translation>Для відкриття застосунків у вікнах на телефоні має працювати Elevated. Налаштуйте його в Cloud Link на телефоні або підключіть телефон до цього ПК з увімкненим налагодженням через USB. Для кабелю на цьому ПК також потрібен adb: його завантажить Налаштування › Встановити на телефон.</translation>
     </message>
     <message>
         <location filename="../qml/pages/AppsPage.qml" line="507"/>
@@ -1401,7 +1401,7 @@
     <message>
         <location filename="../qml/components/CallAudioTestCard.qml" line="181"/>
         <source>This PC only: the phone&apos;s NectarLink doesn&apos;t offer this test (update it, or check that calls through this PC are on for it). It records 5 seconds, then plays them back.</source>
-        <translation>Лише цей ПК: NectarLink на телефоні не підтримує цієї перевірки (оновіть його або переконайтеся, що дзвінки через цей ПК для нього ввімкнено). Записується 5 секунд, потім вони відтворюються.</translation>
+        <translation>Лише цей ПК: Cloud Link на телефоні не підтримує цієї перевірки (оновіть його або переконайтеся, що дзвінки через цей ПК для нього ввімкнено). Записується 5 секунд, потім вони відтворюються.</translation>
     </message>
     <message>
         <location filename="../qml/components/CallAudioTestCard.qml" line="190"/>
@@ -1740,7 +1740,7 @@
     <message>
         <location filename="rust_strings.h" line="117"/>
         <source>This phone doesn&apos;t let NectarLink reach its calls&apos; sound.</source>
-        <translation>Цей телефон не дає NectarLink доступу до звуку дзвінків.</translation>
+        <translation>Цей телефон не дає Cloud Link доступу до звуку дзвінків.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="118"/>
@@ -1750,12 +1750,12 @@
     <message>
         <location filename="rust_strings.h" line="120"/>
         <source>Windows keeps NectarLink off the microphone. Turn on Settings › Privacy &amp; security › Microphone › Let desktop apps access your microphone, then try again.</source>
-        <translation>Windows не дає NectarLink доступу до мікрофона. Увімкніть Параметри › Конфіденційність і захист › Мікрофон › Дозволити класичним програмам доступ до мікрофона й спробуйте ще раз.</translation>
+        <translation>Windows не дає Cloud Link доступу до мікрофона. Увімкніть Параметри › Конфіденційність і захист › Мікрофон › Дозволити класичним програмам доступ до мікрофона й спробуйте ще раз.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="121"/>
         <source>macOS keeps NectarLink off the microphone. Turn on System Settings › Privacy &amp; Security › Microphone › NectarLink, then try again.</source>
-        <translation>macOS не дає NectarLink доступу до мікрофона. Увімкніть Системні параметри › Приватність і безпека › Мікрофон › NectarLink і спробуйте ще раз.</translation>
+        <translation>macOS не дає Cloud Link доступу до мікрофона. Увімкніть Системні параметри › Приватність і безпека › Мікрофон › Cloud Link і спробуйте ще раз.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="111"/>
@@ -1830,7 +1830,7 @@
     <message>
         <location filename="rust_strings.h" line="115"/>
         <source>The phone doesn&apos;t place calls for this PC. Allow it in the NectarLink app on the phone.</source>
-        <translation>Телефон не здійснює дзвінки для цього ПК. Дозвольте це в застосунку NectarLink на телефоні.</translation>
+        <translation>Телефон не здійснює дзвінки для цього ПК. Дозвольте це в застосунку Cloud Link на телефоні.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="116"/>
@@ -2142,7 +2142,7 @@
     <message>
         <location filename="../qml/CameraWindow.qml" line="35"/>
         <source>Phone camera · NectarLink</source>
-        <translation>Камера телефона · NectarLink</translation>
+        <translation>Камера телефона · Cloud Link</translation>
     </message>
     <message>
         <location filename="../qml/CameraWindow.qml" line="289"/>
@@ -2256,7 +2256,7 @@
     <message>
         <location filename="rust_strings.h" line="129"/>
         <source>Update NectarLink on the device to chat.</source>
-        <translation>Оновіть NectarLink на пристрої, щоб листуватися.</translation>
+        <translation>Оновіть Cloud Link на пристрої, щоб листуватися.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="125"/>
@@ -2340,7 +2340,7 @@
     <message>
         <location filename="../qml/pages/ChatPage.qml" line="22"/>
         <source>Update NectarLink on %1 to chat</source>
-        <translation>Оновіть NectarLink на %1, щоб листуватися</translation>
+        <translation>Оновіть Cloud Link на %1, щоб листуватися</translation>
     </message>
     <message>
         <location filename="../qml/pages/ChatPage.qml" line="97"/>
@@ -2511,7 +2511,7 @@
     <message>
         <location filename="rust_strings.h" line="141"/>
         <source>Update NectarLink on %1 to send it images.</source>
-        <translation>Оновіть NectarLink на %1, щоб надсилати туди зображення.</translation>
+        <translation>Оновіть Cloud Link на %1, щоб надсилати туди зображення.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="142"/>
@@ -2686,17 +2686,17 @@
     <message>
         <location filename="../qml/components/CloseChoiceRow.qml" line="21"/>
         <source>Your desktop has no system tray, so closing the window quits NectarLink.</source>
-        <translation>У вашому робочому середовищі немає трею, тож закриття вікна завершує NectarLink.</translation>
+        <translation>У вашому робочому середовищі немає трею, тож закриття вікна завершує Cloud Link.</translation>
     </message>
     <message>
         <location filename="../qml/components/CloseChoiceRow.qml" line="22"/>
         <source>Keep NectarLink running in the menu bar, or quit it.</source>
-        <translation>Залишити NectarLink працювати в рядку меню або вийти з нього.</translation>
+        <translation>Залишити Cloud Link працювати в рядку меню або вийти з нього.</translation>
     </message>
     <message>
         <location filename="../qml/components/CloseChoiceRow.qml" line="23"/>
         <source>Keep NectarLink running in the tray, or quit it.</source>
-        <translation>Залишити NectarLink працювати в треї або вийти з нього.</translation>
+        <translation>Залишити Cloud Link працювати в треї або вийти з нього.</translation>
     </message>
     <message>
         <location filename="../qml/components/CloseChoiceRow.qml" line="37"/>
@@ -2974,7 +2974,7 @@
     <message>
         <location filename="rust_strings.h" line="229"/>
         <source>Opened Recordings folder. Start a voice note in NectarLink on %1 to send it here.</source>
-        <translation>Папку «Записи» відкрито. Почніть голосову нотатку в NectarLink на %1, щоб надіслати її сюди.</translation>
+        <translation>Папку «Записи» відкрито. Почніть голосову нотатку в Cloud Link на %1, щоб надіслати її сюди.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="231"/>
@@ -3149,7 +3149,7 @@
     <message>
         <location filename="rust_strings.h" line="279"/>
         <source>Stream %1&apos;s camera into the NectarLink virtual webcam</source>
-        <translation>Транслювати камеру %1 у віртуальну вебкамеру NectarLink</translation>
+        <translation>Транслювати камеру %1 у віртуальну вебкамеру Cloud Link</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="280"/>
@@ -3559,7 +3559,7 @@
     <message>
         <location filename="rust_strings.h" line="238"/>
         <source>Quit NectarLink</source>
-        <translation>Вийти з NectarLink</translation>
+        <translation>Вийти з Cloud Link</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="276"/>
@@ -3695,12 +3695,12 @@
     <message>
         <location filename="rust_strings.h" line="328"/>
         <source>“%1” is no longer open, so NectarLink didn’t paste automatically. Switch to the window where you want your photo from %2 and click Paste into active window, or press Ctrl+V anywhere.</source>
-        <translation>«%1» більше не відкрито, тому NectarLink не вставив автоматично. Перейдіть у вікно, куди треба вставити фото з %2, і натисніть «Вставити в активне вікно» або натисніть Ctrl+V будь-де.</translation>
+        <translation>«%1» більше не відкрито, тому Cloud Link не вставив автоматично. Перейдіть у вікно, куди треба вставити фото з %2, і натисніть «Вставити в активне вікно» або натисніть Ctrl+V будь-де.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="329"/>
         <source>“%1” is no longer open, so NectarLink didn’t paste automatically. Switch to the window where you want your scanned document from %2 and click Paste into active window, or press Ctrl+V anywhere.</source>
-        <translation>«%1» більше не відкрито, тому NectarLink не вставив автоматично. Перейдіть у вікно, куди треба вставити відсканований документ з %2, і натисніть «Вставити в активне вікно» або натисніть Ctrl+V будь-де.</translation>
+        <translation>«%1» більше не відкрито, тому Cloud Link не вставив автоматично. Перейдіть у вікно, куди треба вставити відсканований документ з %2, і натисніть «Вставити в активне вікно» або натисніть Ctrl+V будь-де.</translation>
     </message>
 </context>
 <context>
@@ -3721,12 +3721,12 @@
     <message>
         <location filename="../qml/components/CrashCard.qml" line="54"/>
         <source>NectarLink closed unexpectedly</source>
-        <translation>NectarLink несподівано закрився</translation>
+        <translation>Cloud Link несподівано закрився</translation>
     </message>
     <message>
         <location filename="../qml/components/CrashCard.qml" line="63"/>
         <source>This crash is fixed in NectarLink %1. Update to get the fix.</source>
-        <translation>Цей збій виправлено в NectarLink %1. Оновіться, щоб отримати виправлення.</translation>
+        <translation>Цей збій виправлено в Cloud Link %1. Оновіться, щоб отримати виправлення.</translation>
     </message>
     <message>
         <location filename="../qml/components/CrashCard.qml" line="65"/>
@@ -3735,12 +3735,12 @@
     </message>
     <message>
         <source>A crash report helps fix it. It says where in NectarLink it happened and which versions you run, nothing personal.</source>
-        <translation type="vanished">Звіт про збій допоможе його виправити. У ньому лише місце в NectarLink, де стався збій, і версії, якими ви користуєтеся, нічого особистого.</translation>
+        <translation type="vanished">Звіт про збій допоможе його виправити. У ньому лише місце в Cloud Link, де стався збій, і версії, якими ви користуєтеся, нічого особистого.</translation>
     </message>
     <message>
         <location filename="../qml/components/CrashCard.qml" line="66"/>
         <source>A crash report helps fix it. It becomes a public issue on GitHub, with where in NectarLink it happened, your devices&apos; versions, systems and models, their checks and how features have been doing.</source>
-        <translation>Звіт про збій допоможе його виправити. Він стає публічним issue на GitHub: місце в NectarLink, де стався збій, версії, системи й моделі ваших пристроїв, результати їхніх перевірок і те, як працювали функції.</translation>
+        <translation>Звіт про збій допоможе його виправити. Він стає публічним issue на GitHub: місце в Cloud Link, де стався збій, версії, системи й моделі ваших пристроїв, результати їхніх перевірок і те, як працювали функції.</translation>
     </message>
     <message>
         <location filename="../qml/components/CrashCard.qml" line="74"/>
@@ -4645,7 +4645,7 @@
     <message>
         <location filename="rust_strings.h" line="371"/>
         <source>via NectarLink</source>
-        <translation>через NectarLink</translation>
+        <translation>через Cloud Link</translation>
     </message>
 </context>
 <context>
@@ -4689,12 +4689,12 @@
     <message>
         <location filename="rust_strings.h" line="373"/>
         <source>%1 Open NectarLink on the phone and keep both on the same network. If the phone asks to run in the background, allow it.</source>
-        <translation>%1 Відкрийте NectarLink на телефоні й тримайте обидва пристрої в одній мережі. Якщо телефон попросить дозвіл на роботу у фоні, дозвольте.</translation>
+        <translation>%1 Відкрийте Cloud Link на телефоні й тримайте обидва пристрої в одній мережі. Якщо телефон попросить дозвіл на роботу у фоні, дозвольте.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="374"/>
         <source>%1 announces itself at %2, which isn&apos;t in a private range such as 192.168.x.x. NectarLink connects on such a network once both apps are up to date. Until then, turn on Connect over mobile data on both, or connect with a USB cable.</source>
-        <translation>%1 повідомляє адресу %2, яка не належить до приватних діапазонів на кшталт 192.168.x.x. NectarLink під&apos;єднається в такій мережі, щойно обидва застосунки оновляться. А доти увімкніть на обох «Підключатися через мобільний інтернет» або під&apos;єднайтеся USB-кабелем.</translation>
+        <translation>%1 повідомляє адресу %2, яка не належить до приватних діапазонів на кшталт 192.168.x.x. Cloud Link під&apos;єднається в такій мережі, щойно обидва застосунки оновляться. А доти увімкніть на обох «Підключатися через мобільний інтернет» або під&apos;єднайтеся USB-кабелем.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="375"/>
@@ -4764,7 +4764,7 @@
     <message>
         <location filename="rust_strings.h" line="389"/>
         <source>A firewall rule blocks incoming NectarLink connections. Allow it, and your phone can connect.</source>
-        <translation>Правило брандмауера блокує вхідні з&apos;єднання NectarLink. Дозвольте їх, і телефон зможе під&apos;єднатися.</translation>
+        <translation>Правило брандмауера блокує вхідні з&apos;єднання Cloud Link. Дозвольте їх, і телефон зможе під&apos;єднатися.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="390"/>
@@ -4844,22 +4844,22 @@
     <message>
         <location filename="rust_strings.h" line="406"/>
         <source>NectarLink can&apos;t show its icon in the top bar</source>
-        <translation>NectarLink не може показати свій значок на верхній панелі</translation>
+        <translation>Cloud Link не може показати свій значок на верхній панелі</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="407"/>
         <source>NectarLink is in the top bar</source>
-        <translation>NectarLink на верхній панелі</translation>
+        <translation>Cloud Link на верхній панелі</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="408"/>
         <source>NectarLink isn&apos;t allowed through Windows Firewall</source>
-        <translation>Брандмауер Windows не пропускає NectarLink</translation>
+        <translation>Брандмауер Windows не пропускає Cloud Link</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="409"/>
         <source>NectarLink isn&apos;t allowed through the firewall</source>
-        <translation>Брандмауер не пропускає NectarLink</translation>
+        <translation>Брандмауер не пропускає Cloud Link</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="410"/>
@@ -4884,27 +4884,27 @@
     <message>
         <location filename="rust_strings.h" line="414"/>
         <source>On Huawei / Honor: open Settings → Battery → App launch, turn off Manage automatically for NectarLink, and keep Auto-launch, Secondary launch, and Run in background on.</source>
-        <translation>На Huawei / Honor: відкрийте Налаштування → Батарея → Запуск застосунків, вимкніть «Керувати автоматично» для NectarLink і залиште ввімкненими «Автозапуск», «Вторинний запуск» і «Робота у фоні».</translation>
+        <translation>На Huawei / Honor: відкрийте Налаштування → Батарея → Запуск застосунків, вимкніть «Керувати автоматично» для Cloud Link і залиште ввімкненими «Автозапуск», «Вторинний запуск» і «Робота у фоні».</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="415"/>
         <source>On OnePlus / OxygenOS: open Settings → Apps → App management → NectarLink → Battery usage and turn on Allow background activity and Allow auto-launch.</source>
-        <translation>На OnePlus / OxygenOS: відкрийте Налаштування → Застосунки → Керування застосунками → NectarLink → Використання батареї й увімкніть «Дозволити фонову активність» і «Дозволити автозапуск».</translation>
+        <translation>На OnePlus / OxygenOS: відкрийте Налаштування → Застосунки → Керування застосунками → Cloud Link → Використання батареї й увімкніть «Дозволити фонову активність» і «Дозволити автозапуск».</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="416"/>
         <source>On Oppo / Realme: open Settings → Apps → App management → NectarLink → Battery usage and turn on Allow background activity and Allow auto-launch.</source>
-        <translation>На Oppo / Realme: відкрийте Налаштування → Застосунки → Керування застосунками → NectarLink → Використання батареї й увімкніть «Дозволити фонову активність» і «Дозволити автозапуск».</translation>
+        <translation>На Oppo / Realme: відкрийте Налаштування → Застосунки → Керування застосунками → Cloud Link → Використання батареї й увімкніть «Дозволити фонову активність» і «Дозволити автозапуск».</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="417"/>
         <source>On Pixel: open Settings → Apps → See all apps → NectarLink → App battery usage, tap Allow background usage, and choose Unrestricted.</source>
-        <translation>На Pixel: відкрийте Налаштування → Застосунки → Усі застосунки → NectarLink → Використання батареї застосунком, натисніть «Дозволити використання у фоні» й оберіть «Без обмежень».</translation>
+        <translation>На Pixel: відкрийте Налаштування → Застосунки → Усі застосунки → Cloud Link → Використання батареї застосунком, натисніть «Дозволити використання у фоні» й оберіть «Без обмежень».</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="418"/>
         <source>On Samsung: open Settings → Apps → NectarLink → Battery and choose Unrestricted, then in Device care → Battery → Background usage limits make sure NectarLink is never put to sleep.</source>
-        <translation>На Samsung: відкрийте Налаштування → Застосунки → NectarLink → Батарея й оберіть «Без обмежень», а потім у Обслуговування пристрою → Батарея → Обмеження використання у фоні переконайтеся, що NectarLink ніколи не переводиться в сон.</translation>
+        <translation>На Samsung: відкрийте Налаштування → Застосунки → Cloud Link → Батарея й оберіть «Без обмежень», а потім у Обслуговування пристрою → Батарея → Обмеження використання у фоні переконайтеся, що Cloud Link ніколи не переводиться в сон.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="419"/>
@@ -4914,12 +4914,12 @@
     <message>
         <location filename="rust_strings.h" line="420"/>
         <source>On Vivo / OriginOS / Funtouch: open Settings → Battery → Background power consumption management → NectarLink and choose Unrestricted, and allow Autostart.</source>
-        <translation>На Vivo / OriginOS / Funtouch: відкрийте Налаштування → Батарея → Керування фоновим енергоспоживанням → NectarLink, оберіть «Без обмежень» і дозвольте автозапуск.</translation>
+        <translation>На Vivo / OriginOS / Funtouch: відкрийте Налаштування → Батарея → Керування фоновим енергоспоживанням → Cloud Link, оберіть «Без обмежень» і дозвольте автозапуск.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="421"/>
         <source>On Xiaomi / HyperOS / MIUI: open Settings → Apps → Manage apps → NectarLink, turn on Autostart, and set Battery saver to No restrictions.</source>
-        <translation>На Xiaomi / HyperOS / MIUI: відкрийте Налаштування → Застосунки → Керування застосунками → NectarLink, увімкніть «Автозапуск» і встановіть для економії заряду «Без обмежень».</translation>
+        <translation>На Xiaomi / HyperOS / MIUI: відкрийте Налаштування → Застосунки → Керування застосунками → Cloud Link, увімкніть «Автозапуск» і встановіть для економії заряду «Без обмежень».</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="422"/>
@@ -4969,7 +4969,7 @@
     <message>
         <location filename="rust_strings.h" line="433"/>
         <source>Phones on a USB cable connect through adb. NectarLink starts it every minute or so; start it now if a phone on a cable isn&apos;t showing up.</source>
-        <translation>Телефони на USB-кабелі під&apos;єднуються через adb. NectarLink запускає його приблизно щохвилини; запустіть його зараз, якщо телефон на кабелі не з&apos;являється.</translation>
+        <translation>Телефони на USB-кабелі під&apos;єднуються через adb. Cloud Link запускає його приблизно щохвилини; запустіть його зараз, якщо телефон на кабелі не з&apos;являється.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="434"/>
@@ -5009,12 +5009,12 @@
     <message>
         <location filename="rust_strings.h" line="441"/>
         <source>Testing the speed needs a newer NectarLink on %1</source>
-        <translation>Для перевірки швидкості на %1 потрібна новіша версія NectarLink</translation>
+        <translation>Для перевірки швидкості на %1 потрібна новіша версія Cloud Link</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="442"/>
         <source>The firewall blocks NectarLink</source>
-        <translation>Брандмауер блокує NectarLink</translation>
+        <translation>Брандмауер блокує Cloud Link</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="443"/>
@@ -5054,7 +5054,7 @@
     <message>
         <location filename="rust_strings.h" line="450"/>
         <source>This PC reaches %1, but reconnecting to this PC is off on it. On the phone, open NectarLink and tap Reconnect for this PC.</source>
-        <translation>Цей ПК досягає %1, але там перепідключення до цього ПК вимкнено. На телефоні відкрийте NectarLink і торкніться «Перепідключити» для цього ПК.</translation>
+        <translation>Цей ПК досягає %1, але там перепідключення до цього ПК вимкнено. На телефоні відкрийте Cloud Link і торкніться «Перепідключити» для цього ПК.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="451"/>
@@ -5069,7 +5069,7 @@
     <message>
         <location filename="rust_strings.h" line="453"/>
         <source>To connect over a cable, NectarLink can get Android&apos;s USB tools from Google for you, and the phone needs USB debugging on. Wi-Fi works without them.</source>
-        <translation>Щоб під&apos;єднатися кабелем, NectarLink може завантажити для вас USB-інструменти Android від Google, а на телефоні має бути ввімкнено налагодження через USB. Wi-Fi працює і без них.</translation>
+        <translation>Щоб під&apos;єднатися кабелем, Cloud Link може завантажити для вас USB-інструменти Android від Google, а на телефоні має бути ввімкнено налагодження через USB. Wi-Fi працює і без них.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="454"/>
@@ -5084,7 +5084,7 @@
     <message>
         <location filename="rust_strings.h" line="456"/>
         <source>Windows Firewall blocks NectarLink</source>
-        <translation>Брандмауер Windows блокує NectarLink</translation>
+        <translation>Брандмауер Windows блокує Cloud Link</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="457"/>
@@ -5275,7 +5275,7 @@
     <message>
         <location filename="../qml/EdgeDropWindow.qml" line="16"/>
         <source>NectarLink Drop</source>
-        <translation>NectarLink Drop</translation>
+        <translation>Cloud Link Drop</translation>
     </message>
     <message>
         <location filename="../qml/EdgeDropWindow.qml" line="52"/>
@@ -5371,7 +5371,7 @@
     <message>
         <location filename="../qml/components/FeatureDeviceCards.qml" line="143"/>
         <source>Open NectarLink on %1 to allow it.</source>
-        <translation>Відкрийте NectarLink на %1, щоб дозволити.</translation>
+        <translation>Відкрийте Cloud Link на %1, щоб дозволити.</translation>
     </message>
     <message>
         <location filename="../qml/components/FeatureDeviceCards.qml" line="179"/>
@@ -5542,7 +5542,7 @@
     <message>
         <location filename="../qml/pages/FeaturesGuidePage.qml" line="598"/>
         <source>Every feature in NectarLink, what it needs, and where to find it.</source>
-        <translation>Усі функції NectarLink: що їм потрібно й де їх знайти.</translation>
+        <translation>Усі функції Cloud Link: що їм потрібно й де їх знайти.</translation>
     </message>
     <message>
         <location filename="../qml/pages/FeaturesGuidePage.qml" line="636"/>
@@ -5836,7 +5836,7 @@
     <message>
         <location filename="../qml/pages/FeaturesGuidePage.qml" line="262"/>
         <source>Use your phone camera as the NectarLink Virtual Camera in Zoom, Teams, Meet, and OBS.</source>
-        <translation>Використовуйте камеру телефона як віртуальну камеру NectarLink у Zoom, Teams, Meet і OBS.</translation>
+        <translation>Використовуйте камеру телефона як віртуальну камеру Cloud Link у Zoom, Teams, Meet і OBS.</translation>
     </message>
     <message>
         <location filename="../qml/pages/FeaturesGuidePage.qml" line="263"/>
@@ -6189,7 +6189,7 @@
     <message>
         <location filename="../qml/components/FirstCloseSheet.qml" line="38"/>
         <source>Keep NectarLink running in the tray?</source>
-        <translation>Залишити NectarLink працювати в треї?</translation>
+        <translation>Залишити Cloud Link працювати в треї?</translation>
     </message>
     <message>
         <location filename="../qml/components/FirstCloseSheet.qml" line="46"/>
@@ -6259,10 +6259,10 @@
 3. Open the Pair step in the setup walkthrough, or click + (Pair a new device) at the bottom of the left rail.
 4. Scan the QR code from the NectarLink Android app, or select your phone from the nearby devices list and confirm that the 6-digit code matches on both screens.
 5. Choose which features to share for that phone and grant only the Android permissions you want to use.</source>
-        <translation>1. Встановіть NectarLink на ПК (Windows, macOS або Linux) і на телефон Android (Android 8.0 або новіший).
+        <translation>1. Встановіть Cloud Link на ПК (Windows, macOS або Linux) і на телефон Android (Android 8.0 або новіший).
 2. Під&apos;єднайте обидва пристрої до однієї мережі Wi-Fi або підключіть телефон до ПК USB-кабелем.
 3. Відкрийте крок «Спарювання» в покроковому налаштуванні або натисніть + (Спарити новий пристрій) унизу бічної панелі.
-4. Відскануйте QR-код у застосунку NectarLink на Android або виберіть телефон зі списку пристроїв поблизу й переконайтеся, що 6-значний код однаковий на обох екранах.
+4. Відскануйте QR-код у застосунку Cloud Link на Android або виберіть телефон зі списку пристроїв поблизу й переконайтеся, що 6-значний код однаковий на обох екранах.
 5. Оберіть, якими функціями ділитися з цим телефоном, і надайте лише ті дозволи Android, якими хочете користуватися.</translation>
     </message>
     <message>
@@ -6341,9 +6341,9 @@
         <translation>Якщо телефон і ПК не бачать одне одного:
 
 1. Відкрийте «Діагностику з&apos;єднання» в Налаштування › З&apos;єднання й відомості або в палітрі команд.
-2. Переконайтеся, що профіль мережі Wi-Fi у Windows — «Приватна», а не «Загальнодоступна», або натисніть «Виправити» в «Діагностиці з&apos;єднання», щоб пропустити NectarLink через брандмауер Windows.
+2. Переконайтеся, що профіль мережі Wi-Fi у Windows — «Приватна», а не «Загальнодоступна», або натисніть «Виправити» в «Діагностиці з&apos;єднання», щоб пропустити Cloud Link через брандмауер Windows.
 3. Переконайтеся, що обидва пристрої в одній підмережі, а ізоляцію клієнтів гостьової мережі Wi-Fi на роутері вимкнено.
-4. Також можна під&apos;єднатися USB-кабелем з увімкненим налагодженням через USB; NectarLink сам налаштує локальний тунель.</translation>
+4. Також можна під&apos;єднатися USB-кабелем з увімкненим налагодженням через USB; Cloud Link сам налаштує локальний тунель.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="501"/>
@@ -6396,7 +6396,7 @@ Elevated mode (Wireless debugging or root)
 Assist mode (Android Accessibility Service)
 - Injects mouse clicks, scrolling, and touch gestures when you control your phone from your PC.
 - NectarLink never reads screen text or logs keystrokes through the Accessibility service.</source>
-        <translation>Більшість функцій NectarLink працюють у режимі Standard зі звичайними дозволами Android. Два необов&apos;язкові режими дають глибшу інтеграцію з системою:
+        <translation>Більшість функцій Cloud Link працюють у режимі Standard зі звичайними дозволами Android. Два необов&apos;язкові режими дають глибшу інтеграцію з системою:
 
 Режим Elevated (бездротове налагодження або root)
 - Захоплює екран телефона без запиту Android на трансляцію щоразу.
@@ -6405,7 +6405,7 @@ Assist mode (Android Accessibility Service)
 
 Режим Assist (служба спеціальних можливостей Android)
 - Передає клацання миші, прокручування й жести, коли ви керуєте телефоном з ПК.
-- NectarLink ніколи не читає текст з екрана й не записує натискання клавіш через службу спеціальних можливостей.</translation>
+- Cloud Link ніколи не читає текст з екрана й не записує натискання клавіш через службу спеціальних можливостей.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="507"/>
@@ -6425,7 +6425,7 @@ Capability tiers on Android
 - Standard mode: Works right after installation with standard Android permissions.
 - Elevated mode (optional): Uses Wireless debugging (set up once in the phone app) or root for phone apps in their own windows, mirroring without the screen capture prompt, and more phone controls.
 - Assist mode (optional): Uses the Android Accessibility service only when you enable Remote input so your PC mouse and keyboard can control the phone.</source>
-        <translation>NectarLink з&apos;єднує телефон Android і ПК напряму через локальну мережу або USB-кабель.
+        <translation>Cloud Link з&apos;єднує телефон Android і ПК напряму через локальну мережу або USB-кабель.
 
 Як це працює
 - Пристрої знаходять одне одного через локальну мережу Wi-Fi (mDNS) або USB (зворотний тунель ADB) і з&apos;єднуються через QUIC (TLS 1.3).
@@ -6446,7 +6446,7 @@ Capability tiers on Android
 - Phone and Call Log: Required only if you want incoming call alerts, call history, or dialing from your PC.
 - Media and Photos: Required only if you want the Photos gallery, Shelf latest photo, or folder sync.
 - Camera and Microphone: Required only while streaming your phone as a webcam, taking a Continuity Camera shot, or recording a voice note.</source>
-        <translation>NectarLink ніколи не просить усіх дозволів одразу. Кожна функція працює окремо:
+        <translation>Cloud Link ніколи не просить усіх дозволів одразу. Кожна функція працює окремо:
 
 - Доступ до сповіщень: потрібен, лише якщо ви хочете бачити на ПК сповіщення телефона, відповідати на місці й читати чати зі сповіщень.
 - SMS і контакти: потрібні, лише якщо ви хочете читати й надсилати SMS/MMS або бачити імена контактів на ПК.
@@ -6457,7 +6457,7 @@ Capability tiers on Android
     <message>
         <location filename="rust_strings.h" line="510"/>
         <source>NectarLink overview</source>
-        <translation>Огляд NectarLink</translation>
+        <translation>Огляд Cloud Link</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="511"/>
@@ -6637,7 +6637,7 @@ Where to find it
 What it needs
 - Turn on Local automation API in Settings › Connection &amp; About and read the bearer token from api-token.json.</source>
         <translation>Що робить
-Відкриває, якщо ввімкнути, локальний HTTP/JSON і Server-Sent Events API на 127.0.0.1 (типовий порт 53320), захищений токеном, щоб скрипти, утиліти командного рядка й плагіни Stream Deck могли запускати дії NectarLink.
+Відкриває, якщо ввімкнути, локальний HTTP/JSON і Server-Sent Events API на 127.0.0.1 (типовий порт 53320), захищений токеном, щоб скрипти, утиліти командного рядка й плагіни Stream Deck могли запускати дії Cloud Link.
 
 Де знайти
 - Налаштування › З&apos;єднання й відомості › Локальний API автоматизації.
@@ -6795,7 +6795,7 @@ What it needs
 - Налаштування › Загальні › Копіювати одноразові коди.
 
 Що потрібно
-- Дозвіл на доступ до сповіщень для NectarLink на телефоні Android.
+- Дозвіл на доступ до сповіщень для Cloud Link на телефоні Android.
 - Увімкнений перемикач «Сповіщення» для пристрою на ПК.</translation>
     </message>
     <message>
@@ -6813,7 +6813,7 @@ What it needs
 Відкриває рядок пошуку з клавіатури серед дій, контактів, розмов, застосунків для дублювання, швидких перемикачів телефона, історії буфера обміну й сторінок.
 
 Де знайти
-- Глобальна комбінація Ctrl+Alt+Space (або Ctrl+K у вікні NectarLink).
+- Глобальна комбінація Ctrl+Alt+Space (або Ctrl+K у вікні Cloud Link).
 - «Команди» на верхній панелі.
 
 Що потрібно
@@ -6915,7 +6915,7 @@ Where to find it
 What it needs
 - Paired phone and the per-device Files toggle enabled.</source>
         <translation>Що робить
-Надсилає файли, папки, посилання й текст між телефоном і ПК зі швидкістю локальної мережі. Якщо телефон не в мережі, NectarLink ставить елемент у чергу «Очікує надсилання» й доставляє його, щойно телефон знову під&apos;єднається.
+Надсилає файли, папки, посилання й текст між телефоном і ПК зі швидкістю локальної мережі. Якщо телефон не в мережі, Cloud Link ставить елемент у чергу «Очікує надсилання» й доставляє його, щойно телефон знову під&apos;єднається.
 
 Де знайти
 - Головна › кнопка «Надіслати файли», перетягування будь-куди у вікно, картка «Очікує надсилання» й список передач.
@@ -6964,7 +6964,7 @@ What it needs
 
 Що потрібно
 - Автоматичне надсилання буфера обміну з ПК на телефон працює, щойно телефон підключено.
-- Фонова синхронізація буфера обміну з телефона на ПК на Android 10+ використовує сповіщення, швидку плитку NectarLink або режим Elevated.</translation>
+- Фонова синхронізація буфера обміну з телефона на ПК на Android 10+ використовує сповіщення, швидку плитку Cloud Link або режим Elevated.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="548"/>
@@ -7025,7 +7025,7 @@ What it needs
 Транслює екран ПК на телефон, щоб бачити робочий стіл з іншого кінця кімнати й використовувати телефон як тачпад чи лазерну указку.
 
 Де знайти
-- Запускається із застосунку NectarLink на телефоні.
+- Запускається із застосунку Cloud Link на телефоні.
 - Налаштування › Пристрої › Показувати екран ПК на телефоні.
 
 Що потрібно
@@ -7044,7 +7044,7 @@ What it needs
 - Camera permission on your phone.
 - For other apps to see it: Virtual camera add-on in Settings › Camera &amp; Audio.</source>
         <translation>Що робить
-Транслює камеру телефона у віртуальну камеру NectarLink у Windows, щоб Zoom, Teams, Meet, Discord і OBS могли використовувати задню чи фронтальну камеру телефона з роздільністю до 4K.
+Транслює камеру телефона у віртуальну камеру Cloud Link у Windows, щоб Zoom, Teams, Meet, Discord і OBS могли використовувати задню чи фронтальну камеру телефона з роздільністю до 4K.
 
 Де знайти
 - Головна › Телефон як вебкамера.
@@ -9322,7 +9322,7 @@ What it needs
     <message>
         <location filename="../qml/IslandWindow.qml" line="1050"/>
         <source>Click to view in NectarLink</source>
-        <translation>Клацніть, щоб переглянути в NectarLink</translation>
+        <translation>Клацніть, щоб переглянути в Cloud Link</translation>
     </message>
     <message>
         <location filename="../qml/IslandWindow.qml" line="1057"/>
@@ -9385,7 +9385,7 @@ What it needs
     <message>
         <location filename="rust_strings.h" line="564"/>
         <source>Open the chronological activity feed in NectarLink</source>
-        <translation>Відкрити хронологію дій у NectarLink</translation>
+        <translation>Відкрити хронологію дій у Cloud Link</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="565"/>
@@ -9618,7 +9618,7 @@ What it needs
     <message>
         <location filename="rust_strings.h" line="610"/>
         <source>This isn&apos;t a key mapping NectarLink can read.</source>
-        <translation>NectarLink не може прочитати це призначення клавіш.</translation>
+        <translation>Cloud Link не може прочитати це призначення клавіш.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="611"/>
@@ -9804,7 +9804,7 @@ What it needs
     <message>
         <location filename="rust_strings.h" line="624"/>
         <source>Update NectarLink on %1.</source>
-        <translation>Оновіть NectarLink на %1.</translation>
+        <translation>Оновіть Cloud Link на %1.</translation>
     </message>
 </context>
 <context>
@@ -9877,50 +9877,50 @@ What it needs
     <message>
         <location filename="../qml/components/LockChip.qml" line="58"/>
         <source>On your phone, open NectarLink › Settings › Power and permissions and tap Allow under Assist.</source>
-        <translation>На телефоні відкрийте NectarLink › Налаштування › Потужність і дозволи й натисніть «Дозволити» під «Assist».</translation>
+        <translation>На телефоні відкрийте Cloud Link › Налаштування › Потужність і дозволи й натисніть «Дозволити» під «Assist».</translation>
     </message>
     <message>
         <location filename="../qml/components/LockChip.qml" line="60"/>
         <source>Needs Elevated: set it up in NectarLink › Settings › Power and permissions › Elevated, or connect the phone over USB with USB debugging allowed.</source>
-        <translation>Потрібен Elevated: налаштуйте його в NectarLink › Налаштування › Потужність і дозволи › Elevated або під&apos;єднайте телефон через USB з дозволеним налагодженням через USB.</translation>
+        <translation>Потрібен Elevated: налаштуйте його в Cloud Link › Налаштування › Потужність і дозволи › Elevated або під&apos;єднайте телефон через USB з дозволеним налагодженням через USB.</translation>
     </message>
     <message>
         <source>On your phone, open NectarLink › Settings › Permissions › Control from your PC and turn on the Accessibility service.</source>
-        <translation type="vanished">На телефоні відкрийте NectarLink › Налаштування › Дозволи › Керування з ПК і ввімкніть службу спеціальних можливостей.</translation>
+        <translation type="vanished">На телефоні відкрийте Cloud Link › Налаштування › Дозволи › Керування з ПК і ввімкніть службу спеціальних можливостей.</translation>
     </message>
     <message>
         <source>Needs Elevated: set it up in NectarLink › Settings › Permissions › Control from your PC, or connect the phone over USB with USB debugging allowed.</source>
-        <translation type="vanished">Потрібен Elevated: налаштуйте його в NectarLink › Налаштування › Дозволи › Керування з ПК або під&apos;єднайте телефон через USB з дозволеним налагодженням через USB.</translation>
+        <translation type="vanished">Потрібен Elevated: налаштуйте його в Cloud Link › Налаштування › Дозволи › Керування з ПК або під&apos;єднайте телефон через USB з дозволеним налагодженням через USB.</translation>
     </message>
     <message>
         <location filename="../qml/components/LockChip.qml" line="62"/>
         <source>On your phone, set NectarLink as the default SMS/Caller ID app when prompted.</source>
-        <translation>Коли телефон запитає, зробіть NectarLink типовим застосунком для SMS / визначення номера.</translation>
+        <translation>Коли телефон запитає, зробіть Cloud Link типовим застосунком для SMS / визначення номера.</translation>
     </message>
     <message>
         <location filename="../qml/components/LockChip.qml" line="65"/>
         <source>On your phone, open NectarLink and allow Notification access.</source>
-        <translation>На телефоні відкрийте NectarLink і дозвольте доступ до сповіщень.</translation>
+        <translation>На телефоні відкрийте Cloud Link і дозвольте доступ до сповіщень.</translation>
     </message>
     <message>
         <location filename="../qml/components/LockChip.qml" line="67"/>
         <source>On your phone, open NectarLink and allow Do Not Disturb access.</source>
-        <translation>На телефоні відкрийте NectarLink і дозвольте доступ до «Не турбувати».</translation>
+        <translation>На телефоні відкрийте Cloud Link і дозвольте доступ до «Не турбувати».</translation>
     </message>
     <message>
         <location filename="../qml/components/LockChip.qml" line="69"/>
         <source>On your phone, open NectarLink and allow Modify system settings.</source>
-        <translation>На телефоні відкрийте NectarLink і дозвольте змінювати системні налаштування.</translation>
+        <translation>На телефоні відкрийте Cloud Link і дозвольте змінювати системні налаштування.</translation>
     </message>
     <message>
         <location filename="../qml/components/LockChip.qml" line="70"/>
         <source>Open NectarLink on your phone and grant this permission in Settings.</source>
-        <translation>Відкрийте NectarLink на телефоні й надайте цей дозвіл у налаштуваннях.</translation>
+        <translation>Відкрийте Cloud Link на телефоні й надайте цей дозвіл у налаштуваннях.</translation>
     </message>
     <message>
         <location filename="../qml/components/LockChip.qml" line="72"/>
         <source>Open Settings › Camera to set up the NectarLink virtual camera add-on.</source>
-        <translation>Відкрийте Налаштування › Камера, щоб налаштувати доповнення віртуальної камери NectarLink.</translation>
+        <translation>Відкрийте Налаштування › Камера, щоб налаштувати доповнення віртуальної камери Cloud Link.</translation>
     </message>
     <message>
         <location filename="../qml/components/LockChip.qml" line="74"/>
@@ -9939,7 +9939,7 @@ What it needs
     </message>
     <message>
         <source>Open Settings › Camera &amp; Audio to set up the NectarLink virtual camera add-on.</source>
-        <translation type="vanished">Відкрийте Налаштування › Камера й звук, щоб налаштувати доповнення віртуальної камери NectarLink.</translation>
+        <translation type="vanished">Відкрийте Налаштування › Камера й звук, щоб налаштувати доповнення віртуальної камери Cloud Link.</translation>
     </message>
     <message>
         <source>Open Settings › Connection &amp; About and turn on Connect over mobile data.</source>
@@ -10234,7 +10234,7 @@ What it needs
     <message>
         <location filename="../qml/MediaFlyoutWindow.qml" line="18"/>
         <source>NectarLink Now playing</source>
-        <translation>NectarLink Зараз грає</translation>
+        <translation>Cloud Link Зараз грає</translation>
     </message>
     <message>
         <location filename="../qml/MediaFlyoutWindow.qml" line="154"/>
@@ -10255,7 +10255,7 @@ What it needs
     <message>
         <location filename="../qml/MediaFlyoutWindow.qml" line="289"/>
         <source>Open NectarLink</source>
-        <translation>Відкрити NectarLink</translation>
+        <translation>Відкрити Cloud Link</translation>
     </message>
 </context>
 <context>
@@ -10539,7 +10539,7 @@ What it needs
     <message>
         <location filename="rust_strings.h" line="652"/>
         <source>The phone doesn&apos;t send texts for this PC. Allow it in the NectarLink app on the phone.</source>
-        <translation>Телефон не надсилає SMS для цього ПК. Дозвольте це в застосунку NectarLink на телефоні.</translation>
+        <translation>Телефон не надсилає SMS для цього ПК. Дозвольте це в застосунку Cloud Link на телефоні.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="653"/>
@@ -10549,12 +10549,12 @@ What it needs
     <message>
         <location filename="rust_strings.h" line="657"/>
         <source>To reply to a group, update NectarLink on the phone.</source>
-        <translation>Щоб відповісти групі, оновіть NectarLink на телефоні.</translation>
+        <translation>Щоб відповісти групі, оновіть Cloud Link на телефоні.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="658"/>
         <source>To text a group, update NectarLink on the phone.</source>
-        <translation>Щоб написати групі, оновіть NectarLink на телефоні.</translation>
+        <translation>Щоб написати групі, оновіть Cloud Link на телефоні.</translation>
     </message>
 </context>
 <context>
@@ -11086,12 +11086,12 @@ What it needs
     <message>
         <location filename="../qml/pages/MessagesPage.qml" line="1491"/>
         <source>Update NectarLink on the phone to text a group</source>
-        <translation>Оновіть NectarLink на телефоні, щоб писати групі</translation>
+        <translation>Оновіть Cloud Link на телефоні, щоб писати групі</translation>
     </message>
     <message>
         <location filename="../qml/pages/MessagesPage.qml" line="1903"/>
         <source>Update NectarLink on the phone to reply to a group</source>
-        <translation>Оновіть NectarLink на телефоні, щоб відповісти групі</translation>
+        <translation>Оновіть Cloud Link на телефоні, щоб відповісти групі</translation>
     </message>
     <message>
         <location filename="../qml/pages/MessagesPage.qml" line="1907"/>
@@ -11222,12 +11222,12 @@ What it needs
     <message>
         <location filename="rust_strings.h" line="675"/>
         <source>Recording from %1, saved in Downloads/Nectarlink</source>
-        <translation>Запис з %1, збережено в Downloads/Nectarlink</translation>
+        <translation>Запис з %1, збережено в Downloads/Cloud Link</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="676"/>
         <source>Recording from %1, saved in Downloads\Nectarlink</source>
-        <translation>Запис з %1, збережено в Downloads\Nectarlink</translation>
+        <translation>Запис з %1, збережено в Downloads\Cloud Link</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="678"/>
@@ -11237,12 +11237,12 @@ What it needs
     <message>
         <location filename="rust_strings.h" line="679"/>
         <source>Saved %1 to Downloads/Nectarlink.</source>
-        <translation>%1 збережено в Downloads/Nectarlink.</translation>
+        <translation>%1 збережено в Downloads/Cloud Link.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="680"/>
         <source>Saved %1 to Downloads\Nectarlink.</source>
-        <translation>%1 збережено в Downloads\Nectarlink.</translation>
+        <translation>%1 збережено в Downloads\Cloud Link.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="682"/>
@@ -11252,12 +11252,12 @@ What it needs
     <message>
         <location filename="rust_strings.h" line="683"/>
         <source>Screenshot from %1, saved in Downloads/Nectarlink</source>
-        <translation>Знімок екрана з %1, збережено в Downloads/Nectarlink</translation>
+        <translation>Знімок екрана з %1, збережено в Downloads/Cloud Link</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="684"/>
         <source>Screenshot from %1, saved in Downloads\Nectarlink</source>
-        <translation>Знімок екрана з %1, збережено в Downloads\Nectarlink</translation>
+        <translation>Знімок екрана з %1, збережено в Downloads\Cloud Link</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="685"/>
@@ -11272,7 +11272,7 @@ What it needs
     <message>
         <location filename="rust_strings.h" line="687"/>
         <source>Set up Wireless debugging in NectarLink on the phone to open its apps here.</source>
-        <translation>Налаштуйте бездротове налагодження в NectarLink на телефоні, щоб відкривати тут його застосунки.</translation>
+        <translation>Налаштуйте бездротове налагодження в Cloud Link на телефоні, щоб відкривати тут його застосунки.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="688"/>
@@ -11282,7 +11282,7 @@ What it needs
     <message>
         <location filename="rust_strings.h" line="690"/>
         <source>The app didn&apos;t open on the phone. Try again, or open NectarLink on the phone to check Wireless debugging.</source>
-        <translation>Застосунок не відкрився на телефоні. Спробуйте ще раз або відкрийте NectarLink на телефоні й перевірте бездротове налагодження.</translation>
+        <translation>Застосунок не відкрився на телефоні. Спробуйте ще раз або відкрийте Cloud Link на телефоні й перевірте бездротове налагодження.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="692"/>
@@ -11322,7 +11322,7 @@ What it needs
     <message>
         <location filename="rust_strings.h" line="699"/>
         <source>This phone&apos;s app doesn&apos;t share its screen yet. Update NectarLink on the phone.</source>
-        <translation>Застосунок на цьому телефоні поки не ділиться екраном. Оновіть NectarLink на телефоні.</translation>
+        <translation>Застосунок на цьому телефоні поки не ділиться екраном. Оновіть Cloud Link на телефоні.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="700"/>
@@ -11372,7 +11372,7 @@ What it needs
     <message>
         <location filename="rust_strings.h" line="670"/>
         <source>On your phone, tap Allow / turn on Control from your PC in NectarLink</source>
-        <translation>На телефоні натисніть «Дозволити» або увімкніть «Керування з ПК» у NectarLink</translation>
+        <translation>На телефоні натисніть «Дозволити» або увімкніть «Керування з ПК» у Cloud Link</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="672"/>
@@ -11440,7 +11440,7 @@ What it needs
     <message>
         <location filename="rust_strings.h" line="707"/>
         <source>The phone doesn&apos;t share that with this PC. Allow it in NectarLink on the phone.</source>
-        <translation>Телефон не надає цього доступу цьому ПК. Дозвольте його в NectarLink на телефоні.</translation>
+        <translation>Телефон не надає цього доступу цьому ПК. Дозвольте його в Cloud Link на телефоні.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="708"/>
@@ -11518,7 +11518,7 @@ What it needs
     <message>
         <location filename="../qml/components/MirrorDragTray.qml" line="563"/>
         <source>Share a file with NectarLink from any app on the phone. It shows up here, ready to drag onto your PC.</source>
-        <translation>Поділіться файлом із NectarLink з будь-якого застосунку на телефоні. Він з&apos;явиться тут, і його можна буде перетягнути на ПК.</translation>
+        <translation>Поділіться файлом із Cloud Link з будь-якого застосунку на телефоні. Він з&apos;явиться тут, і його можна буде перетягнути на ПК.</translation>
     </message>
     <message>
         <location filename="../qml/components/MirrorDragTray.qml" line="564"/>
@@ -11533,12 +11533,12 @@ What it needs
     <message>
         <location filename="../qml/components/MirrorDragTray.qml" line="565"/>
         <source>Photos aren&apos;t shared with this PC. Turn them on for this phone in Settings, and allow them in NectarLink on the phone.</source>
-        <translation>Фото не надано цьому ПК. Увімкніть їх для цього телефона в налаштуваннях і дозвольте в NectarLink на телефоні.</translation>
+        <translation>Фото не надано цьому ПК. Увімкніть їх для цього телефона в налаштуваннях і дозвольте в Cloud Link на телефоні.</translation>
     </message>
     <message>
         <location filename="../qml/components/MirrorDragTray.qml" line="566"/>
         <source>Allow this PC to browse files in the NectarLink app on the phone, then try again.</source>
-        <translation>Дозвольте цьому ПК переглядати файли в застосунку NectarLink на телефоні й спробуйте ще раз.</translation>
+        <translation>Дозвольте цьому ПК переглядати файли в застосунку Cloud Link на телефоні й спробуйте ще раз.</translation>
     </message>
     <message>
         <location filename="../qml/components/MirrorDragTray.qml" line="567"/>
@@ -11576,12 +11576,12 @@ What it needs
     <message>
         <location filename="../qml/MirrorWindow.qml" line="112"/>
         <source>%1 · NectarLink</source>
-        <translation>%1 · NectarLink</translation>
+        <translation>%1 · Cloud Link</translation>
     </message>
     <message>
         <location filename="../qml/MirrorWindow.qml" line="112"/>
         <source>Phone screen · NectarLink</source>
-        <translation>Екран телефона · NectarLink</translation>
+        <translation>Екран телефона · Cloud Link</translation>
     </message>
     <message>
         <location filename="../qml/MirrorWindow.qml" line="1302"/>
@@ -11852,17 +11852,17 @@ What it needs
     <message>
         <location filename="../qml/MirrorWindow.qml" line="2065"/>
         <source>%1 runs on HarmonyOS, which doesn&apos;t let NectarLink control its screen. You can still view it.</source>
-        <translation>%1 працює на HarmonyOS, яка не дозволяє NectarLink керувати екраном. Переглядати його все одно можна.</translation>
+        <translation>%1 працює на HarmonyOS, яка не дозволяє Cloud Link керувати екраном. Переглядати його все одно можна.</translation>
     </message>
     <message>
         <location filename="../qml/MirrorWindow.qml" line="2066"/>
         <source>This phone runs on HarmonyOS, which doesn&apos;t let NectarLink control its screen. You can still view it.</source>
-        <translation>Цей телефон працює на HarmonyOS, яка не дозволяє NectarLink керувати екраном. Переглядати його все одно можна.</translation>
+        <translation>Цей телефон працює на HarmonyOS, яка не дозволяє Cloud Link керувати екраном. Переглядати його все одно можна.</translation>
     </message>
     <message>
         <location filename="../qml/MirrorWindow.qml" line="2067"/>
         <source>To control the phone, turn on Control from your PC in NectarLink&apos;s settings on the phone.</source>
-        <translation>Щоб керувати телефоном, увімкніть «Керування з ПК» в налаштуваннях NectarLink на телефоні.</translation>
+        <translation>Щоб керувати телефоном, увімкніть «Керування з ПК» в налаштуваннях Cloud Link на телефоні.</translation>
     </message>
     <message>
         <location filename="../qml/MirrorWindow.qml" line="2079"/>
@@ -12401,7 +12401,7 @@ What it needs
     <message>
         <location filename="../qml/pages/NotificationsPage.qml" line="534"/>
         <source>Turn on Notification access in NectarLink on your phone to see alerts here.</source>
-        <translation>Увімкніть Доступ до сповіщень у NectarLink на телефоні, щоб бачити сповіщення тут.</translation>
+        <translation>Увімкніть Доступ до сповіщень у Cloud Link на телефоні, щоб бачити сповіщення тут.</translation>
     </message>
     <message>
         <location filename="../qml/pages/NotificationsPage.qml" line="536"/>
@@ -12745,7 +12745,7 @@ What it needs
     <message>
         <location filename="../qml/pages/PairingPanel.qml" line="118"/>
         <source>Install NectarLink</source>
-        <translation>Встановіть NectarLink</translation>
+        <translation>Встановіть Cloud Link</translation>
     </message>
     <message>
         <location filename="../qml/pages/PairingPanel.qml" line="118"/>
@@ -12778,7 +12778,7 @@ What it needs
     <message>
         <location filename="../qml/pages/PairingPanel.qml" line="200"/>
         <source>Open NectarLink on your phone</source>
-        <translation>Відкрийте NectarLink на телефоні</translation>
+        <translation>Відкрийте Cloud Link на телефоні</translation>
     </message>
     <message>
         <location filename="../qml/pages/PairingPanel.qml" line="200"/>
@@ -12788,7 +12788,7 @@ What it needs
     <message>
         <location filename="../qml/pages/PairingPanel.qml" line="248"/>
         <source>On your phone, open NectarLink and choose “Pair nearby”. It shows up here. To pair another PC, open this on that PC too.</source>
-        <translation>На телефоні відкрийте NectarLink і виберіть «Спарити поблизу». Він з&apos;явиться тут. Щоб спарити інший ПК, відкрийте це й на тому ПК.</translation>
+        <translation>На телефоні відкрийте Cloud Link і виберіть «Спарити поблизу». Він з&apos;явиться тут. Щоб спарити інший ПК, відкрийте це й на тому ПК.</translation>
     </message>
     <message>
         <location filename="../qml/pages/PairingPanel.qml" line="278"/>
@@ -12912,7 +12912,7 @@ What it needs
     <message>
         <location filename="../qml/components/PermissionsSection.qml" line="53"/>
         <source>Open NectarLink on %1 to allow it.</source>
-        <translation>Відкрийте NectarLink на %1, щоб дозволити.</translation>
+        <translation>Відкрийте Cloud Link на %1, щоб дозволити.</translation>
     </message>
     <message>
         <location filename="../qml/components/PermissionsSection.qml" line="82"/>
@@ -13018,7 +13018,7 @@ What it needs
         <location filename="../qml/components/PermissionsSection.qml" line="252"/>
         <location filename="../qml/components/PermissionsSection.qml" line="287"/>
         <source>Needs NectarLink in its default folder, Program Files. Reinstall it there to use this; your settings and pairings stay.</source>
-        <translation>Потрібно, щоб NectarLink був у типовій папці, Program Files. Перевстановіть його туди, щоб цим користуватися; налаштування й пари збережуться.</translation>
+        <translation>Потрібно, щоб Cloud Link був у типовій папці, Program Files. Перевстановіть його туди, щоб цим користуватися; налаштування й пари збережуться.</translation>
     </message>
     <message>
         <location filename="../qml/components/PermissionsSection.qml" line="297"/>
@@ -13769,7 +13769,7 @@ What it needs
     <message>
         <location filename="rust_strings.h" line="768"/>
         <source>Another build of NectarLink is on this phone</source>
-        <translation>На цьому телефоні інша збірка NectarLink</translation>
+        <translation>На цьому телефоні інша збірка Cloud Link</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="769"/>
@@ -13809,7 +13809,7 @@ What it needs
     <message>
         <location filename="rust_strings.h" line="776"/>
         <source>NectarLink needs Android 8.0 or newer.</source>
-        <translation>NectarLink потребує Android 8.0 або новішого.</translation>
+        <translation>Cloud Link потребує Android 8.0 або новішого.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="777"/>
@@ -13854,7 +13854,7 @@ What it needs
     <message>
         <location filename="rust_strings.h" line="785"/>
         <source>There&apos;s nothing to install. Open NectarLink on the phone to pair it.</source>
-        <translation>Немає чого встановлювати. Відкрийте NectarLink на телефоні, щоб спарити його.</translation>
+        <translation>Немає чого встановлювати. Відкрийте Cloud Link на телефоні, щоб спарити його.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="786"/>
@@ -13867,12 +13867,12 @@ What it needs
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="149"/>
         <source>Put NectarLink on a phone over USB</source>
-        <translation>Встановити NectarLink на телефон через USB</translation>
+        <translation>Встановити Cloud Link на телефон через USB</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="157"/>
         <source>For phones that block installing from a browser, or when a cable is simply easier. NectarLink checks what&apos;s needed and walks you through the rest.</source>
-        <translation>Для телефонів, що блокують встановлення з браузера, або коли кабелем просто зручніше. NectarLink перевірить, що потрібно, і проведе вас через решту.</translation>
+        <translation>Для телефонів, що блокують встановлення з браузера, або коли кабелем просто зручніше. Cloud Link перевірить, що потрібно, і проведе вас через решту.</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="175"/>
@@ -13882,7 +13882,7 @@ What it needs
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="185"/>
         <source>USB is turned off for this copy of NectarLink.</source>
-        <translation>USB вимкнено для цієї копії NectarLink.</translation>
+        <translation>USB вимкнено для цієї копії Cloud Link.</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="186"/>
@@ -13897,17 +13897,17 @@ What it needs
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="197"/>
         <source>Ready. NectarLink uses the copy it downloaded from Google.</source>
-        <translation>Готово. NectarLink використовує копію, завантажену з Google.</translation>
+        <translation>Готово. Cloud Link використовує копію, завантажену з Google.</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="198"/>
         <source>Ready. NectarLink uses the ones already on this PC.</source>
-        <translation>Готово. NectarLink використовує ті, що вже є на цьому ПК.</translation>
+        <translation>Готово. Cloud Link використовує ті, що вже є на цьому ПК.</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="209"/>
         <source>This PC doesn&apos;t have them yet. NectarLink can get them from Google: about 8 MB, kept in NectarLink&apos;s own folder, and also used to connect phones over a cable.</source>
-        <translation>На цьому ПК їх ще немає. NectarLink може завантажити їх з Google: близько 8 МБ, зберігаються у власній папці NectarLink і також потрібні для підключення телефонів кабелем.</translation>
+        <translation>На цьому ПК їх ще немає. Cloud Link може завантажити їх з Google: близько 8 МБ, зберігаються у власній папці Cloud Link і також потрібні для підключення телефонів кабелем.</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="217"/>
@@ -14013,17 +14013,17 @@ What it needs
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="337"/>
         <source>Install NectarLink</source>
-        <translation>Встановіть NectarLink</translation>
+        <translation>Встановіть Cloud Link</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="347"/>
         <source>NectarLink %1 comes from its own releases on GitHub and is checked before it&apos;s sent to the phone.</source>
-        <translation>NectarLink %1 береться з його власних релізів на GitHub і перевіряється перед надсиланням на телефон.</translation>
+        <translation>Cloud Link %1 береться з його власних релізів на GitHub і перевіряється перед надсиланням на телефон.</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="348"/>
         <source>NectarLink comes from its own releases on GitHub and is checked before it&apos;s sent to the phone.</source>
-        <translation>NectarLink береться з його власних релізів на GitHub і перевіряється перед надсиланням на телефон.</translation>
+        <translation>Cloud Link береться з його власних релізів на GitHub і перевіряється перед надсиланням на телефон.</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="625"/>
@@ -14038,17 +14038,17 @@ What it needs
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="630"/>
         <source>NectarLink isn&apos;t on it yet</source>
-        <translation>NectarLink ще не встановлено</translation>
+        <translation>Cloud Link ще не встановлено</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="632"/>
         <source>has NectarLink %1, %2 is newer</source>
-        <translation>має NectarLink %1, %2 новіша</translation>
+        <translation>має Cloud Link %1, %2 новіша</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="634"/>
         <source>has NectarLink %1</source>
-        <translation>має NectarLink %1</translation>
+        <translation>має Cloud Link %1</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="649"/>
@@ -14069,12 +14069,12 @@ What it needs
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="670"/>
         <source>Downloading NectarLink… %1%</source>
-        <translation>Завантаження NectarLink… %1%</translation>
+        <translation>Завантаження Cloud Link… %1%</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="671"/>
         <source>Getting NectarLink…</source>
-        <translation>Отримуємо NectarLink…</translation>
+        <translation>Отримуємо Cloud Link…</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="673"/>
@@ -14094,7 +14094,7 @@ What it needs
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="718"/>
         <source>NectarLink %1 is installed and opening on the phone. Finish its setup there, then pair it with this PC from Home.</source>
-        <translation>NectarLink %1 встановлено, він відкривається на телефоні. Завершіть там налаштування, а потім спарте його з цим ПК на головній.</translation>
+        <translation>Cloud Link %1 встановлено, він відкривається на телефоні. Завершіть там налаштування, а потім спарте його з цим ПК на головній.</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="731"/>
@@ -14114,7 +14114,7 @@ What it needs
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="780"/>
         <source>Remove the NectarLink on %1 with everything it keeps, including the PCs it&apos;s paired with? This can&apos;t be undone.</source>
-        <translation>Видалити NectarLink на %1 з усіма даними, зокрема спареними ПК? Це не можна скасувати.</translation>
+        <translation>Видалити Cloud Link на %1 з усіма даними, зокрема спареними ПК? Це не можна скасувати.</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="786"/>
@@ -14142,7 +14142,7 @@ What it needs
     <message>
         <location filename="rust_strings.h" line="789"/>
         <source>Update NectarLink on %1 to use its microphone.</source>
-        <translation>Оновіть NectarLink на %1, щоб використовувати його мікрофон.</translation>
+        <translation>Оновіть Cloud Link на %1, щоб використовувати його мікрофон.</translation>
     </message>
 </context>
 <context>
@@ -14170,7 +14170,7 @@ What it needs
     <message>
         <location filename="rust_strings.h" line="794"/>
         <source>The phone doesn&apos;t share that with this PC. Allow it in the NectarLink app on the phone.</source>
-        <translation>Телефон не відкриває до цього доступ для цього ПК. Дозвольте його в застосунку NectarLink на телефоні.</translation>
+        <translation>Телефон не відкриває до цього доступ для цього ПК. Дозвольте його в застосунку Cloud Link на телефоні.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="795"/>
@@ -14309,12 +14309,12 @@ What it needs
     <message>
         <location filename="../qml/components/PhonePickerSheet.qml" line="428"/>
         <source>Allow this PC to browse files in the NectarLink app on the phone, then try again.</source>
-        <translation>Дозвольте цьому ПК переглядати файли в застосунку NectarLink на телефоні й спробуйте ще раз.</translation>
+        <translation>Дозвольте цьому ПК переглядати файли в застосунку Cloud Link на телефоні й спробуйте ще раз.</translation>
     </message>
     <message>
         <location filename="../qml/components/PhonePickerSheet.qml" line="429"/>
         <source>Grant access to files in the NectarLink app on %1.</source>
-        <translation>Надайте доступ до файлів у застосунку NectarLink на пристрої %1.</translation>
+        <translation>Надайте доступ до файлів у застосунку Cloud Link на пристрої %1.</translation>
     </message>
     <message>
         <location filename="../qml/components/PhonePickerSheet.qml" line="430"/>
@@ -14352,7 +14352,7 @@ What it needs
     <message>
         <location filename="../qml/components/PhonePictureRow.qml" line="44"/>
         <source>Needs NectarLink 0.1.7 on the phone.</source>
-        <translation>Потрібен NectarLink 0.1.7 на телефоні.</translation>
+        <translation>Потрібен Cloud Link 0.1.7 на телефоні.</translation>
     </message>
     <message>
         <location filename="../qml/components/PhonePictureRow.qml" line="45"/>
@@ -14481,7 +14481,7 @@ What it needs
         <location filename="rust_strings.h" line="796"/>
         <source>%1 couldn&apos;t ask to share its sound. Restart Elevated on the phone if it&apos;s running, or check that NectarLink can show notifications there.</source>
         <oldsource>%1 couldn&apos;t ask to share its sound. Check that NectarLink can show notifications on the phone.</oldsource>
-        <translation>%1 не зміг запитати дозвіл на показ звуку. Перезапустіть Elevated на телефоні, якщо він працює, або перевірте, чи NectarLink може показувати там сповіщення.</translation>
+        <translation>%1 не зміг запитати дозвіл на показ звуку. Перезапустіть Elevated на телефоні, якщо він працює, або перевірте, чи Cloud Link може показувати там сповіщення.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="797"/>
@@ -14511,7 +14511,7 @@ What it needs
     <message>
         <location filename="rust_strings.h" line="802"/>
         <source>Update NectarLink on %1 to play its sound here.</source>
-        <translation>Оновіть NectarLink на %1, щоб відтворювати його звук тут.</translation>
+        <translation>Оновіть Cloud Link на %1, щоб відтворювати його звук тут.</translation>
     </message>
 </context>
 <context>
@@ -14574,7 +14574,7 @@ What it needs
     <message>
         <location filename="rust_strings.h" line="814"/>
         <source>Update NectarLink on %1 to back up its photos.</source>
-        <translation>Оновіть NectarLink на %1, щоб робити резервні копії його фото.</translation>
+        <translation>Оновіть Cloud Link на %1, щоб робити резервні копії його фото.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="815"/>
@@ -14678,7 +14678,7 @@ What it needs
     <message>
         <location filename="rust_strings.h" line="848"/>
         <source>Update NectarLink on the phone to move originals. You can still save a copy.</source>
-        <translation>Оновіть NectarLink на телефоні, щоб переміщувати оригінали. Ви й далі можете зберегти копію.</translation>
+        <translation>Оновіть Cloud Link на телефоні, щоб переміщувати оригінали. Ви й далі можете зберегти копію.</translation>
     </message>
     <message>
         <source>Saved %1 to %2.</source>
@@ -14746,11 +14746,11 @@ What it needs
     </message>
     <message>
         <source>%1 of %2 couldn&apos;t be moved to %3. They&apos;re in Downloads\Nectarlink.</source>
-        <translation type="vanished">Не вдалося перемістити %1 з %2 до %3. Вони в Downloads\Nectarlink.</translation>
+        <translation type="vanished">Не вдалося перемістити %1 з %2 до %3. Вони в Downloads\Cloud Link.</translation>
     </message>
     <message>
         <source>The photo couldn&apos;t be copied. It&apos;s in Downloads\Nectarlink.</source>
-        <translation type="vanished">Не вдалося скопіювати фото. Воно в Downloads\Nectarlink.</translation>
+        <translation type="vanished">Не вдалося скопіювати фото. Воно в Downloads\Cloud Link.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="820"/>
@@ -15372,7 +15372,7 @@ What it needs
     <message>
         <location filename="rust_strings.h" line="854"/>
         <source>Update NectarLink on %1 to play on it.</source>
-        <translation>Оновіть NectarLink на %1, щоб відтворювати на ньому.</translation>
+        <translation>Оновіть Cloud Link на %1, щоб відтворювати на ньому.</translation>
     </message>
 </context>
 <context>
@@ -15481,7 +15481,7 @@ What it needs
         <location filename="../qml/components/QuitRow.qml" line="31"/>
         <location filename="../qml/components/QuitRow.qml" line="59"/>
         <source>Quit NectarLink</source>
-        <translation>Вийти з NectarLink</translation>
+        <translation>Вийти з Cloud Link</translation>
     </message>
     <message>
         <location filename="../qml/components/QuitRow.qml" line="32"/>
@@ -15494,7 +15494,7 @@ What it needs
     <message>
         <location filename="../qml/components/QuitSheet.qml" line="23"/>
         <source>Quit NectarLink?</source>
-        <translation>Вийти з NectarLink?</translation>
+        <translation>Вийти з Cloud Link?</translation>
     </message>
     <message>
         <location filename="../qml/components/QuitSheet.qml" line="48"/>
@@ -15961,7 +15961,7 @@ What it needs
         <location filename="../qml/components/ReportSheet.qml" line="104"/>
         <location filename="../qml/components/ReportSheet.qml" line="120"/>
         <source>What part of NectarLink?</source>
-        <translation>Яка частина NectarLink?</translation>
+        <translation>Яка частина Cloud Link?</translation>
     </message>
     <message>
         <location filename="../qml/components/ReportSheet.qml" line="124"/>
@@ -15993,7 +15993,7 @@ What it needs
     <message>
         <location filename="../qml/components/ReportSheet.qml" line="216"/>
         <source>This is everything in the report. It will be public on GitHub. It has no names, messages, files, numbers or addresses from NectarLink, only what you wrote above.</source>
-        <translation>Це все, що є у звіті. Він буде публічним на GitHub. У ньому немає імен, повідомлень, файлів, номерів чи адрес з NectarLink, лише те, що ви написали вище.</translation>
+        <translation>Це все, що є у звіті. Він буде публічним на GitHub. У ньому немає імен, повідомлень, файлів, номерів чи адрес з Cloud Link, лише те, що ви написали вище.</translation>
     </message>
     <message>
         <location filename="../qml/components/ReportSheet.qml" line="224"/>
@@ -16053,7 +16053,7 @@ What it needs
     <message>
         <location filename="../qml/components/ReportSheet.qml" line="315"/>
         <source>NectarLink couldn&apos;t reach the report service. It will send the report later by itself.</source>
-        <translation>NectarLink не зміг зв&apos;язатися зі службою звітів. Він сам надішле звіт пізніше.</translation>
+        <translation>Cloud Link не зміг зв&apos;язатися зі службою звітів. Він сам надішле звіт пізніше.</translation>
     </message>
     <message>
         <location filename="../qml/components/ReportSheet.qml" line="316"/>
@@ -16139,12 +16139,12 @@ What it needs
     <message>
         <location filename="rust_strings.h" line="898"/>
         <source>Send to %1 with NectarLink</source>
-        <translation>Надіслати на %1 через NectarLink</translation>
+        <translation>Надіслати на %1 через Cloud Link</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="899"/>
         <source>Send with NectarLink</source>
-        <translation>Надіслати через NectarLink</translation>
+        <translation>Надіслати через Cloud Link</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="900"/>
@@ -16189,7 +16189,7 @@ What it needs
     <message>
         <location filename="rust_strings.h" line="894"/>
         <source>Files are turned off for this device. Turn them on in NectarLink.</source>
-        <translation>Файли для цього пристрою вимкнено. Увімкніть їх у NectarLink.</translation>
+        <translation>Файли для цього пристрою вимкнено. Увімкніть їх у Cloud Link.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="897"/>
@@ -16219,7 +16219,7 @@ What it needs
     <message>
         <location filename="rust_strings.h" line="896"/>
         <source>Pair your phone in NectarLink to share with it.</source>
-        <translation>Спарте телефон у NectarLink, щоб ділитися з ним.</translation>
+        <translation>Спарте телефон у Cloud Link, щоб ділитися з ним.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="902"/>
@@ -16388,7 +16388,7 @@ What it needs
     <message>
         <location filename="../qml/components/SettingsLogic.qml" line="136"/>
         <source>Needs a newer NectarLink on %1</source>
-        <translation>Потрібна новіша версія NectarLink на %1</translation>
+        <translation>Потрібна новіша версія Cloud Link на %1</translation>
     </message>
     <message>
         <location filename="../qml/components/SettingsLogic.qml" line="138"/>
@@ -16513,7 +16513,7 @@ What it needs
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5413"/>
         <source>Keep NectarLink windows, mirrored screens, and popups out of screen shares and screenshots.</source>
-        <translation>Вікна NectarLink, віддзеркалені екрани та спливні вікна не потрапляють у показ екрана й на знімки екрана.</translation>
+        <translation>Вікна Cloud Link, віддзеркалені екрани та спливні вікна не потрапляють у показ екрана й на знімки екрана.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5759"/>
@@ -16983,12 +16983,12 @@ What it needs
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="4434"/>
         <source>NectarLink follows the system unless you pick one.</source>
-        <translation>NectarLink використовує мову системи, якщо ви не виберете іншу.</translation>
+        <translation>Cloud Link використовує мову системи, якщо ви не виберете іншу.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="4433"/>
         <source>NectarLink follows Windows unless you pick one.</source>
-        <translation>NectarLink використовує мову Windows, якщо ви не виберете іншу.</translation>
+        <translation>Cloud Link використовує мову Windows, якщо ви не виберете іншу.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="3912"/>
@@ -17233,7 +17233,7 @@ What it needs
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="6307"/>
         <source>Support NectarLink</source>
-        <translation>Підтримати NectarLink</translation>
+        <translation>Підтримати Cloud Link</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="124"/>
@@ -17266,7 +17266,7 @@ What it needs
     </message>
     <message>
         <source>Makes text and everything else bigger. Applies when you restart NectarLink.</source>
-        <translation type="vanished">Збільшує текст і все інше. Застосовується після перезапуску NectarLink.</translation>
+        <translation type="vanished">Збільшує текст і все інше. Застосовується після перезапуску Cloud Link.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="2746"/>
@@ -17898,7 +17898,7 @@ What it needs
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="1700"/>
         <source>Pause pop-ups on Home stays on until you resume them, even when NectarLink or the PC restarts.</source>
-        <translation>«Призупинити спливні вікна» на головній діє, доки ви їх не відновите, навіть після перезапуску NectarLink чи ПК.</translation>
+        <translation>«Призупинити спливні вікна» на головній діє, доки ви їх не відновите, навіть після перезапуску Cloud Link чи ПК.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="1711"/>
@@ -18503,7 +18503,7 @@ What it needs
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="168"/>
         <source>Use it as this PC&apos;s camera, as NectarLink Webcam.</source>
-        <translation>Використовуйте його як камеру цього ПК, як NectarLink Webcam.</translation>
+        <translation>Використовуйте його як камеру цього ПК, як Cloud Link Webcam.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="172"/>
@@ -19083,7 +19083,7 @@ What it needs
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="2952"/>
         <source>Needs NectarLink signed with an Apple Developer ID, which this preview isn&apos;t yet. macOS only adds a camera from a signed app.</source>
-        <translation>Потрібен NectarLink, підписаний Apple Developer ID, а ця попередня версія ще не підписана. macOS додає камеру лише з підписаної програми.</translation>
+        <translation>Потрібен Cloud Link, підписаний Apple Developer ID, а ця попередня версія ще не підписана. macOS додає камеру лише з підписаної програми.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="2954"/>
@@ -19237,7 +19237,7 @@ What it needs
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="3860"/>
         <source>Makes everything bigger, text included. Applies when you restart NectarLink.</source>
-        <translation>Збільшує все, зокрема текст. Застосовується після перезапуску NectarLink.</translation>
+        <translation>Збільшує все, зокрема текст. Застосовується після перезапуску Cloud Link.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="3878"/>
@@ -19706,7 +19706,7 @@ What it needs
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5837"/>
         <source>Applies when NectarLink restarts.</source>
-        <translation>Застосовується після перезапуску NectarLink.</translation>
+        <translation>Застосовується після перезапуску Cloud Link.</translation>
     </message>
     <message>
         <source>Connect, pair, install the app and start Elevated over a USB cable. Your phone asks once to allow USB debugging.</source>
@@ -19714,7 +19714,7 @@ What it needs
     </message>
     <message>
         <source>Off: NectarLink never asks a phone on a cable for USB debugging. Wi-Fi works as usual.</source>
-        <translation type="vanished">Вимкнено: NectarLink ніколи не просить телефон на кабелі про налагодження через USB. Wi-Fi працює як завжди.</translation>
+        <translation type="vanished">Вимкнено: Cloud Link ніколи не просить телефон на кабелі про налагодження через USB. Wi-Fi працює як завжди.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5913"/>
@@ -19876,7 +19876,7 @@ What it needs
         <location filename="../qml/pages/SettingsPage.qml" line="6055"/>
         <location filename="../qml/pages/SettingsPage.qml" line="6243"/>
         <source>NectarLink %1</source>
-        <translation>NectarLink %1</translation>
+        <translation>Cloud Link %1</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="6244"/>
@@ -19918,7 +19918,7 @@ What it needs
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="6139"/>
         <source>It&apos;s the same for everyone who uses NectarLink on this PC.</source>
-        <translation>Однаково для всіх, хто користується NectarLink на цьому ПК.</translation>
+        <translation>Однаково для всіх, хто користується Cloud Link на цьому ПК.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="6156"/>
@@ -19988,7 +19988,7 @@ What it needs
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="6281"/>
         <source>Follow me. I post what&apos;s coming to NectarLink and other things I make.</source>
-        <translation>Стежте за мною. Я пишу про те, що готується в NectarLink, і про інші свої проєкти.</translation>
+        <translation>Стежте за мною. Я пишу про те, що готується в Cloud Link, і про інші свої проєкти.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="6294"/>
@@ -20003,7 +20003,7 @@ What it needs
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="6308"/>
         <source>NectarLink is free and open source. If it makes your days a little easier, you can help keep it going. Thank you!</source>
-        <translation>NectarLink безкоштовний і з відкритим кодом. Якщо він хоч трохи полегшує вам життя, ви можете допомогти йому розвиватися. Дякуємо!</translation>
+        <translation>Cloud Link безкоштовний і з відкритим кодом. Якщо він хоч трохи полегшує вам життя, ви можете допомогти йому розвиватися. Дякуємо!</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="6313"/>
@@ -20048,7 +20048,7 @@ What it needs
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="6576"/>
         <source>The phone asks once to let this PC in. NectarLink there also needs All files access, or this folder under Selected folders only.</source>
-        <translation>Телефон один раз попросить впустити цей ПК. NectarLink там також потребує доступу до всіх файлів або цієї папки в «Лише вибрані папки».</translation>
+        <translation>Телефон один раз попросить впустити цей ПК. Cloud Link там також потребує доступу до всіх файлів або цієї папки в «Лише вибрані папки».</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="6579"/>
@@ -20161,7 +20161,7 @@ What it needs
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="6829"/>
         <source>Wi-Fi networks this PC has joined before. Your system keeps their passwords; NectarLink never sees them.</source>
-        <translation>Мережі Wi-Fi, до яких цей ПК уже підключався. Їхні паролі зберігає система; NectarLink їх ніколи не бачить.</translation>
+        <translation>Мережі Wi-Fi, до яких цей ПК уже підключався. Їхні паролі зберігає система; Cloud Link їх ніколи не бачить.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="6830"/>
@@ -20171,7 +20171,7 @@ What it needs
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="6832"/>
         <source>Wi-Fi networks this PC has joined before. Windows keeps their passwords; NectarLink never sees them.</source>
-        <translation>Мережі Wi-Fi, до яких цей ПК уже підключався. Їхні паролі зберігає Windows; NectarLink їх ніколи не бачить.</translation>
+        <translation>Мережі Wi-Fi, до яких цей ПК уже підключався. Їхні паролі зберігає Windows; Cloud Link їх ніколи не бачить.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="6833"/>
@@ -20286,7 +20286,7 @@ What it needs
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5840"/>
         <source>Off: NectarLink never asks a phone on a cable for USB debugging. Wi-Fi works as usual, and Elevated can still start over Wireless debugging on the phone.</source>
-        <translation>Вимкнено: NectarLink ніколи не просить телефон на кабелі про налагодження через USB. Wi-Fi працює як завжди, а Elevated і далі запускається через бездротове налагодження на телефоні.</translation>
+        <translation>Вимкнено: Cloud Link ніколи не просить телефон на кабелі про налагодження через USB. Wi-Fi працює як завжди, а Elevated і далі запускається через бездротове налагодження на телефоні.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5862"/>
@@ -20525,7 +20525,7 @@ What it needs
     </message>
     <message>
         <source>Open NectarLink</source>
-        <translation type="vanished">Відкрити NectarLink</translation>
+        <translation type="vanished">Відкрити Cloud Link</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="4569"/>
@@ -20707,12 +20707,12 @@ What it needs
         <location filename="../qml/components/UnlockExtra.qml" line="70"/>
         <location filename="../qml/pages/SettingsPage.qml" line="2950"/>
         <source>Needs NectarLink in its default folder, Program Files. Reinstall it there to use this; your settings and pairings stay.</source>
-        <translation>Потрібно, щоб NectarLink був у типовій папці, Program Files. Перевстановіть його туди, щоб цим користуватися; налаштування й пари збережуться.</translation>
+        <translation>Потрібно, щоб Cloud Link був у типовій папці, Program Files. Перевстановіть його туди, щоб цим користуватися; налаштування й пари збережуться.</translation>
     </message>
     <message>
         <location filename="../qml/components/UnlockExtra.qml" line="151"/>
         <source>Windows only loads this from NectarLink in Program Files. Reinstall it in its default folder, then turn this off and on.</source>
-        <translation>Windows завантажує це лише з NectarLink у Program Files. Перевстановіть його в типову папку, потім вимкніть і ввімкніть це.</translation>
+        <translation>Windows завантажує це лише з Cloud Link у Program Files. Перевстановіть його в типову папку, потім вимкніть і ввімкніть це.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="3340"/>
@@ -20723,7 +20723,7 @@ What it needs
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="3342"/>
         <source>Pressing Play in NectarLink pauses whatever else is playing on this PC and your phones.</source>
-        <translation>Натискання «Відтворити» в NectarLink призупиняє все інше, що грає на цьому ПК і ваших телефонах.</translation>
+        <translation>Натискання «Відтворити» в Cloud Link призупиняє все інше, що грає на цьому ПК і ваших телефонах.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="3354"/>
@@ -20806,7 +20806,7 @@ What it needs
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="301"/>
         <source>Quit NectarLink</source>
-        <translation>Вийти з NectarLink</translation>
+        <translation>Вийти з Cloud Link</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="302"/>
@@ -20862,7 +20862,7 @@ What it needs
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="1680"/>
         <source>Change this in NectarLink on %1</source>
-        <translation>Змінити можна в NectarLink на %1</translation>
+        <translation>Змінити можна в Cloud Link на %1</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="1681"/>
@@ -20905,7 +20905,7 @@ What it needs
     <message>
         <location filename="rust_strings.h" line="915"/>
         <source>Couldn&apos;t uninstall NectarLink: %1</source>
-        <translation>Не вдалося видалити NectarLink: %1</translation>
+        <translation>Не вдалося видалити Cloud Link: %1</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="920"/>
@@ -20935,7 +20935,7 @@ What it needs
     <message>
         <location filename="rust_strings.h" line="926"/>
         <source>The uninstaller is missing. Reinstall NectarLink, then uninstall it.</source>
-        <translation>Деінсталятора немає. Перевстановіть NectarLink, а потім видаліть його.</translation>
+        <translation>Деінсталятора немає. Перевстановіть Cloud Link, а потім видаліть його.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="927"/>
@@ -20970,7 +20970,7 @@ What it needs
     <message>
         <location filename="rust_strings.h" line="912"/>
         <source>Closing NectarLink</source>
-        <translation>Закриття NectarLink</translation>
+        <translation>Закриття Cloud Link</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="913"/>
@@ -21018,17 +21018,17 @@ What it needs
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="57"/>
         <source>Uninstall NectarLink</source>
-        <translation>Видалити NectarLink</translation>
+        <translation>Видалити Cloud Link</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="57"/>
         <source>NectarLink Setup</source>
-        <translation>Встановлення NectarLink</translation>
+        <translation>Встановлення Cloud Link</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="73"/>
         <source>Install NectarLink in</source>
-        <translation>Встановити NectarLink у</translation>
+        <translation>Встановити Cloud Link у</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="126"/>
@@ -21041,12 +21041,12 @@ What it needs
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="194"/>
         <source>NectarLink</source>
-        <translation>NectarLink</translation>
+        <translation>Cloud Link</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="223"/>
         <source>Couldn&apos;t uninstall NectarLink</source>
-        <translation>Не вдалося видалити NectarLink</translation>
+        <translation>Не вдалося видалити Cloud Link</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="223"/>
@@ -21056,27 +21056,27 @@ What it needs
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="225"/>
         <source>Uninstalling NectarLink</source>
-        <translation>Видалення NectarLink</translation>
+        <translation>Видалення Cloud Link</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="226"/>
         <source>Updating NectarLink</source>
-        <translation>Оновлення NectarLink</translation>
+        <translation>Оновлення Cloud Link</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="227"/>
         <source>Installing NectarLink</source>
-        <translation>Встановлення NectarLink</translation>
+        <translation>Встановлення Cloud Link</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="228"/>
         <source>Uninstall NectarLink?</source>
-        <translation>Видалити NectarLink?</translation>
+        <translation>Видалити Cloud Link?</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="243"/>
         <source>Sorry to see you go. This uninstalls NectarLink and deletes its settings and pairings on this PC. Files you received stay in %1.</source>
-        <translation>Шкода, що ви йдете. Це видалить NectarLink, його налаштування й спарювання на цьому ПК. Отримані файли лишаться в %1.</translation>
+        <translation>Шкода, що ви йдете. Це видалить Cloud Link, його налаштування й спарювання на цьому ПК. Отримані файли лишаться в %1.</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="245"/>
@@ -21126,7 +21126,7 @@ What it needs
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="305"/>
         <source>Keep NectarLink</source>
-        <translation>Залишити NectarLink</translation>
+        <translation>Залишити Cloud Link</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="363"/>
@@ -21157,12 +21157,12 @@ What it needs
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="476"/>
         <source>NectarLink is uninstalled</source>
-        <translation>NectarLink видалено</translation>
+        <translation>Cloud Link видалено</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="476"/>
         <source>NectarLink is ready</source>
-        <translation>NectarLink готовий</translation>
+        <translation>Cloud Link готовий</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="488"/>
@@ -21187,12 +21187,12 @@ What it needs
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="538"/>
         <source>Open NectarLink</source>
-        <translation>Відкрити NectarLink</translation>
+        <translation>Відкрити Cloud Link</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="598"/>
         <source>NectarLink goes into Program Files, or the folder you choose, for everyone on this PC. Setup also:</source>
-        <translation>NectarLink встановлюється в Program Files або вибрану вами папку для всіх користувачів цього ПК. Інсталятор також:</translation>
+        <translation>Cloud Link встановлюється в Program Files або вибрану вами папку для всіх користувачів цього ПК. Інсталятор також:</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="600"/>
@@ -21243,7 +21243,7 @@ What it needs
     <message>
         <location filename="../qml/ShelfWindow.qml" line="20"/>
         <source>NectarLink Shelf</source>
-        <translation>NectarLink Shelf</translation>
+        <translation>Cloud Link Shelf</translation>
     </message>
     <message>
         <location filename="../qml/ShelfWindow.qml" line="369"/>
@@ -21595,7 +21595,7 @@ What it needs
     <message>
         <location filename="../qml/components/StarPrompt.qml" line="317"/>
         <source>Enjoying NectarLink?</source>
-        <translation>Подобається NectarLink?</translation>
+        <translation>Подобається Cloud Link?</translation>
     </message>
     <message>
         <location filename="../qml/components/StarPrompt.qml" line="327"/>
@@ -21623,12 +21623,12 @@ What it needs
     <message>
         <location filename="rust_strings.h" line="938"/>
         <source>On the phone, allow All files access for NectarLink.</source>
-        <translation>На телефоні дозвольте NectarLink доступ до всіх файлів.</translation>
+        <translation>На телефоні дозвольте Cloud Link доступ до всіх файлів.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="939"/>
         <source>On the phone, turn on Browse this phone&apos;s storage in File Explorer in NectarLink.</source>
-        <translation>На телефоні в NectarLink увімкніть «Переглядати сховище цього телефона у Провіднику».</translation>
+        <translation>На телефоні в Cloud Link увімкніть «Переглядати сховище цього телефона у Провіднику».</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="940"/>
@@ -22128,7 +22128,7 @@ What it needs
     <message>
         <location filename="rust_strings.h" line="975"/>
         <source>Accept in NectarLink to save to %1</source>
-        <translation>Прийміть у NectarLink, щоб зберегти в %1</translation>
+        <translation>Прийміть у Cloud Link, щоб зберегти в %1</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="977"/>
@@ -22182,15 +22182,15 @@ What it needs
     </message>
     <message>
         <source>Accept in NectarLink to save to Downloads\Nectarlink</source>
-        <translation type="vanished">Прийміть у NectarLink, щоб зберегти в Downloads\Nectarlink</translation>
+        <translation type="vanished">Прийміть у Cloud Link, щоб зберегти в Downloads\Cloud Link</translation>
     </message>
     <message>
         <source>From %1, opened from Downloads\Nectarlink</source>
-        <translation type="vanished">Від %1, відкрито з Downloads\Nectarlink</translation>
+        <translation type="vanished">Від %1, відкрито з Downloads\Cloud Link</translation>
     </message>
     <message>
         <source>From %1, saved in Downloads\Nectarlink</source>
-        <translation type="vanished">Від %1, збережено в Downloads\Nectarlink</translation>
+        <translation type="vanished">Від %1, збережено в Downloads\Cloud Link</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="971"/>
@@ -22231,7 +22231,7 @@ What it needs
     <message>
         <location filename="../qml/components/TrayClickRows.qml" line="32"/>
         <source>Open NectarLink</source>
-        <translation>Відкрити NectarLink</translation>
+        <translation>Відкрити Cloud Link</translation>
     </message>
     <message>
         <location filename="../qml/components/TrayClickRows.qml" line="33"/>
@@ -22413,27 +22413,27 @@ What it needs
     <message>
         <location filename="rust_strings.h" line="990"/>
         <source>NectarLink %1 is available</source>
-        <translation>Доступний NectarLink %1</translation>
+        <translation>Доступний Cloud Link %1</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="991"/>
         <source>NectarLink %1 is available.</source>
-        <translation>Доступний NectarLink %1.</translation>
+        <translation>Доступний Cloud Link %1.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="992"/>
         <source>NectarLink is still on the version you had. Try again from Settings.</source>
-        <translation>NectarLink досі на попередній версії. Спробуйте ще раз з налаштувань.</translation>
+        <translation>Cloud Link досі на попередній версії. Спробуйте ще раз з налаштувань.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="993"/>
         <source>NectarLink is up to date.</source>
-        <translation>NectarLink оновлено до останньої версії.</translation>
+        <translation>Cloud Link оновлено до останньої версії.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="994"/>
         <source>NectarLink is updated to %1</source>
-        <translation>NectarLink оновлено до %1</translation>
+        <translation>Cloud Link оновлено до %1</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="995"/>
@@ -22473,7 +22473,7 @@ What it needs
     <message>
         <location filename="rust_strings.h" line="1002"/>
         <source>The update is installed. Restart NectarLink to use it.</source>
-        <translation>Оновлення встановлено. Перезапустіть NectarLink, щоб ним користуватися.</translation>
+        <translation>Оновлення встановлено. Перезапустіть Cloud Link, щоб ним користуватися.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="1005"/>
@@ -22683,7 +22683,7 @@ What it needs
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="1562"/>
         <source>Keep NectarLink ready in the system tray when you sign in.</source>
-        <translation>Тримати NectarLink напоготові в системному треї після входу в систему.</translation>
+        <translation>Тримати Cloud Link напоготові в системному треї після входу в систему.</translation>
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="1630"/>
@@ -22728,7 +22728,7 @@ What it needs
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="97"/>
         <source>Welcome to NectarLink</source>
-        <translation>Вітаємо в NectarLink</translation>
+        <translation>Вітаємо в Cloud Link</translation>
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="98"/>
@@ -22738,7 +22738,7 @@ What it needs
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="99"/>
         <source>Install NectarLink on your phone</source>
-        <translation>Встановіть NectarLink на телефон</translation>
+        <translation>Встановіть Cloud Link на телефон</translation>
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="100"/>
@@ -22778,7 +22778,7 @@ What it needs
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="110"/>
         <source>Scan the QR code from the NectarLink Android app, or pick your phone from nearby devices.</source>
-        <translation>Відскануйте QR-код у застосунку NectarLink на Android або виберіть телефон серед пристроїв поблизу.</translation>
+        <translation>Відскануйте QR-код у застосунку Cloud Link на Android або виберіть телефон серед пристроїв поблизу.</translation>
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="111"/>
@@ -22938,7 +22938,7 @@ What it needs
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="1478"/>
         <source>macOS asks the first time NectarLink shows one. Change it any time in System Settings › Notifications.</source>
-        <translation>macOS запитає, коли NectarLink уперше покаже сповіщення. Змінити це можна будь-коли в Системні параметри › Сповіщення.</translation>
+        <translation>macOS запитає, коли Cloud Link уперше покаже сповіщення. Змінити це можна будь-коли в Системні параметри › Сповіщення.</translation>
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="1481"/>
@@ -22958,7 +22958,7 @@ What it needs
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="1485"/>
         <source>Notifications are off for NectarLink in Windows Settings.</source>
-        <translation>Сповіщення для NectarLink вимкнено в налаштуваннях Windows.</translation>
+        <translation>Сповіщення для Cloud Link вимкнено в налаштуваннях Windows.</translation>
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="1500"/>
@@ -22973,7 +22973,7 @@ What it needs
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="1561"/>
         <source>Keep NectarLink ready in the menu bar when you log in.</source>
-        <translation>Тримати NectarLink напоготові в рядку меню після входу в систему.</translation>
+        <translation>Тримати Cloud Link напоготові в рядку меню після входу в систему.</translation>
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="1629"/>
@@ -23003,7 +23003,7 @@ What it needs
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="1672"/>
         <source>Open the NectarLink Android app whenever you are ready to scan the QR code.</source>
-        <translation>Відкрийте застосунок NectarLink на Android, коли будете готові відсканувати QR-код.</translation>
+        <translation>Відкрийте застосунок Cloud Link на Android, коли будете готові відсканувати QR-код.</translation>
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="1677"/>
@@ -23013,7 +23013,7 @@ What it needs
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="1682"/>
         <source>Browse every feature in NectarLink, see what permissions it needs, and jump straight to it.</source>
-        <translation>Перегляньте всі функції NectarLink, які дозволи їм потрібні, і переходьте просто до них.</translation>
+        <translation>Перегляньте всі функції Cloud Link, які дозволи їм потрібні, і переходьте просто до них.</translation>
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="1758"/>
@@ -23061,7 +23061,7 @@ What it needs
     <message>
         <location filename="rust_strings.h" line="1009"/>
         <source>Allow NectarLink Webcam in System Settings › General › Login Items &amp; Extensions › Camera Extensions, then try again.</source>
-        <translation>Дозвольте NectarLink Webcam у розділі Системні параметри › Загальні › Елементи входу та розширення › Розширення камери і спробуйте ще раз.</translation>
+        <translation>Дозвольте Cloud Link Webcam у розділі Системні параметри › Загальні › Елементи входу та розширення › Розширення камери і спробуйте ще раз.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="1010"/>
@@ -23108,7 +23108,7 @@ What it needs
     <message>
         <location filename="rust_strings.h" line="1016"/>
         <source>Move NectarLink.app to the Applications folder, then try again.</source>
-        <translation>Перемістіть NectarLink.app у папку «Програми» і спробуйте ще раз.</translation>
+        <translation>Перемістіть Cloud Link.app у папку «Програми» і спробуйте ще раз.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="1017"/>
@@ -23188,7 +23188,7 @@ What it needs
     <message>
         <location filename="rust_strings.h" line="1032"/>
         <source>The camera extension isn&apos;t inside this copy of NectarLink.app.</source>
-        <translation>У цій копії NectarLink.app немає розширення камери.</translation>
+        <translation>У цій копії Cloud Link.app немає розширення камери.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="1033"/>
@@ -23208,7 +23208,7 @@ What it needs
     <message>
         <location filename="rust_strings.h" line="1036"/>
         <source>The camera extension wasn&apos;t approved in time. Click Set up again, then turn on NectarLink Webcam in System Settings › General › Login Items &amp; Extensions › Camera Extensions.</source>
-        <translation>Розширення камери не схвалено вчасно. Натисніть «Налаштувати» ще раз, а потім увімкніть NectarLink Webcam у розділі Системні параметри › Загальні › Елементи входу та розширення › Розширення камери.</translation>
+        <translation>Розширення камери не схвалено вчасно. Натисніть «Налаштувати» ще раз, а потім увімкніть Cloud Link Webcam у розділі Системні параметри › Загальні › Елементи входу та розширення › Розширення камери.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="1037"/>
@@ -23243,17 +23243,17 @@ What it needs
     <message>
         <location filename="rust_strings.h" line="1043"/>
         <source>This copy of NectarLink doesn&apos;t include the camera extension. Install NectarLink from its DMG into the Applications folder.</source>
-        <translation>Ця копія NectarLink не містить розширення камери. Встановіть NectarLink з його DMG у папку «Програми».</translation>
+        <translation>Ця копія Cloud Link не містить розширення камери. Встановіть Cloud Link з його DMG у папку «Програми».</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="1044"/>
         <source>This phone can&apos;t share its screen. Update NectarLink on the phone.</source>
-        <translation>Цей телефон не може показувати свій екран. Оновіть NectarLink на телефоні.</translation>
+        <translation>Цей телефон не може показувати свій екран. Оновіть Cloud Link на телефоні.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="1045"/>
         <source>This phone&apos;s app doesn&apos;t support Webcam yet. Update NectarLink on the phone.</source>
-        <translation>Застосунок на цьому телефоні ще не підтримує вебкамеру. Оновіть NectarLink на телефоні.</translation>
+        <translation>Застосунок на цьому телефоні ще не підтримує вебкамеру. Оновіть Cloud Link на телефоні.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="1046"/>
@@ -23273,7 +23273,7 @@ What it needs
     <message>
         <location filename="rust_strings.h" line="1049"/>
         <source>Waiting for your approval: turn on NectarLink Webcam in System Settings › General › Login Items &amp; Extensions › Camera Extensions.</source>
-        <translation>Очікування вашого схвалення: увімкніть NectarLink Webcam у розділі Системні параметри › Загальні › Елементи входу та розширення › Розширення камери.</translation>
+        <translation>Очікування вашого схвалення: увімкніть Cloud Link Webcam у розділі Системні параметри › Загальні › Елементи входу та розширення › Розширення камери.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="1050"/>
@@ -23288,7 +23288,7 @@ What it needs
     <message>
         <location filename="rust_strings.h" line="1052"/>
         <source>macOS didn&apos;t let this copy of NectarLink install the camera extension: its signature or provisioning profile doesn&apos;t allow system extensions.</source>
-        <translation>macOS не дозволила цій копії NectarLink встановити розширення камери: її підпис або профіль забезпечення не дозволяє системні розширення.</translation>
+        <translation>macOS не дозволила цій копії Cloud Link встановити розширення камери: її підпис або профіль забезпечення не дозволяє системні розширення.</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="1053"/>
@@ -23311,12 +23311,12 @@ What it needs
     <message>
         <location filename="../qml/pages/WelcomePage.qml" line="36"/>
         <source>Welcome to NectarLink</source>
-        <translation>Вітаємо в NectarLink</translation>
+        <translation>Вітаємо в Cloud Link</translation>
     </message>
     <message>
         <location filename="../qml/pages/WelcomePage.qml" line="46"/>
         <source>NectarLink couldn&apos;t start.</source>
-        <translation>Не вдалося запустити NectarLink.</translation>
+        <translation>Не вдалося запустити Cloud Link.</translation>
     </message>
     <message>
         <location filename="../qml/pages/WelcomePage.qml" line="47"/>
@@ -23383,7 +23383,7 @@ What it needs
     <message>
         <location filename="../qml/components/YourReportsSheet.qml" line="27"/>
         <source>NectarLink</source>
-        <translation>NectarLink</translation>
+        <translation>Cloud Link</translation>
     </message>
     <message>
         <location filename="../qml/components/YourReportsSheet.qml" line="28"/>
@@ -23408,7 +23408,7 @@ What it needs
     <message>
         <location filename="../qml/components/YourReportsSheet.qml" line="77"/>
         <source>Reports sent from NectarLink stay here for 30 days, with the answers to them. You can reply from here without a GitHub account. Replies are public on GitHub, like the report.</source>
-        <translation>Звіти, надіслані з NectarLink, лишаються тут 30 днів разом із відповідями. Відповідати можна звідси без облікового запису GitHub. Відповіді публічні на GitHub, як і звіт.</translation>
+        <translation>Звіти, надіслані з Cloud Link, лишаються тут 30 днів разом із відповідями. Відповідати можна звідси без облікового запису GitHub. Відповіді публічні на GitHub, як і звіт.</translation>
     </message>
     <message>
         <location filename="../qml/components/YourReportsSheet.qml" line="84"/>
@@ -23453,7 +23453,7 @@ What it needs
     <message>
         <location filename="../qml/components/YourReportsSheet.qml" line="203"/>
         <source>This report was sent before replies from NectarLink, so answer it on GitHub.</source>
-        <translation>Цей звіт надіслано до появи відповідей із NectarLink, тож відповідайте на GitHub.</translation>
+        <translation>Цей звіт надіслано до появи відповідей із Cloud Link, тож відповідайте на GitHub.</translation>
     </message>
     <message>
         <location filename="../qml/components/YourReportsSheet.qml" line="228"/>

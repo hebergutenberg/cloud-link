@@ -169,7 +169,7 @@
     <message>
         <location filename="rust_strings.h" line="8"/>
         <source>%1. Open NectarLink to allow or deny it.</source>
-        <translation>%1。許可または拒否するには NectarLink を開いてください。</translation>
+        <translation>%1。許可または拒否するには Cloud Link を開いてください。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="9"/>
@@ -207,7 +207,7 @@
     </message>
     <message>
         <source>Its settings file has comments or something NectarLink can&apos;t safely change. Paste the lines below into it instead.</source>
-        <translation type="vanished">設定ファイルにコメントなど NectarLink が安全に変更できない内容があります。代わりに下の行を貼り付けてください。</translation>
+        <translation type="vanished">設定ファイルにコメントなど Cloud Link が安全に変更できない内容があります。代わりに下の行を貼り付けてください。</translation>
     </message>
     <message>
         <source>The app doesn&apos;t seem to be installed on this PC.</source>
@@ -369,7 +369,7 @@
         <location filename="../qml/components/AgentsSection.qml" line="105"/>
         <location filename="../qml/components/AgentsSection.qml" line="110"/>
         <source>Let AI agents use NectarLink</source>
-        <translation>AI エージェントに NectarLink の使用を許可</translation>
+        <translation>AI エージェントに Cloud Link の使用を許可</translation>
     </message>
     <message>
         <location filename="../qml/components/AgentsSection.qml" line="107"/>
@@ -379,7 +379,7 @@
     <message>
         <location filename="../qml/components/AgentsSection.qml" line="108"/>
         <source>AI assistants on this PC can read and act through NectarLink, with your approval.</source>
-        <translation>この PC の AI アシスタントが、あなたの承認のもと NectarLink を通じて読み取りや操作を行えます。</translation>
+        <translation>この PC の AI アシスタントが、あなたの承認のもと Cloud Link を通じて読み取りや操作を行えます。</translation>
     </message>
     <message>
         <location filename="../qml/components/AgentsSection.qml" line="196"/>
@@ -443,7 +443,7 @@
     </message>
     <message>
         <source>Claude Code, Codex, Cursor and other AI assistants on this PC can read and act through NectarLink, with your approval.</source>
-        <translation type="vanished">この PC の Claude Code、Codex、Cursor などの AI アシスタントが、あなたの許可のもとで NectarLink を通して読み取りや操作を行えます。</translation>
+        <translation type="vanished">この PC の Claude Code、Codex、Cursor などの AI アシスタントが、あなたの許可のもとで Cloud Link を通して読み取りや操作を行えます。</translation>
     </message>
     <message>
         <location filename="../qml/components/AgentsSection.qml" line="120"/>
@@ -510,7 +510,7 @@
     </message>
     <message>
         <source>Done. Restart %1 so it picks up NectarLink.</source>
-        <translation type="vanished">完了しました。NectarLink を読み込ませるために %1 を再起動してください。</translation>
+        <translation type="vanished">完了しました。Cloud Link を読み込ませるために %1 を再起動してください。</translation>
     </message>
     <message>
         <source>Or add it yourself:</source>
@@ -685,27 +685,27 @@
     <message>
         <location filename="rust_strings.h" line="30"/>
         <source>NectarLink · %1</source>
-        <translation>NectarLink · %1</translation>
+        <translation>Cloud Link · %1</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="31"/>
         <source>NectarLink · %1 devices connected</source>
-        <translation>NectarLink · %1台のデバイスが接続済み</translation>
+        <translation>Cloud Link · %1台のデバイスが接続済み</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="32"/>
         <source>NectarLink · 1 device connected</source>
-        <translation>NectarLink · 1台接続済み</translation>
+        <translation>Cloud Link · 1台接続済み</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="33"/>
         <source>NectarLink · no devices paired</source>
-        <translation>NectarLink · ペアリング済みデバイスなし</translation>
+        <translation>Cloud Link · ペアリング済みデバイスなし</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="34"/>
         <source>NectarLink · not connected</source>
-        <translation>NectarLink · 未接続</translation>
+        <translation>Cloud Link · 未接続</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="36"/>
@@ -715,7 +715,7 @@
     <message>
         <location filename="rust_strings.h" line="38"/>
         <source>Open NectarLink</source>
-        <translation>NectarLinkを開く</translation>
+        <translation>Cloud Linkを開く</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="39"/>
@@ -730,7 +730,7 @@
     <message>
         <location filename="rust_strings.h" line="41"/>
         <source>Quit NectarLink</source>
-        <translation>NectarLinkを終了</translation>
+        <translation>Cloud Linkを終了</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="42"/>
@@ -830,7 +830,7 @@
     <message>
         <location filename="rust_strings.h" line="26"/>
         <source>Installing. NectarLink reopens by itself.</source>
-        <translation>インストールしています。NectarLink は自動的に再起動します。</translation>
+        <translation>インストールしています。Cloud Link は自動的に再起動します。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="35"/>
@@ -963,7 +963,7 @@
     <message>
         <location filename="rust_strings.h" line="80"/>
         <source>The phone needs %1, so NectarLink leaves it as it is.</source>
-        <translation>%1 はスマートフォンに必要なため、NectarLink はそのままにします。</translation>
+        <translation>%1 はスマートフォンに必要なため、Cloud Link はそのままにします。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="81"/>
@@ -1030,7 +1030,7 @@
     <message>
         <location filename="../qml/pages/AppsPage.qml" line="81"/>
         <source>Set up Wireless debugging in NectarLink on the phone to open its apps here.</source>
-        <translation>スマートフォンのNectarLinkでワイヤレス デバッグを設定すると、ここでアプリを開けます。</translation>
+        <translation>スマートフォンのCloud Linkでワイヤレス デバッグを設定すると、ここでアプリを開けます。</translation>
     </message>
     <message>
         <location filename="../qml/pages/AppsPage.qml" line="257"/>
@@ -1221,7 +1221,7 @@
     <message>
         <location filename="../qml/pages/AppsPage.qml" line="80"/>
         <source>Opening apps in windows needs Elevated running on the phone. Set it up in NectarLink on the phone, or plug the phone into this PC with USB debugging on. A cable also needs adb on this PC: Settings › Install on a phone gets it.</source>
-        <translation>アプリをウィンドウで開くには、スマートフォンで Elevated が実行されている必要があります。スマートフォンの NectarLink で設定するか、USB デバッグをオンにしてスマートフォンをこの PC に接続してください。ケーブル接続には、この PC に adb も必要です。設定 › スマートフォンにインストール から入手できます。</translation>
+        <translation>アプリをウィンドウで開くには、スマートフォンで Elevated が実行されている必要があります。スマートフォンの Cloud Link で設定するか、USB デバッグをオンにしてスマートフォンをこの PC に接続してください。ケーブル接続には、この PC に adb も必要です。設定 › スマートフォンにインストール から入手できます。</translation>
     </message>
     <message>
         <location filename="../qml/pages/AppsPage.qml" line="507"/>
@@ -1469,7 +1469,7 @@
     <message>
         <location filename="../qml/components/CallAudioTestCard.qml" line="181"/>
         <source>This PC only: the phone&apos;s NectarLink doesn&apos;t offer this test (update it, or check that calls through this PC are on for it). It records 5 seconds, then plays them back.</source>
-        <translation>このPCのみ: スマートフォンの NectarLink はこのテストに対応していません (アップデートするか、このPCでの通話がオンになっているか確認してください)。5 秒間録音してから再生します。</translation>
+        <translation>このPCのみ: スマートフォンの Cloud Link はこのテストに対応していません (アップデートするか、このPCでの通話がオンになっているか確認してください)。5 秒間録音してから再生します。</translation>
     </message>
     <message>
         <location filename="../qml/components/CallAudioTestCard.qml" line="190"/>
@@ -1808,7 +1808,7 @@
     <message>
         <location filename="rust_strings.h" line="117"/>
         <source>This phone doesn&apos;t let NectarLink reach its calls&apos; sound.</source>
-        <translation>このスマートフォンではNectarLinkによる通話音声の取得が許可されていません。</translation>
+        <translation>このスマートフォンではCloud Linkによる通話音声の取得が許可されていません。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="118"/>
@@ -1818,12 +1818,12 @@
     <message>
         <location filename="rust_strings.h" line="120"/>
         <source>Windows keeps NectarLink off the microphone. Turn on Settings › Privacy &amp; security › Microphone › Let desktop apps access your microphone, then try again.</source>
-        <translation>Windows が NectarLink のマイク使用をブロックしています。設定 › プライバシーとセキュリティ › マイク › デスクトップ アプリがマイクにアクセスできるようにする をオンにして、もう一度お試しください。</translation>
+        <translation>Windows が Cloud Link のマイク使用をブロックしています。設定 › プライバシーとセキュリティ › マイク › デスクトップ アプリがマイクにアクセスできるようにする をオンにして、もう一度お試しください。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="121"/>
         <source>macOS keeps NectarLink off the microphone. Turn on System Settings › Privacy &amp; Security › Microphone › NectarLink, then try again.</source>
-        <translation>macOS が NectarLink のマイク使用をブロックしています。システム設定 › プライバシーとセキュリティ › マイク › NectarLink をオンにして、もう一度お試しください。</translation>
+        <translation>macOS が Cloud Link のマイク使用をブロックしています。システム設定 › プライバシーとセキュリティ › マイク › Cloud Link をオンにして、もう一度お試しください。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="111"/>
@@ -1898,7 +1898,7 @@
     <message>
         <location filename="rust_strings.h" line="115"/>
         <source>The phone doesn&apos;t place calls for this PC. Allow it in the NectarLink app on the phone.</source>
-        <translation>スマートフォンはこの PC からの発信を許可していません。スマートフォンの NectarLink アプリで許可してください。</translation>
+        <translation>スマートフォンはこの PC からの発信を許可していません。スマートフォンの Cloud Link アプリで許可してください。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="116"/>
@@ -2210,7 +2210,7 @@
     <message>
         <location filename="../qml/CameraWindow.qml" line="35"/>
         <source>Phone camera · NectarLink</source>
-        <translation>スマートフォンのカメラ · NectarLink</translation>
+        <translation>スマートフォンのカメラ · Cloud Link</translation>
     </message>
     <message>
         <location filename="../qml/CameraWindow.qml" line="289"/>
@@ -2324,7 +2324,7 @@
     <message>
         <location filename="rust_strings.h" line="129"/>
         <source>Update NectarLink on the device to chat.</source>
-        <translation>チャットするにはデバイスの NectarLink を更新してください。</translation>
+        <translation>チャットするにはデバイスの Cloud Link を更新してください。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="125"/>
@@ -2408,7 +2408,7 @@
     <message>
         <location filename="../qml/pages/ChatPage.qml" line="22"/>
         <source>Update NectarLink on %1 to chat</source>
-        <translation>チャットするには %1 の NectarLink を更新してください</translation>
+        <translation>チャットするには %1 の Cloud Link を更新してください</translation>
     </message>
     <message>
         <location filename="../qml/pages/ChatPage.qml" line="97"/>
@@ -2579,7 +2579,7 @@
     <message>
         <location filename="rust_strings.h" line="141"/>
         <source>Update NectarLink on %1 to send it images.</source>
-        <translation>画像を送信するには、%1でNectarLinkを更新してください。</translation>
+        <translation>画像を送信するには、%1でCloud Linkを更新してください。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="142"/>
@@ -2750,17 +2750,17 @@
     <message>
         <location filename="../qml/components/CloseChoiceRow.qml" line="21"/>
         <source>Your desktop has no system tray, so closing the window quits NectarLink.</source>
-        <translation>このデスクトップにはシステム トレイがないため、ウィンドウを閉じると NectarLink は終了します。</translation>
+        <translation>このデスクトップにはシステム トレイがないため、ウィンドウを閉じると Cloud Link は終了します。</translation>
     </message>
     <message>
         <location filename="../qml/components/CloseChoiceRow.qml" line="22"/>
         <source>Keep NectarLink running in the menu bar, or quit it.</source>
-        <translation>NectarLink をメニューバーで動作させ続けるか、終了します。</translation>
+        <translation>Cloud Link をメニューバーで動作させ続けるか、終了します。</translation>
     </message>
     <message>
         <location filename="../qml/components/CloseChoiceRow.qml" line="23"/>
         <source>Keep NectarLink running in the tray, or quit it.</source>
-        <translation>NectarLink をトレイで動作させ続けるか、終了します。</translation>
+        <translation>Cloud Link をトレイで動作させ続けるか、終了します。</translation>
     </message>
     <message>
         <location filename="../qml/components/CloseChoiceRow.qml" line="37"/>
@@ -3038,7 +3038,7 @@
     <message>
         <location filename="rust_strings.h" line="229"/>
         <source>Opened Recordings folder. Start a voice note in NectarLink on %1 to send it here.</source>
-        <translation>録音フォルダーを開きました。%1 の NectarLink でボイスメモを開始して、ここに送信します。</translation>
+        <translation>録音フォルダーを開きました。%1 の Cloud Link でボイスメモを開始して、ここに送信します。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="231"/>
@@ -3213,7 +3213,7 @@
     <message>
         <location filename="rust_strings.h" line="279"/>
         <source>Stream %1&apos;s camera into the NectarLink virtual webcam</source>
-        <translation>%1のカメラ映像をNectarLinkの仮想ウェブカメラにストリーミングする</translation>
+        <translation>%1のカメラ映像をCloud Linkの仮想ウェブカメラにストリーミングする</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="280"/>
@@ -3623,7 +3623,7 @@
     <message>
         <location filename="rust_strings.h" line="238"/>
         <source>Quit NectarLink</source>
-        <translation>NectarLinkを終了</translation>
+        <translation>Cloud Linkを終了</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="276"/>
@@ -3759,12 +3759,12 @@
     <message>
         <location filename="rust_strings.h" line="328"/>
         <source>“%1” is no longer open, so NectarLink didn’t paste automatically. Switch to the window where you want your photo from %2 and click Paste into active window, or press Ctrl+V anywhere.</source>
-        <translation>「%1」が閉じられたため、NectarLink は自動で貼り付けませんでした。%2 の写真を貼り付けたいウィンドウに切り替えて「アクティブなウィンドウに貼り付け」をクリックするか、任意の場所で Ctrl+V を押してください。</translation>
+        <translation>「%1」が閉じられたため、Cloud Link は自動で貼り付けませんでした。%2 の写真を貼り付けたいウィンドウに切り替えて「アクティブなウィンドウに貼り付け」をクリックするか、任意の場所で Ctrl+V を押してください。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="329"/>
         <source>“%1” is no longer open, so NectarLink didn’t paste automatically. Switch to the window where you want your scanned document from %2 and click Paste into active window, or press Ctrl+V anywhere.</source>
-        <translation>「%1」が閉じられたため、NectarLink は自動で貼り付けませんでした。%2 でスキャンしたドキュメントを貼り付けたいウィンドウに切り替えて「アクティブなウィンドウに貼り付け」をクリックするか、任意の場所で Ctrl+V を押してください。</translation>
+        <translation>「%1」が閉じられたため、Cloud Link は自動で貼り付けませんでした。%2 でスキャンしたドキュメントを貼り付けたいウィンドウに切り替えて「アクティブなウィンドウに貼り付け」をクリックするか、任意の場所で Ctrl+V を押してください。</translation>
     </message>
 </context>
 <context>
@@ -3785,12 +3785,12 @@
     <message>
         <location filename="../qml/components/CrashCard.qml" line="54"/>
         <source>NectarLink closed unexpectedly</source>
-        <translation>NectarLink が予期せず終了しました</translation>
+        <translation>Cloud Link が予期せず終了しました</translation>
     </message>
     <message>
         <location filename="../qml/components/CrashCard.qml" line="63"/>
         <source>This crash is fixed in NectarLink %1. Update to get the fix.</source>
-        <translation>このクラッシュは NectarLink %1 で修正されています。アップデートして修正を適用してください。</translation>
+        <translation>このクラッシュは Cloud Link %1 で修正されています。アップデートして修正を適用してください。</translation>
     </message>
     <message>
         <location filename="../qml/components/CrashCard.qml" line="65"/>
@@ -3799,12 +3799,12 @@
     </message>
     <message>
         <source>A crash report helps fix it. It says where in NectarLink it happened and which versions you run, nothing personal.</source>
-        <translation type="vanished">クラッシュレポートは修正に役立ちます。NectarLink のどこで起きたかと使用中のバージョンだけで、個人的な情報は含まれません。</translation>
+        <translation type="vanished">クラッシュレポートは修正に役立ちます。Cloud Link のどこで起きたかと使用中のバージョンだけで、個人的な情報は含まれません。</translation>
     </message>
     <message>
         <location filename="../qml/components/CrashCard.qml" line="66"/>
         <source>A crash report helps fix it. It becomes a public issue on GitHub, with where in NectarLink it happened, your devices&apos; versions, systems and models, their checks and how features have been doing.</source>
-        <translation>クラッシュレポートは修正に役立ちます。GitHub の公開 Issue として投稿され、NectarLink のどこで起きたか、お使いのデバイスのバージョン・システム・機種、チェック結果、各機能の動作状況が含まれます。</translation>
+        <translation>クラッシュレポートは修正に役立ちます。GitHub の公開 Issue として投稿され、Cloud Link のどこで起きたか、お使いのデバイスのバージョン・システム・機種、チェック結果、各機能の動作状況が含まれます。</translation>
     </message>
     <message>
         <location filename="../qml/components/CrashCard.qml" line="74"/>
@@ -4703,7 +4703,7 @@
     <message>
         <location filename="rust_strings.h" line="371"/>
         <source>via NectarLink</source>
-        <translation>NectarLink 経由</translation>
+        <translation>Cloud Link 経由</translation>
     </message>
 </context>
 <context>
@@ -4747,12 +4747,12 @@
     <message>
         <location filename="rust_strings.h" line="373"/>
         <source>%1 Open NectarLink on the phone and keep both on the same network. If the phone asks to run in the background, allow it.</source>
-        <translation>%1 スマートフォンでNectarLinkを開き、両方を同じネットワークに接続したままにします。スマートフォンからバックグラウンドでの実行を求められた場合は、許可してください。</translation>
+        <translation>%1 スマートフォンでCloud Linkを開き、両方を同じネットワークに接続したままにします。スマートフォンからバックグラウンドでの実行を求められた場合は、許可してください。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="374"/>
         <source>%1 announces itself at %2, which isn&apos;t in a private range such as 192.168.x.x. NectarLink connects on such a network once both apps are up to date. Until then, turn on Connect over mobile data on both, or connect with a USB cable.</source>
-        <translation>%1 は %2 で自身を通知しますが、このアドレスは 192.168.x.x のようなプライベート範囲ではありません。両方のアプリが最新の状態になれば、NectarLink はこのようなネットワーク上でも接続できるようになります。それまでは、双方で「モバイルデータ通信経由で接続」を有効にするか、USBケーブルで接続してください。</translation>
+        <translation>%1 は %2 で自身を通知しますが、このアドレスは 192.168.x.x のようなプライベート範囲ではありません。両方のアプリが最新の状態になれば、Cloud Link はこのようなネットワーク上でも接続できるようになります。それまでは、双方で「モバイルデータ通信経由で接続」を有効にするか、USBケーブルで接続してください。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="375"/>
@@ -4822,7 +4822,7 @@
     <message>
         <location filename="rust_strings.h" line="389"/>
         <source>A firewall rule blocks incoming NectarLink connections. Allow it, and your phone can connect.</source>
-        <translation>ファイアウォールのルールがNectarLinkからの接続をブロックしています。これを許可すると、スマートフォンが接続できるようになります。</translation>
+        <translation>ファイアウォールのルールがCloud Linkからの接続をブロックしています。これを許可すると、スマートフォンが接続できるようになります。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="390"/>
@@ -4902,22 +4902,22 @@
     <message>
         <location filename="rust_strings.h" line="406"/>
         <source>NectarLink can&apos;t show its icon in the top bar</source>
-        <translation>NectarLinkのアイコンが上部バーに表示されません</translation>
+        <translation>Cloud Linkのアイコンが上部バーに表示されません</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="407"/>
         <source>NectarLink is in the top bar</source>
-        <translation>NectarLinkは上部バーにあります</translation>
+        <translation>Cloud Linkは上部バーにあります</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="408"/>
         <source>NectarLink isn&apos;t allowed through Windows Firewall</source>
-        <translation>NectarLinkはWindows ファイアウォールで許可されていません</translation>
+        <translation>Cloud LinkはWindows ファイアウォールで許可されていません</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="409"/>
         <source>NectarLink isn&apos;t allowed through the firewall</source>
-        <translation>NectarLinkはファイアウォールで許可されていません</translation>
+        <translation>Cloud Linkはファイアウォールで許可されていません</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="410"/>
@@ -4942,27 +4942,27 @@
     <message>
         <location filename="rust_strings.h" line="414"/>
         <source>On Huawei / Honor: open Settings → Battery → App launch, turn off Manage automatically for NectarLink, and keep Auto-launch, Secondary launch, and Run in background on.</source>
-        <translation>Huawei / Honorの場合：設定 → バッテリー → アプリの起動を開き、NectarLinkの「自動的に管理」をオフにし、「自動起動」「セカンダリ起動」「バックグラウンドで実行」はオンのままにします。</translation>
+        <translation>Huawei / Honorの場合：設定 → バッテリー → アプリの起動を開き、Cloud Linkの「自動的に管理」をオフにし、「自動起動」「セカンダリ起動」「バックグラウンドで実行」はオンのままにします。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="415"/>
         <source>On OnePlus / OxygenOS: open Settings → Apps → App management → NectarLink → Battery usage and turn on Allow background activity and Allow auto-launch.</source>
-        <translation>OnePlus / OxygenOSの場合：設定 → アプリ → アプリ管理 → NectarLink → バッテリー使用量を開き、「バックグラウンド動作を許可」と「自動起動を許可」をオンにします。</translation>
+        <translation>OnePlus / OxygenOSの場合：設定 → アプリ → アプリ管理 → Cloud Link → バッテリー使用量を開き、「バックグラウンド動作を許可」と「自動起動を許可」をオンにします。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="416"/>
         <source>On Oppo / Realme: open Settings → Apps → App management → NectarLink → Battery usage and turn on Allow background activity and Allow auto-launch.</source>
-        <translation>Oppo / Realmeの場合：設定 → アプリ → アプリ管理 → NectarLink → バッテリー使用量を開き、「バックグラウンド動作を許可」と「自動起動を許可」をオンにします。</translation>
+        <translation>Oppo / Realmeの場合：設定 → アプリ → アプリ管理 → Cloud Link → バッテリー使用量を開き、「バックグラウンド動作を許可」と「自動起動を許可」をオンにします。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="417"/>
         <source>On Pixel: open Settings → Apps → See all apps → NectarLink → App battery usage, tap Allow background usage, and choose Unrestricted.</source>
-        <translation>Pixelの場合：「設定」→「アプリ」→「すべてのアプリを表示」→「NectarLink」→「アプリのバッテリー使用量」を開き、「バックグラウンドでの使用を許可」をタップして、「制限なし」を選択してください。</translation>
+        <translation>Pixelの場合：「設定」→「アプリ」→「すべてのアプリを表示」→「Cloud Link」→「アプリのバッテリー使用量」を開き、「バックグラウンドでの使用を許可」をタップして、「制限なし」を選択してください。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="418"/>
         <source>On Samsung: open Settings → Apps → NectarLink → Battery and choose Unrestricted, then in Device care → Battery → Background usage limits make sure NectarLink is never put to sleep.</source>
-        <translation>Samsung端末の場合：「設定」→「アプリ」→「NectarLink」→「バッテリー」の順に開き、「制限なし」を選択してください。次に、「デバイスケア」→「バッテリー」→「バックグラウンド使用制限」で、NectarLinkがスリープ状態にならないように設定してください。</translation>
+        <translation>Samsung端末の場合：「設定」→「アプリ」→「Cloud Link」→「バッテリー」の順に開き、「制限なし」を選択してください。次に、「デバイスケア」→「バッテリー」→「バックグラウンド使用制限」で、Cloud Linkがスリープ状態にならないように設定してください。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="419"/>
@@ -4972,12 +4972,12 @@
     <message>
         <location filename="rust_strings.h" line="420"/>
         <source>On Vivo / OriginOS / Funtouch: open Settings → Battery → Background power consumption management → NectarLink and choose Unrestricted, and allow Autostart.</source>
-        <translation>Vivo / OriginOS / Funtouch の場合：「設定」→「バッテリー」→「バックグラウンド消費電力管理」→「NectarLink」の順に開き、「制限なし」を選択して「自動起動」を許可してください。</translation>
+        <translation>Vivo / OriginOS / Funtouch の場合：「設定」→「バッテリー」→「バックグラウンド消費電力管理」→「Cloud Link」の順に開き、「制限なし」を選択して「自動起動」を許可してください。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="421"/>
         <source>On Xiaomi / HyperOS / MIUI: open Settings → Apps → Manage apps → NectarLink, turn on Autostart, and set Battery saver to No restrictions.</source>
-        <translation>Xiaomi / HyperOS / MIUIの場合：設定 → アプリ → アプリの管理 → NectarLinkを開き、自動起動をオンにし、バッテリー セーバーを「制限なし」に設定してください。</translation>
+        <translation>Xiaomi / HyperOS / MIUIの場合：設定 → アプリ → アプリの管理 → Cloud Linkを開き、自動起動をオンにし、バッテリー セーバーを「制限なし」に設定してください。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="422"/>
@@ -5027,7 +5027,7 @@
     <message>
         <location filename="rust_strings.h" line="433"/>
         <source>Phones on a USB cable connect through adb. NectarLink starts it every minute or so; start it now if a phone on a cable isn&apos;t showing up.</source>
-        <translation>USBケーブル接続のスマートフォンはadb経由で接続されます。NectarLinkは約1分ごとにこれを起動します。ケーブル接続のスマートフォンが表示されない場合は、今すぐ起動してください。</translation>
+        <translation>USBケーブル接続のスマートフォンはadb経由で接続されます。Cloud Linkは約1分ごとにこれを起動します。ケーブル接続のスマートフォンが表示されない場合は、今すぐ起動してください。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="434"/>
@@ -5067,12 +5067,12 @@
     <message>
         <location filename="rust_strings.h" line="441"/>
         <source>Testing the speed needs a newer NectarLink on %1</source>
-        <translation>速度をテストするには、%1 に新しいバージョンの NectarLink が必要です</translation>
+        <translation>速度をテストするには、%1 に新しいバージョンの Cloud Link が必要です</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="442"/>
         <source>The firewall blocks NectarLink</source>
-        <translation>ファイアウォールがNectarLinkをブロックしています</translation>
+        <translation>ファイアウォールがCloud Linkをブロックしています</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="443"/>
@@ -5112,7 +5112,7 @@
     <message>
         <location filename="rust_strings.h" line="450"/>
         <source>This PC reaches %1, but reconnecting to this PC is off on it. On the phone, open NectarLink and tap Reconnect for this PC.</source>
-        <translation>この PC から %1 には届いていますが、%1 側でこの PC への再接続がオフになっています。スマホで NectarLink を開き、この PC の「再接続」をタップしてください。</translation>
+        <translation>この PC から %1 には届いていますが、%1 側でこの PC への再接続がオフになっています。スマホで Cloud Link を開き、この PC の「再接続」をタップしてください。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="451"/>
@@ -5127,7 +5127,7 @@
     <message>
         <location filename="rust_strings.h" line="453"/>
         <source>To connect over a cable, NectarLink can get Android&apos;s USB tools from Google for you, and the phone needs USB debugging on. Wi-Fi works without them.</source>
-        <translation>ケーブルで接続する場合、NectarLinkがGoogleからAndroidのUSBツールを取得できます。なお、スマートフォン側でUSB デバッグを有効にしておく必要があります。Wi-Fiの場合はこれらの設定は不要です。</translation>
+        <translation>ケーブルで接続する場合、Cloud LinkがGoogleからAndroidのUSBツールを取得できます。なお、スマートフォン側でUSB デバッグを有効にしておく必要があります。Wi-Fiの場合はこれらの設定は不要です。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="454"/>
@@ -5142,7 +5142,7 @@
     <message>
         <location filename="rust_strings.h" line="456"/>
         <source>Windows Firewall blocks NectarLink</source>
-        <translation>Windows ファイアウォールがNectarLinkをブロックしています</translation>
+        <translation>Windows ファイアウォールがCloud Linkをブロックしています</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="457"/>
@@ -5333,7 +5333,7 @@
     <message>
         <location filename="../qml/EdgeDropWindow.qml" line="16"/>
         <source>NectarLink Drop</source>
-        <translation>NectarLink Drop</translation>
+        <translation>Cloud Link Drop</translation>
     </message>
     <message>
         <location filename="../qml/EdgeDropWindow.qml" line="52"/>
@@ -5429,7 +5429,7 @@
     <message>
         <location filename="../qml/components/FeatureDeviceCards.qml" line="143"/>
         <source>Open NectarLink on %1 to allow it.</source>
-        <translation>許可するには %1 で NectarLink を開いてください。</translation>
+        <translation>許可するには %1 で Cloud Link を開いてください。</translation>
     </message>
     <message>
         <location filename="../qml/components/FeatureDeviceCards.qml" line="179"/>
@@ -5600,7 +5600,7 @@
     <message>
         <location filename="../qml/pages/FeaturesGuidePage.qml" line="598"/>
         <source>Every feature in NectarLink, what it needs, and where to find it.</source>
-        <translation>NectarLinkの全機能、必要な要件、および各機能の場所。</translation>
+        <translation>Cloud Linkの全機能、必要な要件、および各機能の場所。</translation>
     </message>
     <message>
         <location filename="../qml/pages/FeaturesGuidePage.qml" line="636"/>
@@ -5894,7 +5894,7 @@
     <message>
         <location filename="../qml/pages/FeaturesGuidePage.qml" line="262"/>
         <source>Use your phone camera as the NectarLink Virtual Camera in Zoom, Teams, Meet, and OBS.</source>
-        <translation>Zoom、Teams、Meet、OBSで、スマートフォンのカメラをNectarLink仮想カメラとして使用できます。</translation>
+        <translation>Zoom、Teams、Meet、OBSで、スマートフォンのカメラをCloud Link仮想カメラとして使用できます。</translation>
     </message>
     <message>
         <location filename="../qml/pages/FeaturesGuidePage.qml" line="263"/>
@@ -6247,7 +6247,7 @@
     <message>
         <location filename="../qml/components/FirstCloseSheet.qml" line="38"/>
         <source>Keep NectarLink running in the tray?</source>
-        <translation>NectarLink をトレイで動作させ続けますか？</translation>
+        <translation>Cloud Link をトレイで動作させ続けますか？</translation>
     </message>
     <message>
         <location filename="../qml/components/FirstCloseSheet.qml" line="46"/>
@@ -6317,10 +6317,10 @@
 3. Open the Pair step in the setup walkthrough, or click + (Pair a new device) at the bottom of the left rail.
 4. Scan the QR code from the NectarLink Android app, or select your phone from the nearby devices list and confirm that the 6-digit code matches on both screens.
 5. Choose which features to share for that phone and grant only the Android permissions you want to use.</source>
-        <translation>1. PC（Windows、Mac または Linux）とAndroidスマートフォン（Android 8.0 以降）にNectarLinkをインストールします。
+        <translation>1. PC（Windows、Mac または Linux）とAndroidスマートフォン（Android 8.0 以降）にCloud Linkをインストールします。
 2. 両方のデバイスを同じWi-Fiネットワークに接続するか、USBケーブルでスマートフォンをPCに接続します。
 3. セットアップ手順の「ペアリング」ステップを開くか、左側レール下部の「+」（新しいデバイスをペアリング）をクリックします。
-4. NectarLink AndroidアプリのQRコードをスキャンするか、周辺デバイス一覧からスマートフォンを選択し、両方の画面で6桁のコードが一致していることを確認します。
+4. Cloud Link AndroidアプリのQRコードをスキャンするか、周辺デバイス一覧からスマートフォンを選択し、両方の画面で6桁のコードが一致していることを確認します。
 5. そのスマートフォンで共有する機能を選択し、使用したいAndroidの権限のみを許可します。</translation>
     </message>
     <message>
@@ -6399,9 +6399,9 @@
         <translation>スマートフォンとPCが相互に認識されない場合は：
 
 1. 「設定」 › 「接続と情報」またはコマンドパレットから「接続診断」を開きます。
-2. WindowsのWi-Fiネットワーク プロファイルが「パブリック」ではなく「プライベート」に設定されているか確認するか、接続診断で「修正」をクリックして、Windows ファイアウォールでNectarLinkを許可します。
+2. WindowsのWi-Fiネットワーク プロファイルが「パブリック」ではなく「プライベート」に設定されているか確認するか、接続診断で「修正」をクリックして、Windows ファイアウォールでCloud Linkを許可します。
 3. 両方のデバイスが同じサブネットに接続されており、ルーターのゲストWi-Fiクライアント分離機能がオフになっていることを確認してください。
-4. USB デバッグを有効にした状態でUSBケーブル経由で接続することも可能です。この場合、NectarLinkが自動的にローカルトンネルを構築します。</translation>
+4. USB デバッグを有効にした状態でUSBケーブル経由で接続することも可能です。この場合、Cloud Linkが自動的にローカルトンネルを構築します。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="501"/>
@@ -6454,7 +6454,7 @@ Elevated mode (Wireless debugging or root)
 Assist mode (Android Accessibility Service)
 - Injects mouse clicks, scrolling, and touch gestures when you control your phone from your PC.
 - NectarLink never reads screen text or logs keystrokes through the Accessibility service.</source>
-        <translation>NectarLinkのほとんどの機能は、標準的なAndroid権限で動作する標準モードで利用可能です。より高度なシステム連携を実現する、2つのオプションモードが用意されています：
+        <translation>Cloud Linkのほとんどの機能は、標準的なAndroid権限で動作する標準モードで利用可能です。より高度なシステム連携を実現する、2つのオプションモードが用意されています：
 
 Elevated モード（ワイヤレス デバッグまたはルート権限）
 - 毎回Androidのキャスト確認プロンプトを表示することなく、スマートフォンの画面をキャプチャします。
@@ -6463,7 +6463,7 @@ Elevated モード（ワイヤレス デバッグまたはルート権限）
 
 Assist モード（Androidユーザー補助サービス）
 - PCからスマートフォンを操作する際に、マウスクリック、スクロール、およびタッチジェスチャーを注入します。
-- NectarLinkがユーザー補助サービスを通じて画面テキストを読み取ったり、キー入力を記録したりすることはありません。</translation>
+- Cloud Linkがユーザー補助サービスを通じて画面テキストを読み取ったり、キー入力を記録したりすることはありません。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="507"/>
@@ -6483,7 +6483,7 @@ Capability tiers on Android
 - Standard mode: Works right after installation with standard Android permissions.
 - Elevated mode (optional): Uses Wireless debugging (set up once in the phone app) or root for phone apps in their own windows, mirroring without the screen capture prompt, and more phone controls.
 - Assist mode (optional): Uses the Android Accessibility service only when you enable Remote input so your PC mouse and keyboard can control the phone.</source>
-        <translation>NectarLinkは、AndroidスマートフォンとPCをローカルネットワークまたはUSBケーブルで直接接続します。
+        <translation>Cloud Linkは、AndroidスマートフォンとPCをローカルネットワークまたはUSBケーブルで直接接続します。
 
 仕組み
 - デバイス同士がローカルWi-Fi（mDNS）またはUSB（ADBリバーストンネル）経由で互いを検出し、QUIC（TLS 1.3）で接続します。
@@ -6504,7 +6504,7 @@ Androidでの機能ティア
 - Phone and Call Log: Required only if you want incoming call alerts, call history, or dialing from your PC.
 - Media and Photos: Required only if you want the Photos gallery, Shelf latest photo, or folder sync.
 - Camera and Microphone: Required only while streaming your phone as a webcam, taking a Continuity Camera shot, or recording a voice note.</source>
-        <translation>NectarLinkは、あらかじめすべての権限を求めることはありません。各機能は独立して動作します：
+        <translation>Cloud Linkは、あらかじめすべての権限を求めることはありません。各機能は独立して動作します：
 
 - 通知へのアクセス：PCでスマートフォンの通知、インライン返信、および通知連動型のチャットスレッドを利用したい場合にのみ必要です。
 - SMSおよび連絡先：PCでSMS/MMSメッセージの送受信や、連絡先名の検索を行いたい場合にのみ必要です。
@@ -6515,7 +6515,7 @@ Androidでの機能ティア
     <message>
         <location filename="rust_strings.h" line="510"/>
         <source>NectarLink overview</source>
-        <translation>NectarLinkの概要</translation>
+        <translation>Cloud Linkの概要</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="511"/>
@@ -6695,7 +6695,7 @@ Where to find it
 What it needs
 - Turn on Local automation API in Settings › Connection &amp; About and read the bearer token from api-token.json.</source>
         <translation>機能
-127.0.0.1（デフォルトポート 53320）で、ベアラートークンで保護されたオプトイン方式の localhost HTTP/JSON および Server-Sent Events API を公開し、スクリプト、CLIツール、Stream Deckプラグインから NectarLink のアクションを実行できるようにします。
+127.0.0.1（デフォルトポート 53320）で、ベアラートークンで保護されたオプトイン方式の localhost HTTP/JSON および Server-Sent Events API を公開し、スクリプト、CLIツール、Stream Deckプラグインから Cloud Link のアクションを実行できるようにします。
 
 場所
 - 設定 › 接続と情報 › ローカル自動化 API。
@@ -6853,7 +6853,7 @@ What it needs
 - 設定 › 全般 › 1回限りのコードをコピー。
 
 必要条件
-- Androidスマートフォンで、NectarLinkの通知へのアクセス権限が有効になっていること。
+- Androidスマートフォンで、Cloud Linkの通知へのアクセス権限が有効になっていること。
 - PCで、デバイスごとの通知トグルが有効になっていること。</translation>
     </message>
     <message>
@@ -6871,7 +6871,7 @@ What it needs
 アクション、連絡先、メッセージスレッド、ミラーリング可能なアプリ、スマートフォンのクイック切り替え、クリップボード履歴、およびナビゲーションページの上に、キーボード優先の検索バーを表示します。
 
 場所
-- グローバルホットキー Ctrl+Alt+Space（または NectarLink ウィンドウ内で Ctrl+K）。
+- グローバルホットキー Ctrl+Alt+Space（または Cloud Link ウィンドウ内で Ctrl+K）。
 - 上部バーのコマンド。
 
 要件
@@ -6973,7 +6973,7 @@ Where to find it
 What it needs
 - Paired phone and the per-device Files toggle enabled.</source>
         <translation>機能
-スマートフォンとPC間で、ファイル、フォルダー、リンク、テキストをローカルネットワーク速度で転送します。送信時にスマートフォンがオフラインの場合、NectarLinkはアイテムを「送信待ち」キューに登録し、スマートフォンが再接続され次第自動的に配信します。
+スマートフォンとPC間で、ファイル、フォルダー、リンク、テキストをローカルネットワーク速度で転送します。送信時にスマートフォンがオフラインの場合、Cloud Linkはアイテムを「送信待ち」キューに登録し、スマートフォンが再接続され次第自動的に配信します。
 
 場所
 - ホーム › 「ファイルを送信」ボタン、ウィンドウ内の任意の場所へのドラッグ＆ドロップ、「送信待ち」カード、および「転送」リスト。
@@ -7022,7 +7022,7 @@ What it needs
 
 必要条件
 - PCからスマートフォンへの自動クリップボード送信は、スマートフォンが接続されているときにいつでも機能します。
-- Android 10以降におけるスマートフォンからPCへのバックグラウンドのクリップボード同期には、通知、NectarLinkのクイック設定タイル、または Elevated モードが使用されます。</translation>
+- Android 10以降におけるスマートフォンからPCへのバックグラウンドのクリップボード同期には、通知、Cloud Linkのクイック設定タイル、または Elevated モードが使用されます。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="548"/>
@@ -7083,7 +7083,7 @@ What it needs
 PCの画面をスマートフォンにストリーミングし、部屋の離れた場所からデスクトップを表示したり、スマートフォンをトラックパッドやレーザーポインターとして利用したりできます。
 
 場所
-- スマートフォンのNectarLinkアプリから開始します。
+- スマートフォンのCloud Linkアプリから開始します。
 - 設定 › デバイス › PC画面をスマートフォンに共有。
 
 必要条件
@@ -7102,7 +7102,7 @@ What it needs
 - Camera permission on your phone.
 - For other apps to see it: Virtual camera add-on in Settings › Camera &amp; Audio.</source>
         <translation>機能
-スマートフォンのカメラ映像をWindows上のNectarLink仮想カメラにストリーミングし、Zoom、Teams、Meet、Discord、OBSなどでスマートフォンの背面または前面カメラを最大4Kで利用できます。
+スマートフォンのカメラ映像をWindows上のCloud Link仮想カメラにストリーミングし、Zoom、Teams、Meet、Discord、OBSなどでスマートフォンの背面または前面カメラを最大4Kで利用できます。
 
 場所
 - ホーム › スマートフォンをウェブカメラとして使用。
@@ -9368,7 +9368,7 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="../qml/IslandWindow.qml" line="1050"/>
         <source>Click to view in NectarLink</source>
-        <translation>クリックしてNectarLinkで表示</translation>
+        <translation>クリックしてCloud Linkで表示</translation>
     </message>
     <message>
         <location filename="../qml/IslandWindow.qml" line="1057"/>
@@ -9431,7 +9431,7 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="rust_strings.h" line="564"/>
         <source>Open the chronological activity feed in NectarLink</source>
-        <translation>NectarLink で時系列のアクティビティを開きます</translation>
+        <translation>Cloud Link で時系列のアクティビティを開きます</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="565"/>
@@ -9664,7 +9664,7 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="rust_strings.h" line="610"/>
         <source>This isn&apos;t a key mapping NectarLink can read.</source>
-        <translation>NectarLink が読み込めるキー割り当てではありません。</translation>
+        <translation>Cloud Link が読み込めるキー割り当てではありません。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="611"/>
@@ -9850,7 +9850,7 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="rust_strings.h" line="624"/>
         <source>Update NectarLink on %1.</source>
-        <translation>%1 で NectarLink を更新します。</translation>
+        <translation>%1 で Cloud Link を更新します。</translation>
     </message>
 </context>
 <context>
@@ -9923,50 +9923,50 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="../qml/components/LockChip.qml" line="58"/>
         <source>On your phone, open NectarLink › Settings › Power and permissions and tap Allow under Assist.</source>
-        <translation>スマートフォンで NectarLink › 設定 › パワーと権限 を開き、「Assist」の下にある「許可」をタップしてください。</translation>
+        <translation>スマートフォンで Cloud Link › 設定 › パワーと権限 を開き、「Assist」の下にある「許可」をタップしてください。</translation>
     </message>
     <message>
         <location filename="../qml/components/LockChip.qml" line="60"/>
         <source>Needs Elevated: set it up in NectarLink › Settings › Power and permissions › Elevated, or connect the phone over USB with USB debugging allowed.</source>
-        <translation>Elevated が必要：スマートフォンのNectarLink › 設定 › パワーと権限 › Elevated で設定するか、USB デバッグを許可した状態でスマートフォンをUSB接続してください。</translation>
+        <translation>Elevated が必要：スマートフォンのCloud Link › 設定 › パワーと権限 › Elevated で設定するか、USB デバッグを許可した状態でスマートフォンをUSB接続してください。</translation>
     </message>
     <message>
         <source>On your phone, open NectarLink › Settings › Permissions › Control from your PC and turn on the Accessibility service.</source>
-        <translation type="vanished">スマートフォンで NectarLink › 設定 › 権限 › PCからの操作を開き、ユーザー補助サービスをオンにしてください。</translation>
+        <translation type="vanished">スマートフォンで Cloud Link › 設定 › 権限 › PCからの操作を開き、ユーザー補助サービスをオンにしてください。</translation>
     </message>
     <message>
         <source>Needs Elevated: set it up in NectarLink › Settings › Permissions › Control from your PC, or connect the phone over USB with USB debugging allowed.</source>
-        <translation type="vanished">Elevated が必要：スマートフォンのNectarLink › 設定 › 権限 › PCからの操作で設定するか、USB デバッグを許可した状態でスマートフォンをUSB接続してください。</translation>
+        <translation type="vanished">Elevated が必要：スマートフォンのCloud Link › 設定 › 権限 › PCからの操作で設定するか、USB デバッグを許可した状態でスマートフォンをUSB接続してください。</translation>
     </message>
     <message>
         <location filename="../qml/components/LockChip.qml" line="62"/>
         <source>On your phone, set NectarLink as the default SMS/Caller ID app when prompted.</source>
-        <translation>スマートフォンで、指示が表示されたらNectarLinkをデフォルトのSMS/発信者IDアプリに設定してください。</translation>
+        <translation>スマートフォンで、指示が表示されたらCloud LinkをデフォルトのSMS/発信者IDアプリに設定してください。</translation>
     </message>
     <message>
         <location filename="../qml/components/LockChip.qml" line="65"/>
         <source>On your phone, open NectarLink and allow Notification access.</source>
-        <translation>スマートフォンでNectarLinkを開き、通知へのアクセスを許可してください。</translation>
+        <translation>スマートフォンでCloud Linkを開き、通知へのアクセスを許可してください。</translation>
     </message>
     <message>
         <location filename="../qml/components/LockChip.qml" line="67"/>
         <source>On your phone, open NectarLink and allow Do Not Disturb access.</source>
-        <translation>スマートフォンでNectarLinkを開き、サイレント モードへのアクセスを許可してください。</translation>
+        <translation>スマートフォンでCloud Linkを開き、サイレント モードへのアクセスを許可してください。</translation>
     </message>
     <message>
         <location filename="../qml/components/LockChip.qml" line="69"/>
         <source>On your phone, open NectarLink and allow Modify system settings.</source>
-        <translation>スマートフォンでNectarLinkを開き、「システム設定の変更」を許可してください。</translation>
+        <translation>スマートフォンでCloud Linkを開き、「システム設定の変更」を許可してください。</translation>
     </message>
     <message>
         <location filename="../qml/components/LockChip.qml" line="70"/>
         <source>Open NectarLink on your phone and grant this permission in Settings.</source>
-        <translation>スマートフォンでNectarLinkを開き、「設定」でこの権限を許可してください。</translation>
+        <translation>スマートフォンでCloud Linkを開き、「設定」でこの権限を許可してください。</translation>
     </message>
     <message>
         <location filename="../qml/components/LockChip.qml" line="72"/>
         <source>Open Settings › Camera to set up the NectarLink virtual camera add-on.</source>
-        <translation>設定 › カメラ を開いて、NectarLink の仮想カメラアドオンを設定してください。</translation>
+        <translation>設定 › カメラ を開いて、Cloud Link の仮想カメラアドオンを設定してください。</translation>
     </message>
     <message>
         <location filename="../qml/components/LockChip.qml" line="74"/>
@@ -9985,7 +9985,7 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     </message>
     <message>
         <source>Open Settings › Camera &amp; Audio to set up the NectarLink virtual camera add-on.</source>
-        <translation type="vanished">「設定」 › 「カメラとオーディオ」を開いて、NectarLink仮想カメラアドオンを設定してください。</translation>
+        <translation type="vanished">「設定」 › 「カメラとオーディオ」を開いて、Cloud Link仮想カメラアドオンを設定してください。</translation>
     </message>
     <message>
         <source>Open Settings › Connection &amp; About and turn on Connect over mobile data.</source>
@@ -10278,7 +10278,7 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="../qml/MediaFlyoutWindow.qml" line="18"/>
         <source>NectarLink Now playing</source>
-        <translation>NectarLink 再生中</translation>
+        <translation>Cloud Link 再生中</translation>
     </message>
     <message>
         <location filename="../qml/MediaFlyoutWindow.qml" line="154"/>
@@ -10299,7 +10299,7 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="../qml/MediaFlyoutWindow.qml" line="289"/>
         <source>Open NectarLink</source>
-        <translation>NectarLinkを開く</translation>
+        <translation>Cloud Linkを開く</translation>
     </message>
 </context>
 <context>
@@ -10583,7 +10583,7 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="rust_strings.h" line="652"/>
         <source>The phone doesn&apos;t send texts for this PC. Allow it in the NectarLink app on the phone.</source>
-        <translation>スマートフォンはこの PC からの SMS 送信を許可していません。スマートフォンの NectarLink アプリで許可してください。</translation>
+        <translation>スマートフォンはこの PC からの SMS 送信を許可していません。スマートフォンの Cloud Link アプリで許可してください。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="653"/>
@@ -10593,12 +10593,12 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="rust_strings.h" line="657"/>
         <source>To reply to a group, update NectarLink on the phone.</source>
-        <translation>グループに返信するには、スマートフォンの NectarLink をアップデートしてください。</translation>
+        <translation>グループに返信するには、スマートフォンの Cloud Link をアップデートしてください。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="658"/>
         <source>To text a group, update NectarLink on the phone.</source>
-        <translation>グループにメッセージを送るには、スマートフォンの NectarLink をアップデートしてください。</translation>
+        <translation>グループにメッセージを送るには、スマートフォンの Cloud Link をアップデートしてください。</translation>
     </message>
 </context>
 <context>
@@ -11110,12 +11110,12 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="../qml/pages/MessagesPage.qml" line="1491"/>
         <source>Update NectarLink on the phone to text a group</source>
-        <translation>グループに送るには、スマートフォンの NectarLink をアップデートしてください</translation>
+        <translation>グループに送るには、スマートフォンの Cloud Link をアップデートしてください</translation>
     </message>
     <message>
         <location filename="../qml/pages/MessagesPage.qml" line="1903"/>
         <source>Update NectarLink on the phone to reply to a group</source>
-        <translation>グループに返信するには、スマートフォンの NectarLink をアップデートしてください</translation>
+        <translation>グループに返信するには、スマートフォンの Cloud Link をアップデートしてください</translation>
     </message>
     <message>
         <location filename="../qml/pages/MessagesPage.qml" line="1907"/>
@@ -11242,12 +11242,12 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="rust_strings.h" line="675"/>
         <source>Recording from %1, saved in Downloads/Nectarlink</source>
-        <translation>%1から録画、Downloads/Nectarlinkに保存済み</translation>
+        <translation>%1から録画、Downloads/Cloud Linkに保存済み</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="676"/>
         <source>Recording from %1, saved in Downloads\Nectarlink</source>
-        <translation>%1から録画、Downloads\Nectarlinkに保存済み</translation>
+        <translation>%1から録画、Downloads\Cloud Linkに保存済み</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="678"/>
@@ -11257,12 +11257,12 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="rust_strings.h" line="679"/>
         <source>Saved %1 to Downloads/Nectarlink.</source>
-        <translation>%1をDownloads/Nectarlinkに保存しました。</translation>
+        <translation>%1をDownloads/Cloud Linkに保存しました。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="680"/>
         <source>Saved %1 to Downloads\Nectarlink.</source>
-        <translation>%1をDownloads\Nectarlinkに保存しました。</translation>
+        <translation>%1をDownloads\Cloud Linkに保存しました。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="682"/>
@@ -11272,12 +11272,12 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="rust_strings.h" line="683"/>
         <source>Screenshot from %1, saved in Downloads/Nectarlink</source>
-        <translation>%1のスクリーンショット、Downloads/Nectarlinkに保存済み</translation>
+        <translation>%1のスクリーンショット、Downloads/Cloud Linkに保存済み</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="684"/>
         <source>Screenshot from %1, saved in Downloads\Nectarlink</source>
-        <translation>%1のスクリーンショット、Downloads\Nectarlinkに保存済み</translation>
+        <translation>%1のスクリーンショット、Downloads\Cloud Linkに保存済み</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="685"/>
@@ -11292,7 +11292,7 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="rust_strings.h" line="687"/>
         <source>Set up Wireless debugging in NectarLink on the phone to open its apps here.</source>
-        <translation>スマートフォンのNectarLinkでワイヤレス デバッグを設定すると、ここでアプリを開けます。</translation>
+        <translation>スマートフォンのCloud Linkでワイヤレス デバッグを設定すると、ここでアプリを開けます。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="688"/>
@@ -11302,7 +11302,7 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="rust_strings.h" line="690"/>
         <source>The app didn&apos;t open on the phone. Try again, or open NectarLink on the phone to check Wireless debugging.</source>
-        <translation>スマートフォンでアプリが開きませんでした。もう一度お試しいただくか、スマートフォンでNectarLinkを開いてワイヤレス デバッグを確認してください。</translation>
+        <translation>スマートフォンでアプリが開きませんでした。もう一度お試しいただくか、スマートフォンでCloud Linkを開いてワイヤレス デバッグを確認してください。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="692"/>
@@ -11342,7 +11342,7 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="rust_strings.h" line="699"/>
         <source>This phone&apos;s app doesn&apos;t share its screen yet. Update NectarLink on the phone.</source>
-        <translation>このスマートフォンのアプリはまだ画面共有に対応していません。スマートフォンでNectarLinkをアップデートしてください。</translation>
+        <translation>このスマートフォンのアプリはまだ画面共有に対応していません。スマートフォンでCloud Linkをアップデートしてください。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="700"/>
@@ -11392,7 +11392,7 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="rust_strings.h" line="670"/>
         <source>On your phone, tap Allow / turn on Control from your PC in NectarLink</source>
-        <translation>スマートフォンで「許可」をタップするか、NectarLink の「PCからの操作」をオンにしてください</translation>
+        <translation>スマートフォンで「許可」をタップするか、Cloud Link の「PCからの操作」をオンにしてください</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="672"/>
@@ -11460,7 +11460,7 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="rust_strings.h" line="707"/>
         <source>The phone doesn&apos;t share that with this PC. Allow it in NectarLink on the phone.</source>
-        <translation>スマートフォンはこれをこのPCと共有していません。スマートフォンの NectarLink で許可してください。</translation>
+        <translation>スマートフォンはこれをこのPCと共有していません。スマートフォンの Cloud Link で許可してください。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="708"/>
@@ -11538,7 +11538,7 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="../qml/components/MirrorDragTray.qml" line="563"/>
         <source>Share a file with NectarLink from any app on the phone. It shows up here, ready to drag onto your PC.</source>
-        <translation>スマートフォンの任意のアプリから NectarLink でファイルを共有すると、ここに表示され、PCにドラッグできます。</translation>
+        <translation>スマートフォンの任意のアプリから Cloud Link でファイルを共有すると、ここに表示され、PCにドラッグできます。</translation>
     </message>
     <message>
         <location filename="../qml/components/MirrorDragTray.qml" line="564"/>
@@ -11553,12 +11553,12 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="../qml/components/MirrorDragTray.qml" line="565"/>
         <source>Photos aren&apos;t shared with this PC. Turn them on for this phone in Settings, and allow them in NectarLink on the phone.</source>
-        <translation>写真はこのPCと共有されていません。設定でこのスマートフォンの写真をオンにし、スマートフォンの NectarLink で許可してください。</translation>
+        <translation>写真はこのPCと共有されていません。設定でこのスマートフォンの写真をオンにし、スマートフォンの Cloud Link で許可してください。</translation>
     </message>
     <message>
         <location filename="../qml/components/MirrorDragTray.qml" line="566"/>
         <source>Allow this PC to browse files in the NectarLink app on the phone, then try again.</source>
-        <translation>スマートフォンの NectarLink アプリで、このPCにファイルの閲覧を許可してから、もう一度お試しください。</translation>
+        <translation>スマートフォンの Cloud Link アプリで、このPCにファイルの閲覧を許可してから、もう一度お試しください。</translation>
     </message>
     <message>
         <location filename="../qml/components/MirrorDragTray.qml" line="567"/>
@@ -11596,12 +11596,12 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="../qml/MirrorWindow.qml" line="112"/>
         <source>%1 · NectarLink</source>
-        <translation>%1 · NectarLink</translation>
+        <translation>%1 · Cloud Link</translation>
     </message>
     <message>
         <location filename="../qml/MirrorWindow.qml" line="112"/>
         <source>Phone screen · NectarLink</source>
-        <translation>スマートフォンの画面 · NectarLink</translation>
+        <translation>スマートフォンの画面 · Cloud Link</translation>
     </message>
     <message>
         <location filename="../qml/MirrorWindow.qml" line="1302"/>
@@ -11872,17 +11872,17 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="../qml/MirrorWindow.qml" line="2065"/>
         <source>%1 runs on HarmonyOS, which doesn&apos;t let NectarLink control its screen. You can still view it.</source>
-        <translation>%1 は HarmonyOS で動作しており、NectarLink による画面の操作は許可されていません。表示は引き続きできます。</translation>
+        <translation>%1 は HarmonyOS で動作しており、Cloud Link による画面の操作は許可されていません。表示は引き続きできます。</translation>
     </message>
     <message>
         <location filename="../qml/MirrorWindow.qml" line="2066"/>
         <source>This phone runs on HarmonyOS, which doesn&apos;t let NectarLink control its screen. You can still view it.</source>
-        <translation>このスマートフォンは HarmonyOS で動作しており、NectarLink による画面の操作は許可されていません。表示は引き続きできます。</translation>
+        <translation>このスマートフォンは HarmonyOS で動作しており、Cloud Link による画面の操作は許可されていません。表示は引き続きできます。</translation>
     </message>
     <message>
         <location filename="../qml/MirrorWindow.qml" line="2067"/>
         <source>To control the phone, turn on Control from your PC in NectarLink&apos;s settings on the phone.</source>
-        <translation>スマートフォンを操作するには、スマートフォンのNectarLink設定で「PCからの操作」をオンにしてください。</translation>
+        <translation>スマートフォンを操作するには、スマートフォンのCloud Link設定で「PCからの操作」をオンにしてください。</translation>
     </message>
     <message>
         <location filename="../qml/MirrorWindow.qml" line="2079"/>
@@ -12417,7 +12417,7 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="../qml/pages/NotificationsPage.qml" line="534"/>
         <source>Turn on Notification access in NectarLink on your phone to see alerts here.</source>
-        <translation>ここに通知を表示するには、スマートフォンの NectarLink で通知へのアクセスをオンにしてください。</translation>
+        <translation>ここに通知を表示するには、スマートフォンの Cloud Link で通知へのアクセスをオンにしてください。</translation>
     </message>
     <message>
         <location filename="../qml/pages/NotificationsPage.qml" line="536"/>
@@ -12761,7 +12761,7 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="../qml/pages/PairingPanel.qml" line="118"/>
         <source>Install NectarLink</source>
-        <translation>NectarLinkをインストール</translation>
+        <translation>Cloud Linkをインストール</translation>
     </message>
     <message>
         <location filename="../qml/pages/PairingPanel.qml" line="118"/>
@@ -12794,7 +12794,7 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="../qml/pages/PairingPanel.qml" line="200"/>
         <source>Open NectarLink on your phone</source>
-        <translation>スマートフォンでNectarLinkを開く</translation>
+        <translation>スマートフォンでCloud Linkを開く</translation>
     </message>
     <message>
         <location filename="../qml/pages/PairingPanel.qml" line="200"/>
@@ -12804,7 +12804,7 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="../qml/pages/PairingPanel.qml" line="248"/>
         <source>On your phone, open NectarLink and choose “Pair nearby”. It shows up here. To pair another PC, open this on that PC too.</source>
-        <translation>スマートフォンでNectarLinkを開き、「近くのデバイスとペアリング」を選択するとここに表示されます。別のPCとペアリングする場合は、そのPCでもこの画面を開いてください。</translation>
+        <translation>スマートフォンでCloud Linkを開き、「近くのデバイスとペアリング」を選択するとここに表示されます。別のPCとペアリングする場合は、そのPCでもこの画面を開いてください。</translation>
     </message>
     <message>
         <location filename="../qml/pages/PairingPanel.qml" line="278"/>
@@ -12928,7 +12928,7 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="../qml/components/PermissionsSection.qml" line="53"/>
         <source>Open NectarLink on %1 to allow it.</source>
-        <translation>許可するには %1 で NectarLink を開いてください。</translation>
+        <translation>許可するには %1 で Cloud Link を開いてください。</translation>
     </message>
     <message>
         <location filename="../qml/components/PermissionsSection.qml" line="82"/>
@@ -13034,7 +13034,7 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
         <location filename="../qml/components/PermissionsSection.qml" line="252"/>
         <location filename="../qml/components/PermissionsSection.qml" line="287"/>
         <source>Needs NectarLink in its default folder, Program Files. Reinstall it there to use this; your settings and pairings stay.</source>
-        <translation>NectarLink が既定のフォルダー (Program Files) にある必要があります。使うにはそこに再インストールしてください。設定とペアリングはそのまま残ります。</translation>
+        <translation>Cloud Link が既定のフォルダー (Program Files) にある必要があります。使うにはそこに再インストールしてください。設定とペアリングはそのまま残ります。</translation>
     </message>
     <message>
         <location filename="../qml/components/PermissionsSection.qml" line="297"/>
@@ -13785,7 +13785,7 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="rust_strings.h" line="768"/>
         <source>Another build of NectarLink is on this phone</source>
-        <translation>このスマートフォンには別のバージョンのNectarLinkが搭載されています。</translation>
+        <translation>このスマートフォンには別のバージョンのCloud Linkが搭載されています。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="769"/>
@@ -13825,7 +13825,7 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="rust_strings.h" line="776"/>
         <source>NectarLink needs Android 8.0 or newer.</source>
-        <translation>NectarLinkにはAndroid 8.0以降が必要です。</translation>
+        <translation>Cloud LinkにはAndroid 8.0以降が必要です。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="777"/>
@@ -13870,7 +13870,7 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="rust_strings.h" line="785"/>
         <source>There&apos;s nothing to install. Open NectarLink on the phone to pair it.</source>
-        <translation>インストールは不要です。スマートフォンでNectarLinkを開いてペアリングしてください。</translation>
+        <translation>インストールは不要です。スマートフォンでCloud Linkを開いてペアリングしてください。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="786"/>
@@ -13883,12 +13883,12 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="149"/>
         <source>Put NectarLink on a phone over USB</source>
-        <translation>USB経由でスマートフォンにNectarLinkをインストール</translation>
+        <translation>USB経由でスマートフォンにCloud Linkをインストール</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="157"/>
         <source>For phones that block installing from a browser, or when a cable is simply easier. NectarLink checks what&apos;s needed and walks you through the rest.</source>
-        <translation>ブラウザからのインストールをブロックしているスマートフォンや、単純にケーブルの方が便利な場合に。NectarLinkが必要な項目を確認し、残りの手順を案内します。</translation>
+        <translation>ブラウザからのインストールをブロックしているスマートフォンや、単純にケーブルの方が便利な場合に。Cloud Linkが必要な項目を確認し、残りの手順を案内します。</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="175"/>
@@ -13898,7 +13898,7 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="185"/>
         <source>USB is turned off for this copy of NectarLink.</source>
-        <translation>このNectarLinkのコピーではUSBがオフになっています。</translation>
+        <translation>このCloud LinkのコピーではUSBがオフになっています。</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="186"/>
@@ -13913,17 +13913,17 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="197"/>
         <source>Ready. NectarLink uses the copy it downloaded from Google.</source>
-        <translation>準備完了。NectarLinkは、Googleからダウンロードしたコピーを使用します。</translation>
+        <translation>準備完了。Cloud Linkは、Googleからダウンロードしたコピーを使用します。</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="198"/>
         <source>Ready. NectarLink uses the ones already on this PC.</source>
-        <translation>準備完了。NectarLinkはこのPCに既にあるものを使用します。</translation>
+        <translation>準備完了。Cloud LinkはこのPCに既にあるものを使用します。</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="209"/>
         <source>This PC doesn&apos;t have them yet. NectarLink can get them from Google: about 8 MB, kept in NectarLink&apos;s own folder, and also used to connect phones over a cable.</source>
-        <translation>このPCにはまだ入っていません。NectarLinkはGoogleからこれらを取得できます：約8MBで、NectarLink独自のフォルダーに保存されており、ケーブル経由でスマートフォンを接続する際にも使用されます。</translation>
+        <translation>このPCにはまだ入っていません。Cloud LinkはGoogleからこれらを取得できます：約8MBで、Cloud Link独自のフォルダーに保存されており、ケーブル経由でスマートフォンを接続する際にも使用されます。</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="217"/>
@@ -14033,17 +14033,17 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="337"/>
         <source>Install NectarLink</source>
-        <translation>NectarLinkをインストール</translation>
+        <translation>Cloud Linkをインストール</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="347"/>
         <source>NectarLink %1 comes from its own releases on GitHub and is checked before it&apos;s sent to the phone.</source>
-        <translation>NectarLink %1はGitHub上の独自リリースから提供され、スマートフォンに送信される前に検証されます。</translation>
+        <translation>Cloud Link %1はGitHub上の独自リリースから提供され、スマートフォンに送信される前に検証されます。</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="348"/>
         <source>NectarLink comes from its own releases on GitHub and is checked before it&apos;s sent to the phone.</source>
-        <translation>NectarLinkはGitHubでの独自リリース版を基にしており、スマートフォンに配信される前にチェックが行われます。</translation>
+        <translation>Cloud LinkはGitHubでの独自リリース版を基にしており、スマートフォンに配信される前にチェックが行われます。</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="625"/>
@@ -14058,17 +14058,17 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="630"/>
         <source>NectarLink isn&apos;t on it yet</source>
-        <translation>NectarLinkはまだ搭載されていません</translation>
+        <translation>Cloud Linkはまだ搭載されていません</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="632"/>
         <source>has NectarLink %1, %2 is newer</source>
-        <translation>NectarLink %1 あり、%2 の方が新しい</translation>
+        <translation>Cloud Link %1 あり、%2 の方が新しい</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="634"/>
         <source>has NectarLink %1</source>
-        <translation>NectarLink %1 を搭載しています</translation>
+        <translation>Cloud Link %1 を搭載しています</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="649"/>
@@ -14089,12 +14089,12 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="670"/>
         <source>Downloading NectarLink… %1%</source>
-        <translation>NectarLinkをダウンロード中… %1%</translation>
+        <translation>Cloud Linkをダウンロード中… %1%</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="671"/>
         <source>Getting NectarLink…</source>
-        <translation>NectarLinkの入手…</translation>
+        <translation>Cloud Linkの入手…</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="673"/>
@@ -14114,7 +14114,7 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="718"/>
         <source>NectarLink %1 is installed and opening on the phone. Finish its setup there, then pair it with this PC from Home.</source>
-        <translation>NectarLink %1 がスマートフォンにインストールされ、起動しています。そちらでセットアップを完了してから、ホームからこのPCとペアリングしてください。</translation>
+        <translation>Cloud Link %1 がスマートフォンにインストールされ、起動しています。そちらでセットアップを完了してから、ホームからこのPCとペアリングしてください。</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="731"/>
@@ -14134,7 +14134,7 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="780"/>
         <source>Remove the NectarLink on %1 with everything it keeps, including the PCs it&apos;s paired with? This can&apos;t be undone.</source>
-        <translation>%1 のNectarLinkを、ペアリング済みのPCを含むすべてのデータごと削除しますか？この操作は元に戻せません。</translation>
+        <translation>%1 のCloud Linkを、ペアリング済みのPCを含むすべてのデータごと削除しますか？この操作は元に戻せません。</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="786"/>
@@ -14162,7 +14162,7 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="rust_strings.h" line="789"/>
         <source>Update NectarLink on %1 to use its microphone.</source>
-        <translation>%1 のNectarLinkを更新すると、マイクを利用できます。</translation>
+        <translation>%1 のCloud Linkを更新すると、マイクを利用できます。</translation>
     </message>
 </context>
 <context>
@@ -14190,7 +14190,7 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="rust_strings.h" line="794"/>
         <source>The phone doesn&apos;t share that with this PC. Allow it in the NectarLink app on the phone.</source>
-        <translation>スマートフォンはこれをこのPCと共有していません。スマートフォンの NectarLink アプリで許可してください。</translation>
+        <translation>スマートフォンはこれをこのPCと共有していません。スマートフォンの Cloud Link アプリで許可してください。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="795"/>
@@ -14329,12 +14329,12 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="../qml/components/PhonePickerSheet.qml" line="428"/>
         <source>Allow this PC to browse files in the NectarLink app on the phone, then try again.</source>
-        <translation>スマートフォンの NectarLink アプリで、このPCにファイルの閲覧を許可してから、もう一度お試しください。</translation>
+        <translation>スマートフォンの Cloud Link アプリで、このPCにファイルの閲覧を許可してから、もう一度お試しください。</translation>
     </message>
     <message>
         <location filename="../qml/components/PhonePickerSheet.qml" line="429"/>
         <source>Grant access to files in the NectarLink app on %1.</source>
-        <translation>%1 の NectarLink アプリでファイルへのアクセスを許可してください。</translation>
+        <translation>%1 の Cloud Link アプリでファイルへのアクセスを許可してください。</translation>
     </message>
     <message>
         <location filename="../qml/components/PhonePickerSheet.qml" line="430"/>
@@ -14372,7 +14372,7 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="../qml/components/PhonePictureRow.qml" line="44"/>
         <source>Needs NectarLink 0.1.7 on the phone.</source>
-        <translation>スマートフォンに NectarLink 0.1.7 が必要です。</translation>
+        <translation>スマートフォンに Cloud Link 0.1.7 が必要です。</translation>
     </message>
     <message>
         <location filename="../qml/components/PhonePictureRow.qml" line="45"/>
@@ -14501,7 +14501,7 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
         <location filename="rust_strings.h" line="796"/>
         <source>%1 couldn&apos;t ask to share its sound. Restart Elevated on the phone if it&apos;s running, or check that NectarLink can show notifications there.</source>
         <oldsource>%1 couldn&apos;t ask to share its sound. Check that NectarLink can show notifications on the phone.</oldsource>
-        <translation>%1 はサウンドの共有をリクエストできませんでした。スマートフォンで Elevated が実行中なら再起動するか、NectarLink がそこで通知を表示できるか確認してください。</translation>
+        <translation>%1 はサウンドの共有をリクエストできませんでした。スマートフォンで Elevated が実行中なら再起動するか、Cloud Link がそこで通知を表示できるか確認してください。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="797"/>
@@ -14531,7 +14531,7 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="rust_strings.h" line="802"/>
         <source>Update NectarLink on %1 to play its sound here.</source>
-        <translation>%1でNectarLinkを更新して、ここで音を再生してください。</translation>
+        <translation>%1でCloud Linkを更新して、ここで音を再生してください。</translation>
     </message>
 </context>
 <context>
@@ -14594,7 +14594,7 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="rust_strings.h" line="814"/>
         <source>Update NectarLink on %1 to back up its photos.</source>
-        <translation>%1 のNectarLinkを更新すると、写真をバックアップできます。</translation>
+        <translation>%1 のCloud Linkを更新すると、写真をバックアップできます。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="815"/>
@@ -14698,7 +14698,7 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="rust_strings.h" line="848"/>
         <source>Update NectarLink on the phone to move originals. You can still save a copy.</source>
-        <translation>元のファイルを移動するには、スマートフォンの NectarLink を更新してください。コピーは引き続き保存できます。</translation>
+        <translation>元のファイルを移動するには、スマートフォンの Cloud Link を更新してください。コピーは引き続き保存できます。</translation>
     </message>
     <message>
         <source>Saved %1 to %2.</source>
@@ -14766,11 +14766,11 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     </message>
     <message>
         <source>%1 of %2 couldn&apos;t be moved to %3. They&apos;re in Downloads\Nectarlink.</source>
-        <translation type="vanished">%2 の %1 を %3 に移動できませんでした。Downloads\Nectarlink にあります。</translation>
+        <translation type="vanished">%2 の %1 を %3 に移動できませんでした。Downloads\Cloud Link にあります。</translation>
     </message>
     <message>
         <source>The photo couldn&apos;t be copied. It&apos;s in Downloads\Nectarlink.</source>
-        <translation type="vanished">写真はコピーできませんでした。Downloads\Nectarlinkにあります。</translation>
+        <translation type="vanished">写真はコピーできませんでした。Downloads\Cloud Linkにあります。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="820"/>
@@ -15392,7 +15392,7 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="rust_strings.h" line="854"/>
         <source>Update NectarLink on %1 to play on it.</source>
-        <translation>%1でNectarLinkを更新して、再生してください。</translation>
+        <translation>%1でCloud Linkを更新して、再生してください。</translation>
     </message>
 </context>
 <context>
@@ -15497,7 +15497,7 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
         <location filename="../qml/components/QuitRow.qml" line="31"/>
         <location filename="../qml/components/QuitRow.qml" line="59"/>
         <source>Quit NectarLink</source>
-        <translation>NectarLinkを終了</translation>
+        <translation>Cloud Linkを終了</translation>
     </message>
     <message>
         <location filename="../qml/components/QuitRow.qml" line="32"/>
@@ -15510,7 +15510,7 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="../qml/components/QuitSheet.qml" line="23"/>
         <source>Quit NectarLink?</source>
-        <translation>NectarLink を終了しますか？</translation>
+        <translation>Cloud Link を終了しますか？</translation>
     </message>
     <message>
         <location filename="../qml/components/QuitSheet.qml" line="48"/>
@@ -15975,7 +15975,7 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
         <location filename="../qml/components/ReportSheet.qml" line="104"/>
         <location filename="../qml/components/ReportSheet.qml" line="120"/>
         <source>What part of NectarLink?</source>
-        <translation>NectarLink のどの部分ですか？</translation>
+        <translation>Cloud Link のどの部分ですか？</translation>
     </message>
     <message>
         <location filename="../qml/components/ReportSheet.qml" line="124"/>
@@ -16007,7 +16007,7 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="../qml/components/ReportSheet.qml" line="216"/>
         <source>This is everything in the report. It will be public on GitHub. It has no names, messages, files, numbers or addresses from NectarLink, only what you wrote above.</source>
-        <translation>これがレポートの内容のすべてです。GitHub で公開されます。NectarLink の名前、メッセージ、ファイル、番号、アドレスは含まれず、上に書いた内容だけが入ります。</translation>
+        <translation>これがレポートの内容のすべてです。GitHub で公開されます。Cloud Link の名前、メッセージ、ファイル、番号、アドレスは含まれず、上に書いた内容だけが入ります。</translation>
     </message>
     <message>
         <location filename="../qml/components/ReportSheet.qml" line="224"/>
@@ -16067,7 +16067,7 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="../qml/components/ReportSheet.qml" line="315"/>
         <source>NectarLink couldn&apos;t reach the report service. It will send the report later by itself.</source>
-        <translation>NectarLink がレポートサービスに接続できませんでした。後で自動的に送信します。</translation>
+        <translation>Cloud Link がレポートサービスに接続できませんでした。後で自動的に送信します。</translation>
     </message>
     <message>
         <location filename="../qml/components/ReportSheet.qml" line="316"/>
@@ -16153,12 +16153,12 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="rust_strings.h" line="898"/>
         <source>Send to %1 with NectarLink</source>
-        <translation>NectarLinkで%1に送信</translation>
+        <translation>Cloud Linkで%1に送信</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="899"/>
         <source>Send with NectarLink</source>
-        <translation>NectarLinkで送信</translation>
+        <translation>Cloud Linkで送信</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="900"/>
@@ -16203,7 +16203,7 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="rust_strings.h" line="894"/>
         <source>Files are turned off for this device. Turn them on in NectarLink.</source>
-        <translation>このデバイスではファイルが無効になっています。NectarLink で有効にしてください。</translation>
+        <translation>このデバイスではファイルが無効になっています。Cloud Link で有効にしてください。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="897"/>
@@ -16233,7 +16233,7 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="rust_strings.h" line="896"/>
         <source>Pair your phone in NectarLink to share with it.</source>
-        <translation>共有するには NectarLink でスマートフォンをペアリングしてください。</translation>
+        <translation>共有するには Cloud Link でスマートフォンをペアリングしてください。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="902"/>
@@ -16402,7 +16402,7 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="../qml/components/SettingsLogic.qml" line="136"/>
         <source>Needs a newer NectarLink on %1</source>
-        <translation>%1 に新しい NectarLink が必要です</translation>
+        <translation>%1 に新しい Cloud Link が必要です</translation>
     </message>
     <message>
         <location filename="../qml/components/SettingsLogic.qml" line="138"/>
@@ -16527,7 +16527,7 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5413"/>
         <source>Keep NectarLink windows, mirrored screens, and popups out of screen shares and screenshots.</source>
-        <translation>NectarLink のウィンドウ、ミラーリング画面、ポップアップを画面共有やスクリーンショットに映さないようにします。</translation>
+        <translation>Cloud Link のウィンドウ、ミラーリング画面、ポップアップを画面共有やスクリーンショットに映さないようにします。</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5759"/>
@@ -16997,12 +16997,12 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="4434"/>
         <source>NectarLink follows the system unless you pick one.</source>
-        <translation>NectarLinkは、別途設定しない限りシステムに従います。</translation>
+        <translation>Cloud Linkは、別途設定しない限りシステムに従います。</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="4433"/>
         <source>NectarLink follows Windows unless you pick one.</source>
-        <translation>NectarLinkは、別途選択しない限りWindowsに準じます。</translation>
+        <translation>Cloud Linkは、別途選択しない限りWindowsに準じます。</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="3912"/>
@@ -17251,7 +17251,7 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="6307"/>
         <source>Support NectarLink</source>
-        <translation>NectarLinkを支援</translation>
+        <translation>Cloud Linkを支援</translation>
     </message>
     <message>
         <source>Help keep it going</source>
@@ -17288,7 +17288,7 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     </message>
     <message>
         <source>Makes text and everything else bigger. Applies when you restart NectarLink.</source>
-        <translation type="vanished">テキストやその他の表示をすべて大きくします。NectarLinkを再起動すると適用されます。</translation>
+        <translation type="vanished">テキストやその他の表示をすべて大きくします。Cloud Linkを再起動すると適用されます。</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="2746"/>
@@ -17901,7 +17901,7 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="1700"/>
         <source>Pause pop-ups on Home stays on until you resume them, even when NectarLink or the PC restarts.</source>
-        <translation>ホームの「ポップアップを一時停止」が、NectarLink や PC を再起動しても再開するまで続きます。</translation>
+        <translation>ホームの「ポップアップを一時停止」が、Cloud Link や PC を再起動しても再開するまで続きます。</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="1711"/>
@@ -18484,7 +18484,7 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5837"/>
         <source>Applies when NectarLink restarts.</source>
-        <translation>NectarLink の再起動後に適用されます。</translation>
+        <translation>Cloud Link の再起動後に適用されます。</translation>
     </message>
     <message>
         <source>Connect, pair, install the app and start Elevated over a USB cable. Your phone asks once to allow USB debugging.</source>
@@ -18492,7 +18492,7 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     </message>
     <message>
         <source>Off: NectarLink never asks a phone on a cable for USB debugging. Wi-Fi works as usual.</source>
-        <translation type="vanished">オフ: NectarLink はケーブルでつないだスマートフォンに USB デバッグを求めません。Wi-Fi は通常どおり使えます。</translation>
+        <translation type="vanished">オフ: Cloud Link はケーブルでつないだスマートフォンに USB デバッグを求めません。Wi-Fi は通常どおり使えます。</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5913"/>
@@ -18649,7 +18649,7 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
         <location filename="../qml/pages/SettingsPage.qml" line="6055"/>
         <location filename="../qml/pages/SettingsPage.qml" line="6243"/>
         <source>NectarLink %1</source>
-        <translation>NectarLink %1</translation>
+        <translation>Cloud Link %1</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="6244"/>
@@ -18691,7 +18691,7 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="6139"/>
         <source>It&apos;s the same for everyone who uses NectarLink on this PC.</source>
-        <translation>このPCでNectarLinkを使うすべての人に共通です。</translation>
+        <translation>このPCでCloud Linkを使うすべての人に共通です。</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="6156"/>
@@ -18761,7 +18761,7 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="6281"/>
         <source>Follow me. I post what&apos;s coming to NectarLink and other things I make.</source>
-        <translation>フォローしてください。NectarLink の次の機能や、ほかに作っているものを投稿しています。</translation>
+        <translation>フォローしてください。Cloud Link の次の機能や、ほかに作っているものを投稿しています。</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="6294"/>
@@ -18776,7 +18776,7 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="6308"/>
         <source>NectarLink is free and open source. If it makes your days a little easier, you can help keep it going. Thank you!</source>
-        <translation>NectarLinkは無料かつオープンソースです。もし日々の生活が少しでも便利になったなら、ぜひ活動の継続にご協力ください。ありがとうございます！</translation>
+        <translation>Cloud Linkは無料かつオープンソースです。もし日々の生活が少しでも便利になったなら、ぜひ活動の継続にご協力ください。ありがとうございます！</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="6313"/>
@@ -18795,7 +18795,7 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="6576"/>
         <source>The phone asks once to let this PC in. NectarLink there also needs All files access, or this folder under Selected folders only.</source>
-        <translation>スマートフォンから、このPCを許可するよう一度だけ求められます。NectarLink側でも、「すべてのファイルへのアクセス」権、または「選択したフォルダーのみ」のこのフォルダーへのアクセス権が必要です。</translation>
+        <translation>スマートフォンから、このPCを許可するよう一度だけ求められます。Cloud Link側でも、「すべてのファイルへのアクセス」権、または「選択したフォルダーのみ」のこのフォルダーへのアクセス権が必要です。</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="6579"/>
@@ -18908,7 +18908,7 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="6829"/>
         <source>Wi-Fi networks this PC has joined before. Your system keeps their passwords; NectarLink never sees them.</source>
-        <translation>このPCが過去に接続したWi-Fiネットワークです。パスワードはシステムに保存されており、NectarLinkが参照することはありません。</translation>
+        <translation>このPCが過去に接続したWi-Fiネットワークです。パスワードはシステムに保存されており、Cloud Linkが参照することはありません。</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="6830"/>
@@ -18918,7 +18918,7 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="6832"/>
         <source>Wi-Fi networks this PC has joined before. Windows keeps their passwords; NectarLink never sees them.</source>
-        <translation>このPCが過去に接続したことのあるWi-Fiネットワーク。パスワードはWindowsが保持しており、NectarLinkは一切参照しません。</translation>
+        <translation>このPCが過去に接続したことのあるWi-Fiネットワーク。パスワードはWindowsが保持しており、Cloud Linkは一切参照しません。</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="6833"/>
@@ -19510,7 +19510,7 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="168"/>
         <source>Use it as this PC&apos;s camera, as NectarLink Webcam.</source>
-        <translation>この PC のカメラ (NectarLink Webcam) として使う。</translation>
+        <translation>この PC のカメラ (Cloud Link Webcam) として使う。</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="172"/>
@@ -19955,7 +19955,7 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="2952"/>
         <source>Needs NectarLink signed with an Apple Developer ID, which this preview isn&apos;t yet. macOS only adds a camera from a signed app.</source>
-        <translation>Apple Developer ID で署名された NectarLink が必要ですが、このプレビュー版はまだ署名されていません。macOS は署名済みのアプリからしかカメラを追加しません。</translation>
+        <translation>Apple Developer ID で署名された Cloud Link が必要ですが、このプレビュー版はまだ署名されていません。macOS は署名済みのアプリからしかカメラを追加しません。</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="2954"/>
@@ -20169,7 +20169,7 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5840"/>
         <source>Off: NectarLink never asks a phone on a cable for USB debugging. Wi-Fi works as usual, and Elevated can still start over Wireless debugging on the phone.</source>
-        <translation>オフ: NectarLink はケーブルでつないだスマートフォンに USB デバッグを求めません。Wi-Fi は通常どおり使え、Elevated はスマートフォンのワイヤレス デバッグで起動できます。</translation>
+        <translation>オフ: Cloud Link はケーブルでつないだスマートフォンに USB デバッグを求めません。Wi-Fi は通常どおり使え、Elevated はスマートフォンのワイヤレス デバッグで起動できます。</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5862"/>
@@ -20378,7 +20378,7 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="3860"/>
         <source>Makes everything bigger, text included. Applies when you restart NectarLink.</source>
-        <translation>テキストを含め、すべてを大きくします。NectarLink の再起動後に反映されます。</translation>
+        <translation>テキストを含め、すべてを大きくします。Cloud Link の再起動後に反映されます。</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="3878"/>
@@ -20553,7 +20553,7 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     </message>
     <message>
         <source>Open NectarLink</source>
-        <translation type="vanished">NectarLinkを開く</translation>
+        <translation type="vanished">Cloud Linkを開く</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="4569"/>
@@ -20735,12 +20735,12 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
         <location filename="../qml/components/UnlockExtra.qml" line="70"/>
         <location filename="../qml/pages/SettingsPage.qml" line="2950"/>
         <source>Needs NectarLink in its default folder, Program Files. Reinstall it there to use this; your settings and pairings stay.</source>
-        <translation>NectarLink が既定のフォルダー (Program Files) にある必要があります。使うにはそこに再インストールしてください。設定とペアリングはそのまま残ります。</translation>
+        <translation>Cloud Link が既定のフォルダー (Program Files) にある必要があります。使うにはそこに再インストールしてください。設定とペアリングはそのまま残ります。</translation>
     </message>
     <message>
         <location filename="../qml/components/UnlockExtra.qml" line="151"/>
         <source>Windows only loads this from NectarLink in Program Files. Reinstall it in its default folder, then turn this off and on.</source>
-        <translation>Windows は Program Files にある NectarLink からしかこれを読み込みません。既定のフォルダーに再インストールしてから、オフにしてオンにし直してください。</translation>
+        <translation>Windows は Program Files にある Cloud Link からしかこれを読み込みません。既定のフォルダーに再インストールしてから、オフにしてオンにし直してください。</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="3340"/>
@@ -20751,7 +20751,7 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="3342"/>
         <source>Pressing Play in NectarLink pauses whatever else is playing on this PC and your phones.</source>
-        <translation>NectarLinkで再生を押すと、このPCとスマートフォンで再生中のほかのものが一時停止します。</translation>
+        <translation>Cloud Linkで再生を押すと、このPCとスマートフォンで再生中のほかのものが一時停止します。</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="3354"/>
@@ -20834,7 +20834,7 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="301"/>
         <source>Quit NectarLink</source>
-        <translation>NectarLinkを終了</translation>
+        <translation>Cloud Linkを終了</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="302"/>
@@ -20890,7 +20890,7 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="1680"/>
         <source>Change this in NectarLink on %1</source>
-        <translation>%1 の NectarLink で変更できます</translation>
+        <translation>%1 の Cloud Link で変更できます</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="1681"/>
@@ -20933,7 +20933,7 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="rust_strings.h" line="915"/>
         <source>Couldn&apos;t uninstall NectarLink: %1</source>
-        <translation>NectarLinkをアンインストールできませんでした: %1</translation>
+        <translation>Cloud Linkをアンインストールできませんでした: %1</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="920"/>
@@ -20963,7 +20963,7 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="rust_strings.h" line="926"/>
         <source>The uninstaller is missing. Reinstall NectarLink, then uninstall it.</source>
-        <translation>アンインストーラーがありません。NectarLinkを再インストールしてから、アンインストールしてください。</translation>
+        <translation>アンインストーラーがありません。Cloud Linkを再インストールしてから、アンインストールしてください。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="927"/>
@@ -20998,7 +20998,7 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="rust_strings.h" line="912"/>
         <source>Closing NectarLink</source>
-        <translation>NectarLink を終了しています</translation>
+        <translation>Cloud Link を終了しています</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="913"/>
@@ -21046,17 +21046,17 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="57"/>
         <source>Uninstall NectarLink</source>
-        <translation>NectarLinkをアンインストールする</translation>
+        <translation>Cloud Linkをアンインストールする</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="57"/>
         <source>NectarLink Setup</source>
-        <translation>NectarLinkのセットアップ</translation>
+        <translation>Cloud Linkのセットアップ</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="73"/>
         <source>Install NectarLink in</source>
-        <translation>NectarLinkのインストール先</translation>
+        <translation>Cloud Linkのインストール先</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="126"/>
@@ -21069,12 +21069,12 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="194"/>
         <source>NectarLink</source>
-        <translation>NectarLink</translation>
+        <translation>Cloud Link</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="223"/>
         <source>Couldn&apos;t uninstall NectarLink</source>
-        <translation>NectarLinkをアンインストールできませんでした</translation>
+        <translation>Cloud Linkをアンインストールできませんでした</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="223"/>
@@ -21084,27 +21084,27 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="225"/>
         <source>Uninstalling NectarLink</source>
-        <translation>NectarLinkのアンインストール</translation>
+        <translation>Cloud Linkのアンインストール</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="226"/>
         <source>Updating NectarLink</source>
-        <translation>NectarLinkの更新</translation>
+        <translation>Cloud Linkの更新</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="227"/>
         <source>Installing NectarLink</source>
-        <translation>NectarLinkのインストール</translation>
+        <translation>Cloud Linkのインストール</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="228"/>
         <source>Uninstall NectarLink?</source>
-        <translation>NectarLinkをアンインストールしますか？</translation>
+        <translation>Cloud Linkをアンインストールしますか？</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="243"/>
         <source>Sorry to see you go. This uninstalls NectarLink and deletes its settings and pairings on this PC. Files you received stay in %1.</source>
-        <translation>お別れするのは残念です。この操作でNectarLinkがアンインストールされ、このPC上の設定とペアリング情報が削除されます。受信したファイルは%1に残ったままになります。</translation>
+        <translation>お別れするのは残念です。この操作でCloud Linkがアンインストールされ、このPC上の設定とペアリング情報が削除されます。受信したファイルは%1に残ったままになります。</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="245"/>
@@ -21154,7 +21154,7 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="305"/>
         <source>Keep NectarLink</source>
-        <translation>NectarLinkを残す</translation>
+        <translation>Cloud Linkを残す</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="363"/>
@@ -21185,12 +21185,12 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="476"/>
         <source>NectarLink is uninstalled</source>
-        <translation>NectarLinkはアンインストール済みです</translation>
+        <translation>Cloud Linkはアンインストール済みです</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="476"/>
         <source>NectarLink is ready</source>
-        <translation>NectarLinkの準備が整いました</translation>
+        <translation>Cloud Linkの準備が整いました</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="488"/>
@@ -21215,12 +21215,12 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="538"/>
         <source>Open NectarLink</source>
-        <translation>NectarLinkを開く</translation>
+        <translation>Cloud Linkを開く</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="598"/>
         <source>NectarLink goes into Program Files, or the folder you choose, for everyone on this PC. Setup also:</source>
-        <translation>NectarLinkは、このPCを利用するすべてのユーザー向けに、Program Filesまたは指定したフォルダーにインストールされます。セットアップ手順は以下の通りです：</translation>
+        <translation>Cloud Linkは、このPCを利用するすべてのユーザー向けに、Program Filesまたは指定したフォルダーにインストールされます。セットアップ手順は以下の通りです：</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="600"/>
@@ -21271,7 +21271,7 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="../qml/ShelfWindow.qml" line="20"/>
         <source>NectarLink Shelf</source>
-        <translation>NectarLink Shelf</translation>
+        <translation>Cloud Link Shelf</translation>
     </message>
     <message>
         <location filename="../qml/ShelfWindow.qml" line="369"/>
@@ -21623,7 +21623,7 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="../qml/components/StarPrompt.qml" line="317"/>
         <source>Enjoying NectarLink?</source>
-        <translation>NectarLinkはいかがですか？</translation>
+        <translation>Cloud Linkはいかがですか？</translation>
     </message>
     <message>
         <location filename="../qml/components/StarPrompt.qml" line="327"/>
@@ -21651,12 +21651,12 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="rust_strings.h" line="938"/>
         <source>On the phone, allow All files access for NectarLink.</source>
-        <translation>スマートフォンで、NectarLinkに「すべてのファイルへのアクセス」を許可してください。</translation>
+        <translation>スマートフォンで、Cloud Linkに「すべてのファイルへのアクセス」を許可してください。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="939"/>
         <source>On the phone, turn on Browse this phone&apos;s storage in File Explorer in NectarLink.</source>
-        <translation>スマートフォン側で、NectarLinkの「エクスプローラーでこのスマートフォンのストレージを参照」をオンにします。</translation>
+        <translation>スマートフォン側で、Cloud Linkの「エクスプローラーでこのスマートフォンのストレージを参照」をオンにします。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="940"/>
@@ -22156,7 +22156,7 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="rust_strings.h" line="975"/>
         <source>Accept in NectarLink to save to %1</source>
-        <translation>NectarLinkで承認すると、%1に保存されます。</translation>
+        <translation>Cloud Linkで承認すると、%1に保存されます。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="977"/>
@@ -22210,15 +22210,15 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     </message>
     <message>
         <source>Accept in NectarLink to save to Downloads\Nectarlink</source>
-        <translation type="vanished">NectarLinkで承認すると、Downloads\Nectarlinkに保存されます。</translation>
+        <translation type="vanished">Cloud Linkで承認すると、Downloads\Cloud Linkに保存されます。</translation>
     </message>
     <message>
         <source>From %1, opened from Downloads\Nectarlink</source>
-        <translation type="vanished">%1 から、Downloads\Nectarlink 経由で開きました</translation>
+        <translation type="vanished">%1 から、Downloads\Cloud Link 経由で開きました</translation>
     </message>
     <message>
         <source>From %1, saved in Downloads\Nectarlink</source>
-        <translation type="vanished">%1から、Downloads\Nectarlinkに保存済み</translation>
+        <translation type="vanished">%1から、Downloads\Cloud Linkに保存済み</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="971"/>
@@ -22259,7 +22259,7 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="../qml/components/TrayClickRows.qml" line="32"/>
         <source>Open NectarLink</source>
-        <translation>NectarLinkを開く</translation>
+        <translation>Cloud Linkを開く</translation>
     </message>
     <message>
         <location filename="../qml/components/TrayClickRows.qml" line="33"/>
@@ -22441,27 +22441,27 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="rust_strings.h" line="990"/>
         <source>NectarLink %1 is available</source>
-        <translation>NectarLink %1 が利用可能です</translation>
+        <translation>Cloud Link %1 が利用可能です</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="991"/>
         <source>NectarLink %1 is available.</source>
-        <translation>NectarLink %1 が利用可能です。</translation>
+        <translation>Cloud Link %1 が利用可能です。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="992"/>
         <source>NectarLink is still on the version you had. Try again from Settings.</source>
-        <translation>NectarLinkはまだ以前のバージョンのままです。設定からもう一度お試しください。</translation>
+        <translation>Cloud Linkはまだ以前のバージョンのままです。設定からもう一度お試しください。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="993"/>
         <source>NectarLink is up to date.</source>
-        <translation>NectarLinkは最新の状態です。</translation>
+        <translation>Cloud Linkは最新の状態です。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="994"/>
         <source>NectarLink is updated to %1</source>
-        <translation>NectarLinkが%1に更新されました</translation>
+        <translation>Cloud Linkが%1に更新されました</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="995"/>
@@ -22501,7 +22501,7 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="rust_strings.h" line="1002"/>
         <source>The update is installed. Restart NectarLink to use it.</source>
-        <translation>アップデートがインストールされました。NectarLinkを再起動してご利用ください。</translation>
+        <translation>アップデートがインストールされました。Cloud Linkを再起動してご利用ください。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="1005"/>
@@ -22711,7 +22711,7 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="1562"/>
         <source>Keep NectarLink ready in the system tray when you sign in.</source>
-        <translation>サインイン時にNectarLinkをシステム トレイに待機させておきます。</translation>
+        <translation>サインイン時にCloud Linkをシステム トレイに待機させておきます。</translation>
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="1630"/>
@@ -22756,7 +22756,7 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="97"/>
         <source>Welcome to NectarLink</source>
-        <translation>NectarLinkへようこそ</translation>
+        <translation>Cloud Linkへようこそ</translation>
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="98"/>
@@ -22766,7 +22766,7 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="99"/>
         <source>Install NectarLink on your phone</source>
-        <translation>スマートフォンにNectarLinkをインストールしてください</translation>
+        <translation>スマートフォンにCloud Linkをインストールしてください</translation>
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="100"/>
@@ -22806,7 +22806,7 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="110"/>
         <source>Scan the QR code from the NectarLink Android app, or pick your phone from nearby devices.</source>
-        <translation>NectarLinkのAndroidアプリでQRコードをスキャンするか、付近のデバイスからスマートフォンを選択してください。</translation>
+        <translation>Cloud LinkのAndroidアプリでQRコードをスキャンするか、付近のデバイスからスマートフォンを選択してください。</translation>
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="111"/>
@@ -22966,7 +22966,7 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="1478"/>
         <source>macOS asks the first time NectarLink shows one. Change it any time in System Settings › Notifications.</source>
-        <translation>初めてNectarLinkが通知を表示する際にmacOSが確認を求めます。「システム設定」›「通知」からいつでも変更できます。</translation>
+        <translation>初めてCloud Linkが通知を表示する際にmacOSが確認を求めます。「システム設定」›「通知」からいつでも変更できます。</translation>
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="1481"/>
@@ -22986,7 +22986,7 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="1485"/>
         <source>Notifications are off for NectarLink in Windows Settings.</source>
-        <translation>Windowsの設定で、NectarLinkの通知がオフになっています。</translation>
+        <translation>Windowsの設定で、Cloud Linkの通知がオフになっています。</translation>
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="1500"/>
@@ -23001,7 +23001,7 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="1561"/>
         <source>Keep NectarLink ready in the menu bar when you log in.</source>
-        <translation>ログイン時にNectarLinkをメニューバーに待機させておきます。</translation>
+        <translation>ログイン時にCloud Linkをメニューバーに待機させておきます。</translation>
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="1629"/>
@@ -23031,7 +23031,7 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="1672"/>
         <source>Open the NectarLink Android app whenever you are ready to scan the QR code.</source>
-        <translation>QRコードをスキャンする準備ができたら、NectarLinkのAndroidアプリを開いてください。</translation>
+        <translation>QRコードをスキャンする準備ができたら、Cloud LinkのAndroidアプリを開いてください。</translation>
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="1677"/>
@@ -23041,7 +23041,7 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="1682"/>
         <source>Browse every feature in NectarLink, see what permissions it needs, and jump straight to it.</source>
-        <translation>NectarLinkの全機能を確認し、必要な権限を把握して、すぐに各機能へアクセスできます。</translation>
+        <translation>Cloud Linkの全機能を確認し、必要な権限を把握して、すぐに各機能へアクセスできます。</translation>
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="1758"/>
@@ -23089,7 +23089,7 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="rust_strings.h" line="1009"/>
         <source>Allow NectarLink Webcam in System Settings › General › Login Items &amp; Extensions › Camera Extensions, then try again.</source>
-        <translation>システム設定 › 一般 › ログイン項目と機能拡張 › カメラ拡張機能 で NectarLink Webcam を許可して、もう一度お試しください。</translation>
+        <translation>システム設定 › 一般 › ログイン項目と機能拡張 › カメラ拡張機能 で Cloud Link Webcam を許可して、もう一度お試しください。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="1010"/>
@@ -23136,7 +23136,7 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="rust_strings.h" line="1016"/>
         <source>Move NectarLink.app to the Applications folder, then try again.</source>
-        <translation>NectarLink.app をアプリケーションフォルダに移動して、もう一度お試しください。</translation>
+        <translation>Cloud Link.app をアプリケーションフォルダに移動して、もう一度お試しください。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="1017"/>
@@ -23216,7 +23216,7 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="rust_strings.h" line="1032"/>
         <source>The camera extension isn&apos;t inside this copy of NectarLink.app.</source>
-        <translation>この NectarLink.app にはカメラ拡張機能が入っていません。</translation>
+        <translation>この Cloud Link.app にはカメラ拡張機能が入っていません。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="1033"/>
@@ -23236,7 +23236,7 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="rust_strings.h" line="1036"/>
         <source>The camera extension wasn&apos;t approved in time. Click Set up again, then turn on NectarLink Webcam in System Settings › General › Login Items &amp; Extensions › Camera Extensions.</source>
-        <translation>カメラ拡張機能が時間内に許可されませんでした。もう一度「セットアップ」をクリックし、システム設定 › 一般 › ログイン項目と機能拡張 › カメラ拡張機能 で NectarLink Webcam をオンにしてください。</translation>
+        <translation>カメラ拡張機能が時間内に許可されませんでした。もう一度「セットアップ」をクリックし、システム設定 › 一般 › ログイン項目と機能拡張 › カメラ拡張機能 で Cloud Link Webcam をオンにしてください。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="1037"/>
@@ -23271,17 +23271,17 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="rust_strings.h" line="1043"/>
         <source>This copy of NectarLink doesn&apos;t include the camera extension. Install NectarLink from its DMG into the Applications folder.</source>
-        <translation>この NectarLink にはカメラ拡張機能が含まれていません。DMG からアプリケーションフォルダに NectarLink をインストールしてください。</translation>
+        <translation>この Cloud Link にはカメラ拡張機能が含まれていません。DMG からアプリケーションフォルダに Cloud Link をインストールしてください。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="1044"/>
         <source>This phone can&apos;t share its screen. Update NectarLink on the phone.</source>
-        <translation>このスマートフォンは画面を共有できません。スマートフォンの NectarLink を更新してください。</translation>
+        <translation>このスマートフォンは画面を共有できません。スマートフォンの Cloud Link を更新してください。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="1045"/>
         <source>This phone&apos;s app doesn&apos;t support Webcam yet. Update NectarLink on the phone.</source>
-        <translation>このスマートフォンのアプリはまだウェブカメラに対応していません。スマートフォンの NectarLink を更新してください。</translation>
+        <translation>このスマートフォンのアプリはまだウェブカメラに対応していません。スマートフォンの Cloud Link を更新してください。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="1046"/>
@@ -23301,7 +23301,7 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="rust_strings.h" line="1049"/>
         <source>Waiting for your approval: turn on NectarLink Webcam in System Settings › General › Login Items &amp; Extensions › Camera Extensions.</source>
-        <translation>許可を待っています: システム設定 › 一般 › ログイン項目と機能拡張 › カメラ拡張機能 で NectarLink Webcam をオンにしてください。</translation>
+        <translation>許可を待っています: システム設定 › 一般 › ログイン項目と機能拡張 › カメラ拡張機能 で Cloud Link Webcam をオンにしてください。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="1050"/>
@@ -23316,7 +23316,7 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="rust_strings.h" line="1052"/>
         <source>macOS didn&apos;t let this copy of NectarLink install the camera extension: its signature or provisioning profile doesn&apos;t allow system extensions.</source>
-        <translation>macOS がこの NectarLink にカメラ拡張機能のインストールを許可しませんでした: 署名またはプロビジョニングプロファイルがシステム拡張機能を許可していません。</translation>
+        <translation>macOS がこの Cloud Link にカメラ拡張機能のインストールを許可しませんでした: 署名またはプロビジョニングプロファイルがシステム拡張機能を許可していません。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="1053"/>
@@ -23339,12 +23339,12 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="../qml/pages/WelcomePage.qml" line="36"/>
         <source>Welcome to NectarLink</source>
-        <translation>NectarLinkへようこそ</translation>
+        <translation>Cloud Linkへようこそ</translation>
     </message>
     <message>
         <location filename="../qml/pages/WelcomePage.qml" line="46"/>
         <source>NectarLink couldn&apos;t start.</source>
-        <translation>NectarLinkを起動できませんでした。</translation>
+        <translation>Cloud Linkを起動できませんでした。</translation>
     </message>
     <message>
         <location filename="../qml/pages/WelcomePage.qml" line="47"/>
@@ -23411,7 +23411,7 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="../qml/components/YourReportsSheet.qml" line="27"/>
         <source>NectarLink</source>
-        <translation>NectarLink</translation>
+        <translation>Cloud Link</translation>
     </message>
     <message>
         <location filename="../qml/components/YourReportsSheet.qml" line="28"/>
@@ -23436,7 +23436,7 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="../qml/components/YourReportsSheet.qml" line="77"/>
         <source>Reports sent from NectarLink stay here for 30 days, with the answers to them. You can reply from here without a GitHub account. Replies are public on GitHub, like the report.</source>
-        <translation>NectarLink から送信したレポートは、返信と一緒に 30 日間ここに残ります。GitHub アカウントがなくてもここから返信できます。返信はレポートと同じく GitHub で公開されます。</translation>
+        <translation>Cloud Link から送信したレポートは、返信と一緒に 30 日間ここに残ります。GitHub アカウントがなくてもここから返信できます。返信はレポートと同じく GitHub で公開されます。</translation>
     </message>
     <message>
         <location filename="../qml/components/YourReportsSheet.qml" line="84"/>
@@ -23481,7 +23481,7 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     <message>
         <location filename="../qml/components/YourReportsSheet.qml" line="203"/>
         <source>This report was sent before replies from NectarLink, so answer it on GitHub.</source>
-        <translation>このレポートは NectarLink から返信できるようになる前に送信されたため、GitHub で返信してください。</translation>
+        <translation>このレポートは Cloud Link から返信できるようになる前に送信されたため、GitHub で返信してください。</translation>
     </message>
     <message>
         <location filename="../qml/components/YourReportsSheet.qml" line="228"/>

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-or-later
+﻿// SPDX-License-Identifier: GPL-3.0-or-later
 //! The links the app opens live in `qml/Links.qml` and nowhere else (A3):
 //! these tests pin them, and keep translations and other QML from bringing
 //! an address of their own, which a translation PR could otherwise repoint.
@@ -14,11 +14,11 @@ fn dir() -> &'static Path {
 #[test]
 fn the_links_are_pinned() {
     for (key, url) in [
-        ("discord", "https://discord.gg/nectarlink"),
-        ("x", "https://x.com/thtbee_"),
-        ("donate", "https://buymeacoffee.com/thtbee_"),
-        ("repo", "https://github.com/thtbee/nectarlink"),
-        ("releases", "https://github.com/thtbee/nectarlink/releases"),
+        ("discord", ""),
+        ("x", ""),
+        ("donate", ""),
+        ("repo", "https://github.com/hebergutenberg/cloud-link"),
+        ("releases", "https://github.com/hebergutenberg/cloud-link/releases"),
     ] {
         let line = format!("readonly property string {key}: \"{url}\"");
         assert!(LINKS.contains(&line), "{key} must be {url}");

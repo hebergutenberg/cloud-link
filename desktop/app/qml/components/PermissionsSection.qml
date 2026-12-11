@@ -50,7 +50,7 @@ Column {
                 if (section.logic.wasAsked(deviceId, what))
                     return qsTr("Sent. Finish on %1.").arg(deviceName)
                 if (online && !perms.canAsk)
-                    return qsTr("Open NectarLink on %1 to allow it.").arg(deviceName)
+                    return qsTr("Open Cloud Link on %1 to allow it.").arg(deviceName)
                 return ""
             }
 
@@ -249,7 +249,7 @@ Column {
                     description: Webcam.addonRegistered
                         ? qsTr("Registered for Zoom, Teams & Meet.")
                         : Webcam.addonNeedsProgramFiles
-                        ? qsTr("Needs NectarLink in its default folder, Program Files. Reinstall it there to use this; your settings and pairings stay.")
+                        ? qsTr("Needs Cloud Link in its default folder, Program Files. Reinstall it there to use this; your settings and pairings stay.")
                         : qsTr("One-time setup (admin required) for Zoom, Teams & Meet.")
                     Row {
                         spacing: 12
@@ -284,7 +284,7 @@ Column {
                     width: parent.width
                     iconPath: StrokeIcons.settingsLock
                     title: qsTr("Unlock this PC with the phone")
-                    description: qsTr("Needs NectarLink in its default folder, Program Files. Reinstall it there to use this; your settings and pairings stay.")
+                    description: qsTr("Needs Cloud Link in its default folder, Program Files. Reinstall it there to use this; your settings and pairings stay.")
                 }
             }
             Txt {

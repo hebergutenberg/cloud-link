@@ -35,7 +35,7 @@ Sheet {
         spacing: 14
         Txt {
             width: parent.width
-            text: qsTr("Keep NectarLink running in the tray?")
+            text: qsTr("Keep Cloud Link running in the tray?")
             role: "headline"
             wrapMode: Text.Wrap
         }

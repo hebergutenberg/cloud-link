@@ -77,7 +77,7 @@ android {
     ndkVersion = "30.0.16248370"
 
     defaultConfig {
-        applicationId = "app.nectarlink"
+        applicationId = "com.hebergutenberg.cloudlink"
         minSdk = 26
         targetSdk = 37
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -155,7 +155,7 @@ android {
             buildConfigField("boolean", "SERVICES_ADDON", "true")
             buildConfigField("boolean", "BANKING_PAUSE", "true")
             buildConfigField("boolean", "BANKING_PAUSE_OTHER_ACCESSIBILITY", "true")
-            buildConfigField("boolean", "DAILY_COUNT_DEFAULT", "true")
+            buildConfigField("boolean", "DAILY_COUNT_DEFAULT", "false")
             proguardFiles("proguard-services.pro")
             signingConfig = if (keystore != null) signingConfigs.getByName("release") else signingConfigs.getByName("debug")
         }
@@ -163,19 +163,19 @@ android {
             dimension = "store"
             buildConfigField("String", "STORE", "\"play\"")
             buildConfigField("boolean", "PLAY", "true")
-            buildConfigField("String", "STORE_PAGE", "\"market://details?id=app.nectarlink\"")
+            buildConfigField("String", "STORE_PAGE", "\"market://details?id=com.hebergutenberg.cloudlink\"")
             // Nectarlink Services is a separate app: the Play build doesn't look for it.
             buildConfigField("boolean", "SERVICES_ADDON", "false")
             buildConfigField("boolean", "BANKING_PAUSE", playBankingPause.toString())
             buildConfigField("boolean", "BANKING_PAUSE_OTHER_ACCESSIBILITY", "false")
-            buildConfigField("boolean", "DAILY_COUNT_DEFAULT", "true")
+            buildConfigField("boolean", "DAILY_COUNT_DEFAULT", "false")
             signingConfig = if (playUploadKeystore != null) signingConfigs.getByName("playUpload") else null
         }
         create("fdroid") {
             dimension = "store"
             buildConfigField("String", "STORE", "\"fdroid\"")
             buildConfigField("boolean", "PLAY", "false")
-            buildConfigField("String", "STORE_PAGE", "\"https://f-droid.org/packages/app.nectarlink/\"")
+            buildConfigField("String", "STORE_PAGE", "\"https://github.com/hebergutenberg/cloud-link/releases\"")
             buildConfigField("boolean", "SERVICES_ADDON", "true")
             buildConfigField("boolean", "BANKING_PAUSE", "true")
             buildConfigField("boolean", "BANKING_PAUSE_OTHER_ACCESSIBILITY", "true")

@@ -18,9 +18,9 @@ ListRow {
     iconPath: StrokeIcons.window
     title: qsTr("When closing the window")
     description: !trayAvailable
-        ? qsTr("Your desktop has no system tray, so closing the window quits NectarLink.")
-        : (mac ? qsTr("Keep NectarLink running in the menu bar, or quit it.")
-               : qsTr("Keep NectarLink running in the tray, or quit it."))
+        ? qsTr("Your desktop has no system tray, so closing the window quits Cloud Link.")
+        : (mac ? qsTr("Keep Cloud Link running in the menu bar, or quit it.")
+               : qsTr("Keep Cloud Link running in the tray, or quit it."))
 
     function choose(choice) {
         if (!trayAvailable)

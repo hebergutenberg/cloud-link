@@ -248,7 +248,7 @@ NativeWindow {
 
     width: normalWidth
     height: normalHeight
-    title: "NectarLink"
+    title: "Cloud Link"
 
     function screenKey(s) {
         if (!s) return ""

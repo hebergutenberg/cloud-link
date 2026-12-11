@@ -20,7 +20,7 @@ Sheet {
         spacing: 14
         Txt {
             width: parent.width
-            text: qsTr("Quit NectarLink?")
+            text: qsTr("Quit Cloud Link?")
             role: "headline"
             wrapMode: Text.Wrap
         }

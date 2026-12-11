@@ -40,11 +40,11 @@ use crate::{
 };
 
 /// Where the feeds are: `<FEEDS><channel>.sig.json`.
-const FEEDS: &str = "https://raw.githubusercontent.com/thtbee/nectarlink/channels/";
+const FEEDS: &str = "https://raw.githubusercontent.com/hebergutenberg/cloud-link/channels/";
 /// The only place a feed's files may come from.
-pub const RELEASE_DOWNLOADS: &str = "https://github.com/thtbee/nectarlink/releases/download/";
+pub const RELEASE_DOWNLOADS: &str = "https://github.com/hebergutenberg/cloud-link/releases/download/";
 /// Release notes live on the repository's own pages.
-const NOTES: &str = "https://github.com/thtbee/nectarlink/";
+const NOTES: &str = "https://github.com/hebergutenberg/cloud-link/";
 const SCHEMA: u32 = 1;
 
 /// A channel's newest build.

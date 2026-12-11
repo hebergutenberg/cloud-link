@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Changelog — Cloud Link</title>
+  <meta name="description" content="Histórico de atualizações, melhorias e correções do Cloud Link para Windows e Android." />
+  <link rel="icon" type="image/png" href="icon.png" />
+  <style>
+    :root {
+      --bg: #070b14;
+      --bg-card: rgba(15, 23, 42, 0.72);
+      --border: rgba(56, 189, 248, 0.16);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #6366f1;
+      --green: #34d399;
+      --glow: rgba(56, 189, 248, 0.25);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 20% 0%, rgba(99,102,241,0.16), transparent 45%), var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 880px; margin: 0 auto; padding: 0 24px; }
+
+    header {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(7, 11, 20, 0.78);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 70px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 1.15rem; }
+    .brand img { width: 34px; height: 34px; border-radius: 10px; }
+    .nav-links { display: flex; gap: 20px; font-size: 0.95rem; color: var(--muted); }
+    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+
+    .page-head { padding: 64px 0 36px; }
+    .page-head h1 { font-size: 2.4rem; font-weight: 800; margin-bottom: 10px; }
+    .page-head p { color: var(--muted); font-size: 1.05rem; }
+
+    .release {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 30px;
+      margin-bottom: 28px;
+    }
+    .release-header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 18px; padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .version-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 1.25rem; font-weight: 700;
+    }
+    .pill {
+      font-size: 0.78rem; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+      background: rgba(52, 211, 153, 0.14); color: var(--green); border: 1px solid rgba(52, 211, 153, 0.35);
+    }
+    .date { color: var(--muted); font-size: 0.9rem; }
+
+    .group { margin-top: 18px; }
+    .group h3 { font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); margin-bottom: 10px; }
+    .group ul { list-style: none; display: grid; gap: 8px; }
+    .group li { position: relative; padding-left: 20px; color: #e2e8f0; font-size: 0.96rem; }
+    .group li::before { content: "•"; position: absolute; left: 4px; color: var(--accent); font-weight: bold; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0; text-align: center; color: var(--muted); font-size: 0.9rem; margin-top: 48px;
+    }
+    footer a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="index.html" class="brand">
+        <img src="icon.png" alt="Cloud Link Logo" />
+        <span>Cloud Link</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Início</a>
+        <a href="changelog.html" class="active">Changelog</a>
+        <a href="https://github.com/hebergutenberg/cloud-link/releases" target="_blank" rel="noopener">Releases</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-head">
+      <h1>Changelog</h1>
+      <p>Acompanhe todas as novidades, melhorias de privacidade e atualizações do Cloud Link.</p>
+    </div>
+
+    <article class="release">
+      <div class="release-header">
+        <div class="version-tag">
+          v1.0.0 — Lançamento Inicial <span class="pill">Atual</span>
+        </div>
+        <span class="date">Dezembro de 2026</span>
+      </div>
+
+      <div class="group">
+        <h3>✨ Novidades e Identidade</h3>
+        <ul>
+          <li>Lançamento oficial da versão própria <strong>Cloud Link</strong> para Windows (Desktop) e Android.</li>
+          <li>Nova identidade visual completa com logo e ícones exclusivos para Desktop e Android (<code>mdpi</code> a <code>xxxhdpi</code>).</li>
+          <li><strong>Português do Brasil (pt-BR)</strong> definido como idioma padrão tanto no programa Desktop quanto no aplicativo Android.</li>
+          <li>Novo identificador de pacote Android: <code>com.hebergutenberg.cloudlink</code>.</li>
+        </ul>
+      </div>
+
+      <div class="group">
+        <h3>🔒 Privacidade e Independência</h3>
+        <ul>
+          <li>Removida toda e qualquer associação com domínios externos de terceiros.</li>
+          <li>Desativado o envio automático de relatórios de crash para servidores externos e a contagem diária anônima (<code>DAILY_COUNT_DEFAULT = false</code>).</li>
+          <li>Auto-updater (Windows e Android) configurado exclusivamente para o repositório <code>hebergutenberg/cloud-link</code>.</li>
+        </ul>
+      </div>
+
+      <div class="group">
+        <h3>🚀 Recursos Principais</h3>
+        <ul>
+          <li>Notificações, mensagens, chamadas e área de transferência sincronizadas com criptografia ponta a ponta.</li>
+          <li>Transferência de arquivos e pastas na velocidade do Wi-Fi/USB e backup automático de fotos.</li>
+          <li>Espelhamento de tela em até 120 FPS, apps do celular em janelas no PC, celular como webcam e Deck de controle remoto.</li>
+        </ul>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p><strong>Cloud Link</strong> • <a href="index.html">Voltar para a página inicial</a> • <a href="https://github.com/hebergutenberg/cloud-link" target="_blank" rel="noopener">GitHub</a></p>
+    </div>
+  </footer>
+</body>
+</html>

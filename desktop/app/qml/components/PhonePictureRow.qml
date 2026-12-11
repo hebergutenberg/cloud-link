@@ -41,7 +41,7 @@ Column {
     // Why a phone shows no wallpaper, from `PhonePicture.status`.
     function reason(status) {
         switch (status) {
-        case "old": return qsTr("Needs NectarLink 0.1.7 on the phone.")
+        case "old": return qsTr("Needs Cloud Link 0.1.7 on the phone.")
         case "pc_off": return qsTr("Turn on Photos for this phone here to show its wallpaper.")
         case "off": return qsTr("Photos is off for this PC on the phone.")
         case "access": return qsTr("Needs All files access on the phone (photos access before Android 13).")

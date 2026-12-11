@@ -1047,7 +1047,7 @@ Window {
         }
         if (mode === "notification") {
             if (NotificationList.latestApp.length === 0)
-                return qsTr("Click to view in NectarLink")
+                return qsTr("Click to view in Cloud Link")
             return NotificationList.alertCount > 1
                 ? qsTr("%1 · %n notification(s)", "", NotificationList.alertCount).arg(NotificationList.latestApp)
                 : NotificationList.latestApp

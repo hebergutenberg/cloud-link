@@ -102,12 +102,12 @@ Column {
             ListRow {
                 width: parent.width
                 iconPath: StrokeIcons.terminal
-                title: qsTr("Let AI agents use NectarLink")
+                title: qsTr("Let AI agents use Cloud Link")
                 description: Preferences.agentAccessEnabled
                     ? qsTr("On. Agents only get the permissions you give each one, and sensitive actions always ask you first.")
-                    : qsTr("AI assistants on this PC can read and act through NectarLink, with your approval.")
+                    : qsTr("AI assistants on this PC can read and act through Cloud Link, with your approval.")
                 Toggle {
-                    label: qsTr("Let AI agents use NectarLink")
+                    label: qsTr("Let AI agents use Cloud Link")
                     checked: Preferences.agentAccessEnabled
                     onToggled: (on) => Preferences.agentAccessEnabled = on
                 }

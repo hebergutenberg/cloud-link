@@ -169,7 +169,7 @@
     <message>
         <location filename="rust_strings.h" line="8"/>
         <source>%1. Open NectarLink to allow or deny it.</source>
-        <translation>%1。開啟 NectarLink 來允許或拒絕。</translation>
+        <translation>%1。開啟 Cloud Link 來允許或拒絕。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="9"/>
@@ -207,7 +207,7 @@
     </message>
     <message>
         <source>Its settings file has comments or something NectarLink can&apos;t safely change. Paste the lines below into it instead.</source>
-        <translation type="vanished">它的設定檔含有註解或 NectarLink 無法安全修改的內容。請改為把下面幾行貼上進去。</translation>
+        <translation type="vanished">它的設定檔含有註解或 Cloud Link 無法安全修改的內容。請改為把下面幾行貼上進去。</translation>
     </message>
     <message>
         <source>The app doesn&apos;t seem to be installed on this PC.</source>
@@ -369,7 +369,7 @@
         <location filename="../qml/components/AgentsSection.qml" line="105"/>
         <location filename="../qml/components/AgentsSection.qml" line="110"/>
         <source>Let AI agents use NectarLink</source>
-        <translation>允許 AI 代理程式使用 NectarLink</translation>
+        <translation>允許 AI 代理程式使用 Cloud Link</translation>
     </message>
     <message>
         <location filename="../qml/components/AgentsSection.qml" line="107"/>
@@ -379,7 +379,7 @@
     <message>
         <location filename="../qml/components/AgentsSection.qml" line="108"/>
         <source>AI assistants on this PC can read and act through NectarLink, with your approval.</source>
-        <translation>這台電腦上的 AI 助理可以在你同意後，透過 NectarLink 讀取和操作。</translation>
+        <translation>這台電腦上的 AI 助理可以在你同意後，透過 Cloud Link 讀取和操作。</translation>
     </message>
     <message>
         <location filename="../qml/components/AgentsSection.qml" line="196"/>
@@ -443,7 +443,7 @@
     </message>
     <message>
         <source>Claude Code, Codex, Cursor and other AI assistants on this PC can read and act through NectarLink, with your approval.</source>
-        <translation type="vanished">這台電腦上的 Claude Code、Codex、Cursor 等 AI 助理可以在你批准後透過 NectarLink 讀取和操作。</translation>
+        <translation type="vanished">這台電腦上的 Claude Code、Codex、Cursor 等 AI 助理可以在你批准後透過 Cloud Link 讀取和操作。</translation>
     </message>
     <message>
         <location filename="../qml/components/AgentsSection.qml" line="120"/>
@@ -510,7 +510,7 @@
     </message>
     <message>
         <source>Done. Restart %1 so it picks up NectarLink.</source>
-        <translation type="vanished">完成。重新啟動 %1，讓它載入 NectarLink。</translation>
+        <translation type="vanished">完成。重新啟動 %1，讓它載入 Cloud Link。</translation>
     </message>
     <message>
         <source>Or add it yourself:</source>
@@ -685,27 +685,27 @@
     <message>
         <location filename="rust_strings.h" line="30"/>
         <source>NectarLink · %1</source>
-        <translation>NectarLink · %1</translation>
+        <translation>Cloud Link · %1</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="31"/>
         <source>NectarLink · %1 devices connected</source>
-        <translation>NectarLink · 已連線 %1 台裝置</translation>
+        <translation>Cloud Link · 已連線 %1 台裝置</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="32"/>
         <source>NectarLink · 1 device connected</source>
-        <translation>NectarLink · 已連線 1 台裝置</translation>
+        <translation>Cloud Link · 已連線 1 台裝置</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="33"/>
         <source>NectarLink · no devices paired</source>
-        <translation>NectarLink · 未配對裝置</translation>
+        <translation>Cloud Link · 未配對裝置</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="34"/>
         <source>NectarLink · not connected</source>
-        <translation>NectarLink · 未連線</translation>
+        <translation>Cloud Link · 未連線</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="36"/>
@@ -715,7 +715,7 @@
     <message>
         <location filename="rust_strings.h" line="38"/>
         <source>Open NectarLink</source>
-        <translation>開啟 NectarLink</translation>
+        <translation>開啟 Cloud Link</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="39"/>
@@ -730,7 +730,7 @@
     <message>
         <location filename="rust_strings.h" line="41"/>
         <source>Quit NectarLink</source>
-        <translation>結束 NectarLink</translation>
+        <translation>結束 Cloud Link</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="42"/>
@@ -830,7 +830,7 @@
     <message>
         <location filename="rust_strings.h" line="26"/>
         <source>Installing. NectarLink reopens by itself.</source>
-        <translation>正在安裝。NectarLink 會自動重新開啟。</translation>
+        <translation>正在安裝。Cloud Link 會自動重新開啟。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="35"/>
@@ -963,7 +963,7 @@
     <message>
         <location filename="rust_strings.h" line="80"/>
         <source>The phone needs %1, so NectarLink leaves it as it is.</source>
-        <translation>手機需要 %1，因此 NectarLink 不會更改它。</translation>
+        <translation>手機需要 %1，因此 Cloud Link 不會更改它。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="81"/>
@@ -1030,7 +1030,7 @@
     <message>
         <location filename="../qml/pages/AppsPage.qml" line="81"/>
         <source>Set up Wireless debugging in NectarLink on the phone to open its apps here.</source>
-        <translation>在手機上的 NectarLink 中設定無線除錯，即可在此開啟其應用程式。</translation>
+        <translation>在手機上的 Cloud Link 中設定無線除錯，即可在此開啟其應用程式。</translation>
     </message>
     <message>
         <location filename="../qml/pages/AppsPage.qml" line="257"/>
@@ -1221,7 +1221,7 @@
     <message>
         <location filename="../qml/pages/AppsPage.qml" line="80"/>
         <source>Opening apps in windows needs Elevated running on the phone. Set it up in NectarLink on the phone, or plug the phone into this PC with USB debugging on. A cable also needs adb on this PC: Settings › Install on a phone gets it.</source>
-        <translation>在視窗中開啟應用程式需要手機上正在執行 Elevated。請在手機上的 NectarLink 中設定，或在開啟 USB 除錯後把手機連接到這台電腦。使用傳輸線時，這台電腦還需要 adb：設定 › 安裝到手機 可以取得。</translation>
+        <translation>在視窗中開啟應用程式需要手機上正在執行 Elevated。請在手機上的 Cloud Link 中設定，或在開啟 USB 除錯後把手機連接到這台電腦。使用傳輸線時，這台電腦還需要 adb：設定 › 安裝到手機 可以取得。</translation>
     </message>
     <message>
         <location filename="../qml/pages/AppsPage.qml" line="507"/>
@@ -1484,7 +1484,7 @@
     <message>
         <location filename="../qml/components/CallAudioTestCard.qml" line="181"/>
         <source>This PC only: the phone&apos;s NectarLink doesn&apos;t offer this test (update it, or check that calls through this PC are on for it). It records 5 seconds, then plays them back.</source>
-        <translation>僅此電腦：手機上的 NectarLink 不支援此測試（請更新，或檢查是否已為它開啟透過此電腦通話）。錄製 5 秒，然後回放。</translation>
+        <translation>僅此電腦：手機上的 Cloud Link 不支援此測試（請更新，或檢查是否已為它開啟透過此電腦通話）。錄製 5 秒，然後回放。</translation>
     </message>
     <message>
         <location filename="../qml/components/CallAudioTestCard.qml" line="190"/>
@@ -1823,7 +1823,7 @@
     <message>
         <location filename="rust_strings.h" line="117"/>
         <source>This phone doesn&apos;t let NectarLink reach its calls&apos; sound.</source>
-        <translation>此手機不允許 NectarLink 取得通話聲音。</translation>
+        <translation>此手機不允許 Cloud Link 取得通話聲音。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="118"/>
@@ -1833,12 +1833,12 @@
     <message>
         <location filename="rust_strings.h" line="120"/>
         <source>Windows keeps NectarLink off the microphone. Turn on Settings › Privacy &amp; security › Microphone › Let desktop apps access your microphone, then try again.</source>
-        <translation>Windows 不允許 NectarLink 使用麥克風。請開啟 設定 › 隱私權與安全性 › 麥克風 › 允許桌面應用程式存取你的麥克風，然後再試一次。</translation>
+        <translation>Windows 不允許 Cloud Link 使用麥克風。請開啟 設定 › 隱私權與安全性 › 麥克風 › 允許桌面應用程式存取你的麥克風，然後再試一次。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="121"/>
         <source>macOS keeps NectarLink off the microphone. Turn on System Settings › Privacy &amp; Security › Microphone › NectarLink, then try again.</source>
-        <translation>macOS 不允許 NectarLink 使用麥克風。請開啟 系統設定 › 隱私權與安全性 › 麥克風 › NectarLink，然後再試一次。</translation>
+        <translation>macOS 不允許 Cloud Link 使用麥克風。請開啟 系統設定 › 隱私權與安全性 › 麥克風 › Cloud Link，然後再試一次。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="111"/>
@@ -1913,7 +1913,7 @@
     <message>
         <location filename="rust_strings.h" line="115"/>
         <source>The phone doesn&apos;t place calls for this PC. Allow it in the NectarLink app on the phone.</source>
-        <translation>手機不允許此電腦撥打電話。請在手機上的 NectarLink 應用程式中允許。</translation>
+        <translation>手機不允許此電腦撥打電話。請在手機上的 Cloud Link 應用程式中允許。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="116"/>
@@ -2225,7 +2225,7 @@
     <message>
         <location filename="../qml/CameraWindow.qml" line="35"/>
         <source>Phone camera · NectarLink</source>
-        <translation>手機攝影機 · NectarLink</translation>
+        <translation>手機攝影機 · Cloud Link</translation>
     </message>
     <message>
         <location filename="../qml/CameraWindow.qml" line="289"/>
@@ -2339,7 +2339,7 @@
     <message>
         <location filename="rust_strings.h" line="129"/>
         <source>Update NectarLink on the device to chat.</source>
-        <translation>請更新裝置上的 NectarLink 以使用聊天。</translation>
+        <translation>請更新裝置上的 Cloud Link 以使用聊天。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="125"/>
@@ -2423,7 +2423,7 @@
     <message>
         <location filename="../qml/pages/ChatPage.qml" line="22"/>
         <source>Update NectarLink on %1 to chat</source>
-        <translation>請更新 %1 上的 NectarLink 以使用聊天</translation>
+        <translation>請更新 %1 上的 Cloud Link 以使用聊天</translation>
     </message>
     <message>
         <location filename="../qml/pages/ChatPage.qml" line="97"/>
@@ -2594,7 +2594,7 @@
     <message>
         <location filename="rust_strings.h" line="141"/>
         <source>Update NectarLink on %1 to send it images.</source>
-        <translation>請更新 %1 上的 NectarLink 以向其傳送圖片。</translation>
+        <translation>請更新 %1 上的 Cloud Link 以向其傳送圖片。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="142"/>
@@ -2765,17 +2765,17 @@
     <message>
         <location filename="../qml/components/CloseChoiceRow.qml" line="21"/>
         <source>Your desktop has no system tray, so closing the window quits NectarLink.</source>
-        <translation>你的桌面沒有系統匣，因此關閉視窗會結束 NectarLink。</translation>
+        <translation>你的桌面沒有系統匣，因此關閉視窗會結束 Cloud Link。</translation>
     </message>
     <message>
         <location filename="../qml/components/CloseChoiceRow.qml" line="22"/>
         <source>Keep NectarLink running in the menu bar, or quit it.</source>
-        <translation>讓 NectarLink 在選單列中繼續執行，或結束。</translation>
+        <translation>讓 Cloud Link 在選單列中繼續執行，或結束。</translation>
     </message>
     <message>
         <location filename="../qml/components/CloseChoiceRow.qml" line="23"/>
         <source>Keep NectarLink running in the tray, or quit it.</source>
-        <translation>讓 NectarLink 在系統匣中繼續執行，或結束。</translation>
+        <translation>讓 Cloud Link 在系統匣中繼續執行，或結束。</translation>
     </message>
     <message>
         <location filename="../qml/components/CloseChoiceRow.qml" line="37"/>
@@ -3053,7 +3053,7 @@
     <message>
         <location filename="rust_strings.h" line="229"/>
         <source>Opened Recordings folder. Start a voice note in NectarLink on %1 to send it here.</source>
-        <translation>已開啟錄音資料夾。在 %1 上的 NectarLink 中開始語音備忘，即可傳送到這裡。</translation>
+        <translation>已開啟錄音資料夾。在 %1 上的 Cloud Link 中開始語音備忘，即可傳送到這裡。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="231"/>
@@ -3228,7 +3228,7 @@
     <message>
         <location filename="rust_strings.h" line="279"/>
         <source>Stream %1&apos;s camera into the NectarLink virtual webcam</source>
-        <translation>將 %1 的攝影機畫面傳入 NectarLink 虛擬攝影機</translation>
+        <translation>將 %1 的攝影機畫面傳入 Cloud Link 虛擬攝影機</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="280"/>
@@ -3638,7 +3638,7 @@
     <message>
         <location filename="rust_strings.h" line="238"/>
         <source>Quit NectarLink</source>
-        <translation>結束 NectarLink</translation>
+        <translation>結束 Cloud Link</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="276"/>
@@ -3774,12 +3774,12 @@
     <message>
         <location filename="rust_strings.h" line="328"/>
         <source>“%1” is no longer open, so NectarLink didn’t paste automatically. Switch to the window where you want your photo from %2 and click Paste into active window, or press Ctrl+V anywhere.</source>
-        <translation>「%1」已關閉，所以 NectarLink 沒有自動貼上。請切換到要放入來自 %2 的照片的視窗，然後點選「貼上到目前視窗」，或在任意位置按 Ctrl+V。</translation>
+        <translation>「%1」已關閉，所以 Cloud Link 沒有自動貼上。請切換到要放入來自 %2 的照片的視窗，然後點選「貼上到目前視窗」，或在任意位置按 Ctrl+V。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="329"/>
         <source>“%1” is no longer open, so NectarLink didn’t paste automatically. Switch to the window where you want your scanned document from %2 and click Paste into active window, or press Ctrl+V anywhere.</source>
-        <translation>「%1」已關閉，所以 NectarLink 沒有自動貼上。請切換到要放入來自 %2 的掃描文件的視窗，然後點選「貼上到目前視窗」，或在任意位置按 Ctrl+V。</translation>
+        <translation>「%1」已關閉，所以 Cloud Link 沒有自動貼上。請切換到要放入來自 %2 的掃描文件的視窗，然後點選「貼上到目前視窗」，或在任意位置按 Ctrl+V。</translation>
     </message>
 </context>
 <context>
@@ -3800,12 +3800,12 @@
     <message>
         <location filename="../qml/components/CrashCard.qml" line="54"/>
         <source>NectarLink closed unexpectedly</source>
-        <translation>NectarLink 意外關閉</translation>
+        <translation>Cloud Link 意外關閉</translation>
     </message>
     <message>
         <location filename="../qml/components/CrashCard.qml" line="63"/>
         <source>This crash is fixed in NectarLink %1. Update to get the fix.</source>
-        <translation>此當機已在 NectarLink %1 中修復。請更新以取得修復。</translation>
+        <translation>此當機已在 Cloud Link %1 中修復。請更新以取得修復。</translation>
     </message>
     <message>
         <location filename="../qml/components/CrashCard.qml" line="65"/>
@@ -3814,12 +3814,12 @@
     </message>
     <message>
         <source>A crash report helps fix it. It says where in NectarLink it happened and which versions you run, nothing personal.</source>
-        <translation type="vanished">當機報告有助於修復問題。它只說明在 NectarLink 的哪個位置發生以及你使用的版本，不含任何個人資訊。</translation>
+        <translation type="vanished">當機報告有助於修復問題。它只說明在 Cloud Link 的哪個位置發生以及你使用的版本，不含任何個人資訊。</translation>
     </message>
     <message>
         <location filename="../qml/components/CrashCard.qml" line="66"/>
         <source>A crash report helps fix it. It becomes a public issue on GitHub, with where in NectarLink it happened, your devices&apos; versions, systems and models, their checks and how features have been doing.</source>
-        <translation>當機報告有助於修復問題。它會成為 GitHub 上的公開 issue，包含在 NectarLink 的哪個位置發生、你的裝置的版本、系統和型號、它們的檢查結果以及各功能的運作情況。</translation>
+        <translation>當機報告有助於修復問題。它會成為 GitHub 上的公開 issue，包含在 Cloud Link 的哪個位置發生、你的裝置的版本、系統和型號、它們的檢查結果以及各功能的運作情況。</translation>
     </message>
     <message>
         <location filename="../qml/components/CrashCard.qml" line="74"/>
@@ -4718,7 +4718,7 @@
     <message>
         <location filename="rust_strings.h" line="371"/>
         <source>via NectarLink</source>
-        <translation>透過 NectarLink</translation>
+        <translation>透過 Cloud Link</translation>
     </message>
 </context>
 <context>
@@ -4762,12 +4762,12 @@
     <message>
         <location filename="rust_strings.h" line="373"/>
         <source>%1 Open NectarLink on the phone and keep both on the same network. If the phone asks to run in the background, allow it.</source>
-        <translation>%1 在手機上開啟 NectarLink，並讓兩台裝置處於同一網路。如果手機詢問是否允許在背景執行，請允許。</translation>
+        <translation>%1 在手機上開啟 Cloud Link，並讓兩台裝置處於同一網路。如果手機詢問是否允許在背景執行，請允許。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="374"/>
         <source>%1 announces itself at %2, which isn&apos;t in a private range such as 192.168.x.x. NectarLink connects on such a network once both apps are up to date. Until then, turn on Connect over mobile data on both, or connect with a USB cable.</source>
-        <translation>%1 在 %2 上廣播自己，該地址不在 192.168.x.x 這樣的私有範圍內。兩端的應用程式都更新到最新後，NectarLink 就能在這種網路上連線。在此之前，請在兩端都開啟「透過行動數據連線」，或用 USB 傳輸線連線。</translation>
+        <translation>%1 在 %2 上廣播自己，該地址不在 192.168.x.x 這樣的私有範圍內。兩端的應用程式都更新到最新後，Cloud Link 就能在這種網路上連線。在此之前，請在兩端都開啟「透過行動數據連線」，或用 USB 傳輸線連線。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="375"/>
@@ -4837,7 +4837,7 @@
     <message>
         <location filename="rust_strings.h" line="389"/>
         <source>A firewall rule blocks incoming NectarLink connections. Allow it, and your phone can connect.</source>
-        <translation>一項防火牆規則阻止了傳入的 NectarLink 連線。允許後，手機即可連線。</translation>
+        <translation>一項防火牆規則阻止了傳入的 Cloud Link 連線。允許後，手機即可連線。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="390"/>
@@ -4917,22 +4917,22 @@
     <message>
         <location filename="rust_strings.h" line="406"/>
         <source>NectarLink can&apos;t show its icon in the top bar</source>
-        <translation>NectarLink 無法在頂端列中顯示圖示</translation>
+        <translation>Cloud Link 無法在頂端列中顯示圖示</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="407"/>
         <source>NectarLink is in the top bar</source>
-        <translation>NectarLink 已顯示在頂端列中</translation>
+        <translation>Cloud Link 已顯示在頂端列中</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="408"/>
         <source>NectarLink isn&apos;t allowed through Windows Firewall</source>
-        <translation>Windows 防火牆未允許 NectarLink</translation>
+        <translation>Windows 防火牆未允許 Cloud Link</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="409"/>
         <source>NectarLink isn&apos;t allowed through the firewall</source>
-        <translation>防火牆未允許 NectarLink</translation>
+        <translation>防火牆未允許 Cloud Link</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="410"/>
@@ -4957,27 +4957,27 @@
     <message>
         <location filename="rust_strings.h" line="414"/>
         <source>On Huawei / Honor: open Settings → Battery → App launch, turn off Manage automatically for NectarLink, and keep Auto-launch, Secondary launch, and Run in background on.</source>
-        <translation>華為 / 榮耀：開啟 設定 → 電池 → 應用程式啟動管理，為 NectarLink 關閉「自動管理」，並保持「允許自啟動」「允許關聯啟動」和「允許背景活動」開啟。</translation>
+        <translation>華為 / 榮耀：開啟 設定 → 電池 → 應用程式啟動管理，為 Cloud Link 關閉「自動管理」，並保持「允許自啟動」「允許關聯啟動」和「允許背景活動」開啟。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="415"/>
         <source>On OnePlus / OxygenOS: open Settings → Apps → App management → NectarLink → Battery usage and turn on Allow background activity and Allow auto-launch.</source>
-        <translation>一加 / OxygenOS：開啟 設定 → 應用程式 → 應用程式管理 → NectarLink → 耗電管理，開啟「允許背景活動」和「允許自啟動」。</translation>
+        <translation>一加 / OxygenOS：開啟 設定 → 應用程式 → 應用程式管理 → Cloud Link → 耗電管理，開啟「允許背景活動」和「允許自啟動」。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="416"/>
         <source>On Oppo / Realme: open Settings → Apps → App management → NectarLink → Battery usage and turn on Allow background activity and Allow auto-launch.</source>
-        <translation>OPPO / 真我：開啟 設定 → 應用程式 → 應用程式管理 → NectarLink → 耗電管理，開啟「允許背景活動」和「允許自啟動」。</translation>
+        <translation>OPPO / 真我：開啟 設定 → 應用程式 → 應用程式管理 → Cloud Link → 耗電管理，開啟「允許背景活動」和「允許自啟動」。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="417"/>
         <source>On Pixel: open Settings → Apps → See all apps → NectarLink → App battery usage, tap Allow background usage, and choose Unrestricted.</source>
-        <translation>Pixel：開啟 設定 → 應用程式 → 檢視所有應用程式 → NectarLink → 應用程式的電池用量，點按「允許背景使用」，然後選擇「無限制」。</translation>
+        <translation>Pixel：開啟 設定 → 應用程式 → 檢視所有應用程式 → Cloud Link → 應用程式的電池用量，點按「允許背景使用」，然後選擇「無限制」。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="418"/>
         <source>On Samsung: open Settings → Apps → NectarLink → Battery and choose Unrestricted, then in Device care → Battery → Background usage limits make sure NectarLink is never put to sleep.</source>
-        <translation>三星：開啟 設定 → 應用程式 → NectarLink → 電池，選擇「不受限制」，然後在 裝置維護 → 電池 → 背景使用限制 中確保 NectarLink 不會被設為休眠。</translation>
+        <translation>三星：開啟 設定 → 應用程式 → Cloud Link → 電池，選擇「不受限制」，然後在 裝置維護 → 電池 → 背景使用限制 中確保 Cloud Link 不會被設為休眠。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="419"/>
@@ -4987,12 +4987,12 @@
     <message>
         <location filename="rust_strings.h" line="420"/>
         <source>On Vivo / OriginOS / Funtouch: open Settings → Battery → Background power consumption management → NectarLink and choose Unrestricted, and allow Autostart.</source>
-        <translation>vivo / OriginOS / Funtouch：開啟 設定 → 電池 → 背景耗電管理 → NectarLink，選擇「允許背景高耗電」，並允許自啟動。</translation>
+        <translation>vivo / OriginOS / Funtouch：開啟 設定 → 電池 → 背景耗電管理 → Cloud Link，選擇「允許背景高耗電」，並允許自啟動。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="421"/>
         <source>On Xiaomi / HyperOS / MIUI: open Settings → Apps → Manage apps → NectarLink, turn on Autostart, and set Battery saver to No restrictions.</source>
-        <translation>小米 / HyperOS / MIUI：開啟 設定 → 應用程式設定 → 應用程式管理 → NectarLink，開啟「自啟動」，並將省電策略設為「無限制」。</translation>
+        <translation>小米 / HyperOS / MIUI：開啟 設定 → 應用程式設定 → 應用程式管理 → Cloud Link，開啟「自啟動」，並將省電策略設為「無限制」。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="422"/>
@@ -5042,7 +5042,7 @@
     <message>
         <location filename="rust_strings.h" line="433"/>
         <source>Phones on a USB cable connect through adb. NectarLink starts it every minute or so; start it now if a phone on a cable isn&apos;t showing up.</source>
-        <translation>透過 USB 傳輸線連線的手機需要 adb。NectarLink 大約每分鐘會啟動一次；如果連著傳輸線的手機沒有出現，可以現在啟動。</translation>
+        <translation>透過 USB 傳輸線連線的手機需要 adb。Cloud Link 大約每分鐘會啟動一次；如果連著傳輸線的手機沒有出現，可以現在啟動。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="434"/>
@@ -5082,12 +5082,12 @@
     <message>
         <location filename="rust_strings.h" line="441"/>
         <source>Testing the speed needs a newer NectarLink on %1</source>
-        <translation>測試速度需要 %1 上安裝更新版本的 NectarLink</translation>
+        <translation>測試速度需要 %1 上安裝更新版本的 Cloud Link</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="442"/>
         <source>The firewall blocks NectarLink</source>
-        <translation>防火牆阻止了 NectarLink</translation>
+        <translation>防火牆阻止了 Cloud Link</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="443"/>
@@ -5127,7 +5127,7 @@
     <message>
         <location filename="rust_strings.h" line="450"/>
         <source>This PC reaches %1, but reconnecting to this PC is off on it. On the phone, open NectarLink and tap Reconnect for this PC.</source>
-        <translation>這台電腦能連到 %1，但它那邊關閉了對這台電腦的自動重連。請在手機上開啟 NectarLink，為這台電腦點「重新連線」。</translation>
+        <translation>這台電腦能連到 %1，但它那邊關閉了對這台電腦的自動重連。請在手機上開啟 Cloud Link，為這台電腦點「重新連線」。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="451"/>
@@ -5143,7 +5143,7 @@
         <location filename="rust_strings.h" line="453"/>
         <source>To connect over a cable, NectarLink can get Android&apos;s USB tools from Google for you, and the phone needs USB debugging on. Wi-Fi works without them.</source>
         <oldsource>To connect over a cable, install Android&apos;s platform-tools or Android Studio, and turn on USB debugging on the phone. Wi-Fi works without it.</oldsource>
-        <translation>要透過傳輸線連線，NectarLink 可以為你從 Google 下載 Android 的 USB 工具，手機也需要開啟 USB 除錯。Wi-Fi 連線不需要它們。</translation>
+        <translation>要透過傳輸線連線，Cloud Link 可以為你從 Google 下載 Android 的 USB 工具，手機也需要開啟 USB 除錯。Wi-Fi 連線不需要它們。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="454"/>
@@ -5158,7 +5158,7 @@
     <message>
         <location filename="rust_strings.h" line="456"/>
         <source>Windows Firewall blocks NectarLink</source>
-        <translation>Windows 防火牆阻止了 NectarLink</translation>
+        <translation>Windows 防火牆阻止了 Cloud Link</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="457"/>
@@ -5349,7 +5349,7 @@
     <message>
         <location filename="../qml/EdgeDropWindow.qml" line="16"/>
         <source>NectarLink Drop</source>
-        <translation>NectarLink Drop</translation>
+        <translation>Cloud Link Drop</translation>
     </message>
     <message>
         <location filename="../qml/EdgeDropWindow.qml" line="52"/>
@@ -5445,7 +5445,7 @@
     <message>
         <location filename="../qml/components/FeatureDeviceCards.qml" line="143"/>
         <source>Open NectarLink on %1 to allow it.</source>
-        <translation>在 %1 上開啟 NectarLink 以允許。</translation>
+        <translation>在 %1 上開啟 Cloud Link 以允許。</translation>
     </message>
     <message>
         <location filename="../qml/components/FeatureDeviceCards.qml" line="179"/>
@@ -5616,7 +5616,7 @@
     <message>
         <location filename="../qml/pages/FeaturesGuidePage.qml" line="598"/>
         <source>Every feature in NectarLink, what it needs, and where to find it.</source>
-        <translation>NectarLink 的每一項功能、所需條件，以及在哪裡找到它。</translation>
+        <translation>Cloud Link 的每一項功能、所需條件，以及在哪裡找到它。</translation>
     </message>
     <message>
         <location filename="../qml/pages/FeaturesGuidePage.qml" line="636"/>
@@ -5910,7 +5910,7 @@
     <message>
         <location filename="../qml/pages/FeaturesGuidePage.qml" line="262"/>
         <source>Use your phone camera as the NectarLink Virtual Camera in Zoom, Teams, Meet, and OBS.</source>
-        <translation>在 Zoom、Teams、Meet 和 OBS 中將手機攝影機用作 NectarLink 虛擬攝影機。</translation>
+        <translation>在 Zoom、Teams、Meet 和 OBS 中將手機攝影機用作 Cloud Link 虛擬攝影機。</translation>
     </message>
     <message>
         <location filename="../qml/pages/FeaturesGuidePage.qml" line="263"/>
@@ -6263,7 +6263,7 @@
     <message>
         <location filename="../qml/components/FirstCloseSheet.qml" line="38"/>
         <source>Keep NectarLink running in the tray?</source>
-        <translation>讓 NectarLink 在系統匣中繼續執行？</translation>
+        <translation>讓 Cloud Link 在系統匣中繼續執行？</translation>
     </message>
     <message>
         <location filename="../qml/components/FirstCloseSheet.qml" line="46"/>
@@ -6333,10 +6333,10 @@
 3. Open the Pair step in the setup walkthrough, or click + (Pair a new device) at the bottom of the left rail.
 4. Scan the QR code from the NectarLink Android app, or select your phone from the nearby devices list and confirm that the 6-digit code matches on both screens.
 5. Choose which features to share for that phone and grant only the Android permissions you want to use.</source>
-        <translation>1. 在電腦（Windows、Mac 或 Linux）和 Android 手機（Android 8.0 或更高版本）上安裝 NectarLink。
+        <translation>1. 在電腦（Windows、Mac 或 Linux）和 Android 手機（Android 8.0 或更高版本）上安裝 Cloud Link。
 2. 讓兩台裝置連線到同一個 Wi-Fi 網路，或用 USB 傳輸線將手機連線到電腦。
 3. 在設定導覽中開啟「配對」步驟，或點選左側邊欄底部的 +（配對新裝置）。
-4. 用 NectarLink Android 應用程式掃描 QR Code，或在附近裝置清單中選擇你的手機，並確認兩邊螢幕上的 6 位驗證碼一致。
+4. 用 Cloud Link Android 應用程式掃描 QR Code，或在附近裝置清單中選擇你的手機，並確認兩邊螢幕上的 6 位驗證碼一致。
 5. 選擇要為這部手機分享的功能，只授予你想使用的 Android 權限。</translation>
     </message>
     <message>
@@ -6415,9 +6415,9 @@
         <translation>如果手機和電腦找不到彼此：
 
 1. 從 設定 › 連線與關於 或指令面板開啟連線診斷。
-2. 檢查 Windows 中 Wi-Fi 網路的設定檔是否設為「私人」而不是「公用」，或在連線診斷中點選「修復」，允許 NectarLink 透過 Windows 防火牆。
+2. 檢查 Windows 中 Wi-Fi 網路的設定檔是否設為「私人」而不是「公用」，或在連線診斷中點選「修復」，允許 Cloud Link 透過 Windows 防火牆。
 3. 確認兩台裝置在同一子網中，並且路由器已關閉訪客 Wi-Fi 的用戶端隔離。
-4. 你也可以在開啟 USB 除錯後用 USB 傳輸線連線；NectarLink 會自動建立本機通道。</translation>
+4. 你也可以在開啟 USB 除錯後用 USB 傳輸線連線；Cloud Link 會自動建立本機通道。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="501"/>
@@ -6470,7 +6470,7 @@ Elevated mode (Wireless debugging or root)
 Assist mode (Android Accessibility Service)
 - Injects mouse clicks, scrolling, and touch gestures when you control your phone from your PC.
 - NectarLink never reads screen text or logs keystrokes through the Accessibility service.</source>
-        <translation>NectarLink 的大多數功能在標準模式下使用一般 Android 權限即可執行。兩個可選模式可解鎖更深的系統整合：
+        <translation>Cloud Link 的大多數功能在標準模式下使用一般 Android 權限即可執行。兩個可選模式可解鎖更深的系統整合：
 
 Elevated 模式（無線除錯或 root）
 - 擷取手機螢幕時無需每次顯示 Android 的鏡射確認提示。
@@ -6479,7 +6479,7 @@ Elevated 模式（無線除錯或 root）
 
 Assist 模式（Android 無障礙服務）
 - 在你用電腦控制手機時注入滑鼠點選、捲動和觸控手勢。
-- NectarLink 絕不會透過無障礙服務讀取螢幕文字或紀錄按鍵。</translation>
+- Cloud Link 絕不會透過無障礙服務讀取螢幕文字或紀錄按鍵。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="507"/>
@@ -6499,7 +6499,7 @@ Capability tiers on Android
 - Standard mode: Works right after installation with standard Android permissions.
 - Elevated mode (optional): Uses Wireless debugging (set up once in the phone app) or root for phone apps in their own windows, mirroring without the screen capture prompt, and more phone controls.
 - Assist mode (optional): Uses the Android Accessibility service only when you enable Remote input so your PC mouse and keyboard can control the phone.</source>
-        <translation>NectarLink 透過區域網路或 USB 傳輸線直接連線你的 Android 手機和電腦。
+        <translation>Cloud Link 透過區域網路或 USB 傳輸線直接連線你的 Android 手機和電腦。
 
 工作原理
 - 裝置透過區域網路 Wi-Fi（mDNS）或 USB（ADB 反向隧道）互相探索，並透過 QUIC（TLS 1.3）連線。
@@ -6520,7 +6520,7 @@ Android 上的功能層級
 - Phone and Call Log: Required only if you want incoming call alerts, call history, or dialing from your PC.
 - Media and Photos: Required only if you want the Photos gallery, Shelf latest photo, or folder sync.
 - Camera and Microphone: Required only while streaming your phone as a webcam, taking a Continuity Camera shot, or recording a voice note.</source>
-        <translation>NectarLink 從不一次性請求所有權限。每項功能都獨立工作：
+        <translation>Cloud Link 從不一次性請求所有權限。每項功能都獨立工作：
 
 - 通知存取權：僅當你想在電腦上看到手機通知、直接回覆以及基於通知的聊天對話時才需要。
 - 簡訊和通訊錄：僅當你想在電腦上讀取和傳送簡訊/多媒體簡訊或尋找聯絡人姓名時才需要。
@@ -6531,7 +6531,7 @@ Android 上的功能層級
     <message>
         <location filename="rust_strings.h" line="510"/>
         <source>NectarLink overview</source>
-        <translation>NectarLink 概覽</translation>
+        <translation>Cloud Link 概覽</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="511"/>
@@ -6711,7 +6711,7 @@ Where to find it
 What it needs
 - Turn on Local automation API in Settings › Connection &amp; About and read the bearer token from api-token.json.</source>
         <translation>功能
-在 127.0.0.1（預設連接埠 53320）上提供一個需手動開啟的本機 HTTP/JSON 與伺服器傳送事件（SSE）API，由持有人權杖保護，供腳本、命令列工具和 Stream Deck 外掛程式觸發 NectarLink 的操作。
+在 127.0.0.1（預設連接埠 53320）上提供一個需手動開啟的本機 HTTP/JSON 與伺服器傳送事件（SSE）API，由持有人權杖保護，供腳本、命令列工具和 Stream Deck 外掛程式觸發 Cloud Link 的操作。
 
 位置
 - 設定 › 連線與關於 › 本機自動化 API。
@@ -6869,7 +6869,7 @@ What it needs
 - 設定 › 一般 › 複製一次性驗證碼。
 
 需要
-- 在 Android 手機上為 NectarLink 開啟通知存取權。
+- 在 Android 手機上為 Cloud Link 開啟通知存取權。
 - 在電腦上為該裝置開啟「通知」開關。</translation>
     </message>
     <message>
@@ -6887,7 +6887,7 @@ What it needs
 開啟一個以鍵盤為主的搜尋欄，涵蓋操作、聯絡人、訊息對話、可鏡射的應用程式、手機快速開關、剪貼簿歷史和導覽頁面。
 
 位置
-- 全域快速鍵 Ctrl+Alt+Space（在 NectarLink 視窗內也可用 Ctrl+K）。
+- 全域快速鍵 Ctrl+Alt+Space（在 Cloud Link 視窗內也可用 Ctrl+K）。
 - 頂端列中的「指令」。
 
 需要
@@ -6989,7 +6989,7 @@ Where to find it
 What it needs
 - Paired phone and the per-device Files toggle enabled.</source>
         <translation>功能
-以區域網路的速度在手機和電腦之間傳送檔案、資料夾、連結和文字。如果傳送時手機離線，NectarLink 會把它放入「等待傳送」佇列，並在手機重新連線後自動送達。
+以區域網路的速度在手機和電腦之間傳送檔案、資料夾、連結和文字。如果傳送時手機離線，Cloud Link 會把它放入「等待傳送」佇列，並在手機重新連線後自動送達。
 
 位置
 - 首頁 › 「傳送檔案」按鈕、在視窗任意位置拖放、「等待傳送」卡片以及傳輸清單。
@@ -7038,7 +7038,7 @@ What it needs
 
 需要
 - 只要手機已連線，電腦到手機的剪貼簿就會自動傳送。
-- 在 Android 10 及以上版本上，手機到電腦的背景剪貼簿同步透過通知、NectarLink 快速設定圖磚或 Elevated 模式實現。</translation>
+- 在 Android 10 及以上版本上，手機到電腦的背景剪貼簿同步透過通知、Cloud Link 快速設定圖磚或 Elevated 模式實現。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="548"/>
@@ -7099,7 +7099,7 @@ What it needs
 將電腦螢幕串流到手機，讓你在房間另一頭檢視桌面，並把手機用作觸控板或雷射筆。
 
 位置
-- 從手機上的 NectarLink 應用程式開始。
+- 從手機上的 Cloud Link 應用程式開始。
 - 設定 › 裝置 › 將電腦螢幕分享到手機。
 
 需要
@@ -7118,7 +7118,7 @@ What it needs
 - Camera permission on your phone.
 - For other apps to see it: Virtual camera add-on in Settings › Camera &amp; Audio.</source>
         <translation>功能
-將手機攝影機的畫面傳入 Windows 上的 NectarLink 虛擬攝影機，讓 Zoom、Teams、Meet、Discord 和 OBS 使用手機的後置或前置攝影機，最高可達 4K。
+將手機攝影機的畫面傳入 Windows 上的 Cloud Link 虛擬攝影機，讓 Zoom、Teams、Meet、Discord 和 OBS 使用手機的後置或前置攝影機，最高可達 4K。
 
 位置
 - 首頁 › 手機作為攝影機。
@@ -9392,7 +9392,7 @@ What it needs
     <message>
         <location filename="../qml/IslandWindow.qml" line="1050"/>
         <source>Click to view in NectarLink</source>
-        <translation>點選在 NectarLink 中檢視</translation>
+        <translation>點選在 Cloud Link 中檢視</translation>
     </message>
     <message>
         <location filename="../qml/IslandWindow.qml" line="1057"/>
@@ -9455,7 +9455,7 @@ What it needs
     <message>
         <location filename="rust_strings.h" line="564"/>
         <source>Open the chronological activity feed in NectarLink</source>
-        <translation>在 NectarLink 中開啟按時間排列的活動紀錄</translation>
+        <translation>在 Cloud Link 中開啟按時間排列的活動紀錄</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="565"/>
@@ -9688,7 +9688,7 @@ What it needs
     <message>
         <location filename="rust_strings.h" line="610"/>
         <source>This isn&apos;t a key mapping NectarLink can read.</source>
-        <translation>這不是 NectarLink 能讀取的按鍵對應。</translation>
+        <translation>這不是 Cloud Link 能讀取的按鍵對應。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="611"/>
@@ -9874,7 +9874,7 @@ What it needs
     <message>
         <location filename="rust_strings.h" line="624"/>
         <source>Update NectarLink on %1.</source>
-        <translation>請更新 %1 上的 NectarLink。</translation>
+        <translation>請更新 %1 上的 Cloud Link。</translation>
     </message>
 </context>
 <context>
@@ -9947,25 +9947,25 @@ What it needs
     <message>
         <location filename="../qml/components/LockChip.qml" line="58"/>
         <source>On your phone, open NectarLink › Settings › Power and permissions and tap Allow under Assist.</source>
-        <translation>在手機上開啟 NectarLink › 設定 › 能力與權限，在 Assist 下輕觸允許。</translation>
+        <translation>在手機上開啟 Cloud Link › 設定 › 能力與權限，在 Assist 下輕觸允許。</translation>
     </message>
     <message>
         <location filename="../qml/components/LockChip.qml" line="60"/>
         <source>Needs Elevated: set it up in NectarLink › Settings › Power and permissions › Elevated, or connect the phone over USB with USB debugging allowed.</source>
-        <translation>需要 Elevated：請在 NectarLink › 設定 › 能力與權限 › Elevated 中設定，或用 USB 連線手機並允許 USB 除錯。</translation>
+        <translation>需要 Elevated：請在 Cloud Link › 設定 › 能力與權限 › Elevated 中設定，或用 USB 連線手機並允許 USB 除錯。</translation>
     </message>
     <message>
         <source>On your phone, open NectarLink › Settings › Permissions › Control from your PC and turn on the Accessibility service.</source>
-        <translation type="vanished">在手機上開啟 NectarLink › 設定 › 權限 › 從電腦控制，然後開啟無障礙服務。</translation>
+        <translation type="vanished">在手機上開啟 Cloud Link › 設定 › 權限 › 從電腦控制，然後開啟無障礙服務。</translation>
     </message>
     <message>
         <source>Needs Elevated: set it up in NectarLink › Settings › Permissions › Control from your PC, or connect the phone over USB with USB debugging allowed.</source>
-        <translation type="vanished">需要 Elevated：請在 NectarLink › 設定 › 權限 › 從電腦控制 中設定，或用 USB 連線手機並允許 USB 除錯。</translation>
+        <translation type="vanished">需要 Elevated：請在 Cloud Link › 設定 › 權限 › 從電腦控制 中設定，或用 USB 連線手機並允許 USB 除錯。</translation>
     </message>
     <message>
         <location filename="../qml/components/LockChip.qml" line="72"/>
         <source>Open Settings › Camera to set up the NectarLink virtual camera add-on.</source>
-        <translation>開啟設定 › 攝影機，設定 NectarLink 虛擬攝影機附加元件。</translation>
+        <translation>開啟設定 › 攝影機，設定 Cloud Link 虛擬攝影機附加元件。</translation>
     </message>
     <message>
         <location filename="../qml/components/LockChip.qml" line="74"/>
@@ -9984,11 +9984,11 @@ What it needs
     </message>
     <message>
         <source>On your phone, open NectarLink › Settings › Control from your PC and turn on the Accessibility service.</source>
-        <translation type="vanished">請在手機上開啟 NectarLink › 設定 › 從電腦控制，並開啟無障礙服務。</translation>
+        <translation type="vanished">請在手機上開啟 Cloud Link › 設定 › 從電腦控制，並開啟無障礙服務。</translation>
     </message>
     <message>
         <source>Needs Elevated: set up Wireless debugging in NectarLink › Settings › Control from your PC, or connect the phone over USB with USB debugging allowed.</source>
-        <translation type="vanished">需要 Elevated：請在 NectarLink › 設定 › 從電腦控制 中設定無線除錯，或透過 USB 連線手機並啟用 USB 除錯。</translation>
+        <translation type="vanished">需要 Elevated：請在 Cloud Link › 設定 › 從電腦控制 中設定無線除錯，或透過 USB 連線手機並啟用 USB 除錯。</translation>
     </message>
     <message>
         <source>Needs Elevated: set up Wireless debugging or connect over USB.</source>
@@ -9997,31 +9997,31 @@ What it needs
     <message>
         <location filename="../qml/components/LockChip.qml" line="62"/>
         <source>On your phone, set NectarLink as the default SMS/Caller ID app when prompted.</source>
-        <translation>請在手機上按提示將 NectarLink 設為預設簡訊/來電顯示應用程式。</translation>
+        <translation>請在手機上按提示將 Cloud Link 設為預設簡訊/來電顯示應用程式。</translation>
     </message>
     <message>
         <location filename="../qml/components/LockChip.qml" line="65"/>
         <source>On your phone, open NectarLink and allow Notification access.</source>
-        <translation>請在手機上開啟 NectarLink 並允許通知存取權。</translation>
+        <translation>請在手機上開啟 Cloud Link 並允許通知存取權。</translation>
     </message>
     <message>
         <location filename="../qml/components/LockChip.qml" line="67"/>
         <source>On your phone, open NectarLink and allow Do Not Disturb access.</source>
-        <translation>請在手機上開啟 NectarLink 並允許勿擾權限。</translation>
+        <translation>請在手機上開啟 Cloud Link 並允許勿擾權限。</translation>
     </message>
     <message>
         <location filename="../qml/components/LockChip.qml" line="69"/>
         <source>On your phone, open NectarLink and allow Modify system settings.</source>
-        <translation>請在手機上開啟 NectarLink 並允許修改系統設定。</translation>
+        <translation>請在手機上開啟 Cloud Link 並允許修改系統設定。</translation>
     </message>
     <message>
         <location filename="../qml/components/LockChip.qml" line="70"/>
         <source>Open NectarLink on your phone and grant this permission in Settings.</source>
-        <translation>請在手機上開啟 NectarLink，並在設定中授予此權限。</translation>
+        <translation>請在手機上開啟 Cloud Link，並在設定中授予此權限。</translation>
     </message>
     <message>
         <source>Open Settings › Camera &amp; Audio to set up the NectarLink virtual camera add-on.</source>
-        <translation type="vanished">請開啟設定 › 攝影機與音訊，設定 NectarLink 虛擬攝影機附加元件。</translation>
+        <translation type="vanished">請開啟設定 › 攝影機與音訊，設定 Cloud Link 虛擬攝影機附加元件。</translation>
     </message>
     <message>
         <source>Open Settings › Connection &amp; About and turn on Connect over mobile data.</source>
@@ -10314,7 +10314,7 @@ What it needs
     <message>
         <location filename="../qml/MediaFlyoutWindow.qml" line="18"/>
         <source>NectarLink Now playing</source>
-        <translation>NectarLink 正在播放</translation>
+        <translation>Cloud Link 正在播放</translation>
     </message>
     <message>
         <location filename="../qml/MediaFlyoutWindow.qml" line="154"/>
@@ -10335,7 +10335,7 @@ What it needs
     <message>
         <location filename="../qml/MediaFlyoutWindow.qml" line="289"/>
         <source>Open NectarLink</source>
-        <translation>開啟 NectarLink</translation>
+        <translation>開啟 Cloud Link</translation>
     </message>
 </context>
 <context>
@@ -10619,7 +10619,7 @@ What it needs
     <message>
         <location filename="rust_strings.h" line="652"/>
         <source>The phone doesn&apos;t send texts for this PC. Allow it in the NectarLink app on the phone.</source>
-        <translation>手機不允許此電腦傳送簡訊。請在手機上的 NectarLink 應用程式中允許。</translation>
+        <translation>手機不允許此電腦傳送簡訊。請在手機上的 Cloud Link 應用程式中允許。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="653"/>
@@ -10629,12 +10629,12 @@ What it needs
     <message>
         <location filename="rust_strings.h" line="657"/>
         <source>To reply to a group, update NectarLink on the phone.</source>
-        <translation>要回覆群組，請更新手機上的 NectarLink。</translation>
+        <translation>要回覆群組，請更新手機上的 Cloud Link。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="658"/>
         <source>To text a group, update NectarLink on the phone.</source>
-        <translation>要傳簡訊給群組，請更新手機上的 NectarLink。</translation>
+        <translation>要傳簡訊給群組，請更新手機上的 Cloud Link。</translation>
     </message>
 </context>
 <context>
@@ -11146,12 +11146,12 @@ What it needs
     <message>
         <location filename="../qml/pages/MessagesPage.qml" line="1491"/>
         <source>Update NectarLink on the phone to text a group</source>
-        <translation>更新手機上的 NectarLink 即可傳簡訊給群組</translation>
+        <translation>更新手機上的 Cloud Link 即可傳簡訊給群組</translation>
     </message>
     <message>
         <location filename="../qml/pages/MessagesPage.qml" line="1903"/>
         <source>Update NectarLink on the phone to reply to a group</source>
-        <translation>更新手機上的 NectarLink 即可回覆群組</translation>
+        <translation>更新手機上的 Cloud Link 即可回覆群組</translation>
     </message>
     <message>
         <location filename="../qml/pages/MessagesPage.qml" line="1907"/>
@@ -11278,12 +11278,12 @@ What it needs
     <message>
         <location filename="rust_strings.h" line="675"/>
         <source>Recording from %1, saved in Downloads/Nectarlink</source>
-        <translation>來自 %1 的錄製，已儲存到 Downloads/Nectarlink</translation>
+        <translation>來自 %1 的錄製，已儲存到 Downloads/Cloud Link</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="676"/>
         <source>Recording from %1, saved in Downloads\Nectarlink</source>
-        <translation>來自 %1 的錄製，已儲存到 Downloads\Nectarlink</translation>
+        <translation>來自 %1 的錄製，已儲存到 Downloads\Cloud Link</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="678"/>
@@ -11293,12 +11293,12 @@ What it needs
     <message>
         <location filename="rust_strings.h" line="679"/>
         <source>Saved %1 to Downloads/Nectarlink.</source>
-        <translation>已將 %1 儲存到 Downloads/Nectarlink。</translation>
+        <translation>已將 %1 儲存到 Downloads/Cloud Link。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="680"/>
         <source>Saved %1 to Downloads\Nectarlink.</source>
-        <translation>已將 %1 儲存到 Downloads\Nectarlink。</translation>
+        <translation>已將 %1 儲存到 Downloads\Cloud Link。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="682"/>
@@ -11308,12 +11308,12 @@ What it needs
     <message>
         <location filename="rust_strings.h" line="683"/>
         <source>Screenshot from %1, saved in Downloads/Nectarlink</source>
-        <translation>來自 %1 的截圖，已儲存到 Downloads/Nectarlink</translation>
+        <translation>來自 %1 的截圖，已儲存到 Downloads/Cloud Link</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="684"/>
         <source>Screenshot from %1, saved in Downloads\Nectarlink</source>
-        <translation>來自 %1 的截圖，已儲存到 Downloads\Nectarlink</translation>
+        <translation>來自 %1 的截圖，已儲存到 Downloads\Cloud Link</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="685"/>
@@ -11328,7 +11328,7 @@ What it needs
     <message>
         <location filename="rust_strings.h" line="687"/>
         <source>Set up Wireless debugging in NectarLink on the phone to open its apps here.</source>
-        <translation>在手機上的 NectarLink 中設定無線除錯，即可在這裡開啟其應用程式。</translation>
+        <translation>在手機上的 Cloud Link 中設定無線除錯，即可在這裡開啟其應用程式。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="688"/>
@@ -11338,7 +11338,7 @@ What it needs
     <message>
         <location filename="rust_strings.h" line="690"/>
         <source>The app didn&apos;t open on the phone. Try again, or open NectarLink on the phone to check Wireless debugging.</source>
-        <translation>應用程式未在手機上開啟。請重試，或在手機上開啟 NectarLink 檢查無線除錯。</translation>
+        <translation>應用程式未在手機上開啟。請重試，或在手機上開啟 Cloud Link 檢查無線除錯。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="692"/>
@@ -11378,7 +11378,7 @@ What it needs
     <message>
         <location filename="rust_strings.h" line="699"/>
         <source>This phone&apos;s app doesn&apos;t share its screen yet. Update NectarLink on the phone.</source>
-        <translation>此手機上的應用程式尚不能分享螢幕。請更新手機上的 NectarLink。</translation>
+        <translation>此手機上的應用程式尚不能分享螢幕。請更新手機上的 Cloud Link。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="700"/>
@@ -11428,7 +11428,7 @@ What it needs
     <message>
         <location filename="rust_strings.h" line="670"/>
         <source>On your phone, tap Allow / turn on Control from your PC in NectarLink</source>
-        <translation>請在手機上點按「允許」，或在 NectarLink 中開啟「從電腦控制」</translation>
+        <translation>請在手機上點按「允許」，或在 Cloud Link 中開啟「從電腦控制」</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="672"/>
@@ -11496,7 +11496,7 @@ What it needs
     <message>
         <location filename="rust_strings.h" line="707"/>
         <source>The phone doesn&apos;t share that with this PC. Allow it in NectarLink on the phone.</source>
-        <translation>手機未與這台電腦分享該內容。請在手機上的 NectarLink 中允許。</translation>
+        <translation>手機未與這台電腦分享該內容。請在手機上的 Cloud Link 中允許。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="708"/>
@@ -11574,7 +11574,7 @@ What it needs
     <message>
         <location filename="../qml/components/MirrorDragTray.qml" line="563"/>
         <source>Share a file with NectarLink from any app on the phone. It shows up here, ready to drag onto your PC.</source>
-        <translation>在手機上的任何應用程式中，將檔案分享到 NectarLink，檔案就會顯示在這裡，可以直接拖曳到電腦上。</translation>
+        <translation>在手機上的任何應用程式中，將檔案分享到 Cloud Link，檔案就會顯示在這裡，可以直接拖曳到電腦上。</translation>
     </message>
     <message>
         <location filename="../qml/components/MirrorDragTray.qml" line="564"/>
@@ -11589,12 +11589,12 @@ What it needs
     <message>
         <location filename="../qml/components/MirrorDragTray.qml" line="565"/>
         <source>Photos aren&apos;t shared with this PC. Turn them on for this phone in Settings, and allow them in NectarLink on the phone.</source>
-        <translation>照片未與這台電腦分享。請在設定中為這部手機開啟照片，並在手機上的 NectarLink 中允許。</translation>
+        <translation>照片未與這台電腦分享。請在設定中為這部手機開啟照片，並在手機上的 Cloud Link 中允許。</translation>
     </message>
     <message>
         <location filename="../qml/components/MirrorDragTray.qml" line="566"/>
         <source>Allow this PC to browse files in the NectarLink app on the phone, then try again.</source>
-        <translation>請在手機上的 NectarLink 應用程式中允許此電腦瀏覽檔案，然後重試。</translation>
+        <translation>請在手機上的 Cloud Link 應用程式中允許此電腦瀏覽檔案，然後重試。</translation>
     </message>
     <message>
         <location filename="../qml/components/MirrorDragTray.qml" line="567"/>
@@ -11632,12 +11632,12 @@ What it needs
     <message>
         <location filename="../qml/MirrorWindow.qml" line="112"/>
         <source>%1 · NectarLink</source>
-        <translation>%1 · NectarLink</translation>
+        <translation>%1 · Cloud Link</translation>
     </message>
     <message>
         <location filename="../qml/MirrorWindow.qml" line="112"/>
         <source>Phone screen · NectarLink</source>
-        <translation>手機螢幕 · NectarLink</translation>
+        <translation>手機螢幕 · Cloud Link</translation>
     </message>
     <message>
         <location filename="../qml/MirrorWindow.qml" line="113"/>
@@ -11879,17 +11879,17 @@ What it needs
     <message>
         <location filename="../qml/MirrorWindow.qml" line="2065"/>
         <source>%1 runs on HarmonyOS, which doesn&apos;t let NectarLink control its screen. You can still view it.</source>
-        <translation>%1 執行的是 HarmonyOS，它不允許 NectarLink 控制螢幕。你仍然可以檢視。</translation>
+        <translation>%1 執行的是 HarmonyOS，它不允許 Cloud Link 控制螢幕。你仍然可以檢視。</translation>
     </message>
     <message>
         <location filename="../qml/MirrorWindow.qml" line="2066"/>
         <source>This phone runs on HarmonyOS, which doesn&apos;t let NectarLink control its screen. You can still view it.</source>
-        <translation>這部手機執行的是 HarmonyOS，它不允許 NectarLink 控制螢幕。你仍然可以檢視。</translation>
+        <translation>這部手機執行的是 HarmonyOS，它不允許 Cloud Link 控制螢幕。你仍然可以檢視。</translation>
     </message>
     <message>
         <location filename="../qml/MirrorWindow.qml" line="2067"/>
         <source>To control the phone, turn on Control from your PC in NectarLink&apos;s settings on the phone.</source>
-        <translation>要控制手機，請在手機上的 NectarLink 設定中開啟「從電腦控制」。</translation>
+        <translation>要控制手機，請在手機上的 Cloud Link 設定中開啟「從電腦控制」。</translation>
     </message>
     <message>
         <location filename="../qml/MirrorWindow.qml" line="2079"/>
@@ -12457,7 +12457,7 @@ What it needs
     <message>
         <location filename="../qml/pages/NotificationsPage.qml" line="534"/>
         <source>Turn on Notification access in NectarLink on your phone to see alerts here.</source>
-        <translation>在手機上的 NectarLink 中開啟通知存取權即可在此檢視通知。</translation>
+        <translation>在手機上的 Cloud Link 中開啟通知存取權即可在此檢視通知。</translation>
     </message>
     <message>
         <location filename="../qml/pages/NotificationsPage.qml" line="536"/>
@@ -12801,7 +12801,7 @@ What it needs
     <message>
         <location filename="../qml/pages/PairingPanel.qml" line="118"/>
         <source>Install NectarLink</source>
-        <translation>安裝 NectarLink</translation>
+        <translation>安裝 Cloud Link</translation>
     </message>
     <message>
         <location filename="../qml/pages/PairingPanel.qml" line="118"/>
@@ -12834,7 +12834,7 @@ What it needs
     <message>
         <location filename="../qml/pages/PairingPanel.qml" line="200"/>
         <source>Open NectarLink on your phone</source>
-        <translation>在手機上開啟 NectarLink</translation>
+        <translation>在手機上開啟 Cloud Link</translation>
     </message>
     <message>
         <location filename="../qml/pages/PairingPanel.qml" line="200"/>
@@ -12843,12 +12843,12 @@ What it needs
     </message>
     <message>
         <source>On your phone, open NectarLink and choose “Pair nearby”. It shows up here.</source>
-        <translation type="vanished">請在手機上開啟 NectarLink 並選擇「就近配對」，本機會顯示該裝置。</translation>
+        <translation type="vanished">請在手機上開啟 Cloud Link 並選擇「就近配對」，本機會顯示該裝置。</translation>
     </message>
     <message>
         <location filename="../qml/pages/PairingPanel.qml" line="248"/>
         <source>On your phone, open NectarLink and choose “Pair nearby”. It shows up here. To pair another PC, open this on that PC too.</source>
-        <translation>在手機上開啟 NectarLink 並選擇「就近配對」，它會顯示在這裡。要配對另一台電腦，也在那台電腦上開啟此畫面。</translation>
+        <translation>在手機上開啟 Cloud Link 並選擇「就近配對」，它會顯示在這裡。要配對另一台電腦，也在那台電腦上開啟此畫面。</translation>
     </message>
     <message>
         <location filename="../qml/pages/PairingPanel.qml" line="278"/>
@@ -12972,7 +12972,7 @@ What it needs
     <message>
         <location filename="../qml/components/PermissionsSection.qml" line="53"/>
         <source>Open NectarLink on %1 to allow it.</source>
-        <translation>在 %1 上開啟 NectarLink 以允許。</translation>
+        <translation>在 %1 上開啟 Cloud Link 以允許。</translation>
     </message>
     <message>
         <location filename="../qml/components/PermissionsSection.qml" line="82"/>
@@ -13078,7 +13078,7 @@ What it needs
         <location filename="../qml/components/PermissionsSection.qml" line="252"/>
         <location filename="../qml/components/PermissionsSection.qml" line="287"/>
         <source>Needs NectarLink in its default folder, Program Files. Reinstall it there to use this; your settings and pairings stay.</source>
-        <translation>需要將 NectarLink 安裝在預設資料夾 Program Files 中。請重新安裝到該位置後再使用；你的設定和配對會保留。</translation>
+        <translation>需要將 Cloud Link 安裝在預設資料夾 Program Files 中。請重新安裝到該位置後再使用；你的設定和配對會保留。</translation>
     </message>
     <message>
         <location filename="../qml/components/PermissionsSection.qml" line="297"/>
@@ -13829,7 +13829,7 @@ What it needs
     <message>
         <location filename="rust_strings.h" line="768"/>
         <source>Another build of NectarLink is on this phone</source>
-        <translation>這部手機上有另一個版本的 NectarLink</translation>
+        <translation>這部手機上有另一個版本的 Cloud Link</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="769"/>
@@ -13869,7 +13869,7 @@ What it needs
     <message>
         <location filename="rust_strings.h" line="776"/>
         <source>NectarLink needs Android 8.0 or newer.</source>
-        <translation>NectarLink 需要 Android 8.0 或更高版本。</translation>
+        <translation>Cloud Link 需要 Android 8.0 或更高版本。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="777"/>
@@ -13914,7 +13914,7 @@ What it needs
     <message>
         <location filename="rust_strings.h" line="785"/>
         <source>There&apos;s nothing to install. Open NectarLink on the phone to pair it.</source>
-        <translation>沒有需要安裝的內容。在手機上開啟 NectarLink 進行配對。</translation>
+        <translation>沒有需要安裝的內容。在手機上開啟 Cloud Link 進行配對。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="786"/>
@@ -13927,12 +13927,12 @@ What it needs
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="149"/>
         <source>Put NectarLink on a phone over USB</source>
-        <translation>透過 USB 把 NectarLink 裝到手機上</translation>
+        <translation>透過 USB 把 Cloud Link 裝到手機上</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="157"/>
         <source>For phones that block installing from a browser, or when a cable is simply easier. NectarLink checks what&apos;s needed and walks you through the rest.</source>
-        <translation>適用於禁止從瀏覽器安裝應用程式的手機，或者用傳輸線更方便的時候。NectarLink 會檢查所需條件，並引導你完成其餘步驟。</translation>
+        <translation>適用於禁止從瀏覽器安裝應用程式的手機，或者用傳輸線更方便的時候。Cloud Link 會檢查所需條件，並引導你完成其餘步驟。</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="175"/>
@@ -13942,7 +13942,7 @@ What it needs
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="185"/>
         <source>USB is turned off for this copy of NectarLink.</source>
-        <translation>這個 NectarLink 副本已關閉 USB。</translation>
+        <translation>這個 Cloud Link 副本已關閉 USB。</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="186"/>
@@ -13957,17 +13957,17 @@ What it needs
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="197"/>
         <source>Ready. NectarLink uses the copy it downloaded from Google.</source>
-        <translation>已就緒。NectarLink 使用從 Google 下載的副本。</translation>
+        <translation>已就緒。Cloud Link 使用從 Google 下載的副本。</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="198"/>
         <source>Ready. NectarLink uses the ones already on this PC.</source>
-        <translation>已就緒。NectarLink 使用這台電腦上已有的工具。</translation>
+        <translation>已就緒。Cloud Link 使用這台電腦上已有的工具。</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="209"/>
         <source>This PC doesn&apos;t have them yet. NectarLink can get them from Google: about 8 MB, kept in NectarLink&apos;s own folder, and also used to connect phones over a cable.</source>
-        <translation>這台電腦還沒有。NectarLink 可以從 Google 下載：約 8 MB，儲存在 NectarLink 自己的資料夾中，也用於透過傳輸線連線手機。</translation>
+        <translation>這台電腦還沒有。Cloud Link 可以從 Google 下載：約 8 MB，儲存在 Cloud Link 自己的資料夾中，也用於透過傳輸線連線手機。</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="217"/>
@@ -14077,17 +14077,17 @@ What it needs
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="337"/>
         <source>Install NectarLink</source>
-        <translation>安裝 NectarLink</translation>
+        <translation>安裝 Cloud Link</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="347"/>
         <source>NectarLink %1 comes from its own releases on GitHub and is checked before it&apos;s sent to the phone.</source>
-        <translation>NectarLink %1 來自它在 GitHub 上的官方發行版本，傳送到手機前會經過檢查。</translation>
+        <translation>Cloud Link %1 來自它在 GitHub 上的官方發行版本，傳送到手機前會經過檢查。</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="348"/>
         <source>NectarLink comes from its own releases on GitHub and is checked before it&apos;s sent to the phone.</source>
-        <translation>NectarLink 來自它在 GitHub 上的官方發行版本，傳送到手機前會經過檢查。</translation>
+        <translation>Cloud Link 來自它在 GitHub 上的官方發行版本，傳送到手機前會經過檢查。</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="625"/>
@@ -14102,17 +14102,17 @@ What it needs
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="630"/>
         <source>NectarLink isn&apos;t on it yet</source>
-        <translation>還沒有安裝 NectarLink</translation>
+        <translation>還沒有安裝 Cloud Link</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="632"/>
         <source>has NectarLink %1, %2 is newer</source>
-        <translation>已安裝 NectarLink %1，%2 更新</translation>
+        <translation>已安裝 Cloud Link %1，%2 更新</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="634"/>
         <source>has NectarLink %1</source>
-        <translation>已安裝 NectarLink %1</translation>
+        <translation>已安裝 Cloud Link %1</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="649"/>
@@ -14133,12 +14133,12 @@ What it needs
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="670"/>
         <source>Downloading NectarLink… %1%</source>
-        <translation>正在下載 NectarLink… %1%</translation>
+        <translation>正在下載 Cloud Link… %1%</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="671"/>
         <source>Getting NectarLink…</source>
-        <translation>正在取得 NectarLink…</translation>
+        <translation>正在取得 Cloud Link…</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="673"/>
@@ -14158,7 +14158,7 @@ What it needs
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="718"/>
         <source>NectarLink %1 is installed and opening on the phone. Finish its setup there, then pair it with this PC from Home.</source>
-        <translation>NectarLink %1 已安裝，正在手機上開啟。請在那裡完成設定，然後在首頁與這台電腦配對。</translation>
+        <translation>Cloud Link %1 已安裝，正在手機上開啟。請在那裡完成設定，然後在首頁與這台電腦配對。</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="731"/>
@@ -14178,7 +14178,7 @@ What it needs
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="780"/>
         <source>Remove the NectarLink on %1 with everything it keeps, including the PCs it&apos;s paired with? This can&apos;t be undone.</source>
-        <translation>要刪除 %1 上的 NectarLink 及其儲存的所有內容（包括已配對的電腦）嗎？此操作無法復原。</translation>
+        <translation>要刪除 %1 上的 Cloud Link 及其儲存的所有內容（包括已配對的電腦）嗎？此操作無法復原。</translation>
     </message>
     <message>
         <location filename="../qml/components/PhoneInstallPane.qml" line="786"/>
@@ -14206,7 +14206,7 @@ What it needs
     <message>
         <location filename="rust_strings.h" line="789"/>
         <source>Update NectarLink on %1 to use its microphone.</source>
-        <translation>請更新 %1 上的 NectarLink 以使用其麥克風。</translation>
+        <translation>請更新 %1 上的 Cloud Link 以使用其麥克風。</translation>
     </message>
 </context>
 <context>
@@ -14234,7 +14234,7 @@ What it needs
     <message>
         <location filename="rust_strings.h" line="794"/>
         <source>The phone doesn&apos;t share that with this PC. Allow it in the NectarLink app on the phone.</source>
-        <translation>手機未與此電腦分享該內容。請在手機上的 NectarLink 應用程式中允許。</translation>
+        <translation>手機未與此電腦分享該內容。請在手機上的 Cloud Link 應用程式中允許。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="795"/>
@@ -14373,12 +14373,12 @@ What it needs
     <message>
         <location filename="../qml/components/PhonePickerSheet.qml" line="428"/>
         <source>Allow this PC to browse files in the NectarLink app on the phone, then try again.</source>
-        <translation>請在手機上的 NectarLink 應用程式中允許此電腦瀏覽檔案，然後重試。</translation>
+        <translation>請在手機上的 Cloud Link 應用程式中允許此電腦瀏覽檔案，然後重試。</translation>
     </message>
     <message>
         <location filename="../qml/components/PhonePickerSheet.qml" line="429"/>
         <source>Grant access to files in the NectarLink app on %1.</source>
-        <translation>請在 %1 上的 NectarLink 應用程式中授予檔案存取權限。</translation>
+        <translation>請在 %1 上的 Cloud Link 應用程式中授予檔案存取權限。</translation>
     </message>
     <message>
         <location filename="../qml/components/PhonePickerSheet.qml" line="430"/>
@@ -14416,7 +14416,7 @@ What it needs
     <message>
         <location filename="../qml/components/PhonePictureRow.qml" line="44"/>
         <source>Needs NectarLink 0.1.7 on the phone.</source>
-        <translation>需要手機上安裝 NectarLink 0.1.7。</translation>
+        <translation>需要手機上安裝 Cloud Link 0.1.7。</translation>
     </message>
     <message>
         <location filename="../qml/components/PhonePictureRow.qml" line="45"/>
@@ -14545,7 +14545,7 @@ What it needs
         <location filename="rust_strings.h" line="796"/>
         <source>%1 couldn&apos;t ask to share its sound. Restart Elevated on the phone if it&apos;s running, or check that NectarLink can show notifications there.</source>
         <oldsource>%1 couldn&apos;t ask to share its sound. Check that NectarLink can show notifications on the phone.</oldsource>
-        <translation>%1 無法請求分享聲音。如果手機上正在執行 Elevated，請重新啟動它，或檢查 NectarLink 是否可以在手機上顯示通知。</translation>
+        <translation>%1 無法請求分享聲音。如果手機上正在執行 Elevated，請重新啟動它，或檢查 Cloud Link 是否可以在手機上顯示通知。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="797"/>
@@ -14575,7 +14575,7 @@ What it needs
     <message>
         <location filename="rust_strings.h" line="802"/>
         <source>Update NectarLink on %1 to play its sound here.</source>
-        <translation>請在 %1 上更新 NectarLink，以在此播放其聲音。</translation>
+        <translation>請在 %1 上更新 Cloud Link，以在此播放其聲音。</translation>
     </message>
 </context>
 <context>
@@ -14638,7 +14638,7 @@ What it needs
     <message>
         <location filename="rust_strings.h" line="814"/>
         <source>Update NectarLink on %1 to back up its photos.</source>
-        <translation>請在 %1 上更新 NectarLink 以備份其照片。</translation>
+        <translation>請在 %1 上更新 Cloud Link 以備份其照片。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="815"/>
@@ -14742,7 +14742,7 @@ What it needs
     <message>
         <location filename="rust_strings.h" line="848"/>
         <source>Update NectarLink on the phone to move originals. You can still save a copy.</source>
-        <translation>請更新手機上的 NectarLink 以移動原始檔案。你仍然可以儲存副本。</translation>
+        <translation>請更新手機上的 Cloud Link 以移動原始檔案。你仍然可以儲存副本。</translation>
     </message>
     <message>
         <source>Saved %1 to %2.</source>
@@ -14810,11 +14810,11 @@ What it needs
     </message>
     <message>
         <source>%1 of %2 couldn&apos;t be moved to %3. They&apos;re in Downloads\Nectarlink.</source>
-        <translation type="vanished">%2 項中有 %1 項無法移動到 %3。它們在 Downloads\Nectarlink 中。</translation>
+        <translation type="vanished">%2 項中有 %1 項無法移動到 %3。它們在 Downloads\Cloud Link 中。</translation>
     </message>
     <message>
         <source>The photo couldn&apos;t be copied. It&apos;s in Downloads\Nectarlink.</source>
-        <translation type="vanished">無法複製照片。它在 Downloads\Nectarlink 中。</translation>
+        <translation type="vanished">無法複製照片。它在 Downloads\Cloud Link 中。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="820"/>
@@ -15436,7 +15436,7 @@ What it needs
     <message>
         <location filename="rust_strings.h" line="854"/>
         <source>Update NectarLink on %1 to play on it.</source>
-        <translation>請更新 %1 上的 NectarLink 以在其上播放。</translation>
+        <translation>請更新 %1 上的 Cloud Link 以在其上播放。</translation>
     </message>
 </context>
 <context>
@@ -15541,7 +15541,7 @@ What it needs
         <location filename="../qml/components/QuitRow.qml" line="31"/>
         <location filename="../qml/components/QuitRow.qml" line="59"/>
         <source>Quit NectarLink</source>
-        <translation>結束 NectarLink</translation>
+        <translation>結束 Cloud Link</translation>
     </message>
     <message>
         <location filename="../qml/components/QuitRow.qml" line="32"/>
@@ -15554,7 +15554,7 @@ What it needs
     <message>
         <location filename="../qml/components/QuitSheet.qml" line="23"/>
         <source>Quit NectarLink?</source>
-        <translation>結束 NectarLink？</translation>
+        <translation>結束 Cloud Link？</translation>
     </message>
     <message>
         <location filename="../qml/components/QuitSheet.qml" line="48"/>
@@ -16019,7 +16019,7 @@ What it needs
         <location filename="../qml/components/ReportSheet.qml" line="104"/>
         <location filename="../qml/components/ReportSheet.qml" line="120"/>
         <source>What part of NectarLink?</source>
-        <translation>NectarLink 的哪個部分？</translation>
+        <translation>Cloud Link 的哪個部分？</translation>
     </message>
     <message>
         <location filename="../qml/components/ReportSheet.qml" line="124"/>
@@ -16051,7 +16051,7 @@ What it needs
     <message>
         <location filename="../qml/components/ReportSheet.qml" line="216"/>
         <source>This is everything in the report. It will be public on GitHub. It has no names, messages, files, numbers or addresses from NectarLink, only what you wrote above.</source>
-        <translation>這就是報告的全部內容。它會在 GitHub 上公開。其中沒有來自 NectarLink 的名稱、訊息、檔案、號碼或地址，只有你在上面寫的內容。</translation>
+        <translation>這就是報告的全部內容。它會在 GitHub 上公開。其中沒有來自 Cloud Link 的名稱、訊息、檔案、號碼或地址，只有你在上面寫的內容。</translation>
     </message>
     <message>
         <location filename="../qml/components/ReportSheet.qml" line="224"/>
@@ -16111,7 +16111,7 @@ What it needs
     <message>
         <location filename="../qml/components/ReportSheet.qml" line="315"/>
         <source>NectarLink couldn&apos;t reach the report service. It will send the report later by itself.</source>
-        <translation>NectarLink 無法連線報告服務。稍後會自動傳送報告。</translation>
+        <translation>Cloud Link 無法連線報告服務。稍後會自動傳送報告。</translation>
     </message>
     <message>
         <location filename="../qml/components/ReportSheet.qml" line="316"/>
@@ -16197,12 +16197,12 @@ What it needs
     <message>
         <location filename="rust_strings.h" line="898"/>
         <source>Send to %1 with NectarLink</source>
-        <translation>用 NectarLink 傳送到 %1</translation>
+        <translation>用 Cloud Link 傳送到 %1</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="899"/>
         <source>Send with NectarLink</source>
-        <translation>用 NectarLink 傳送</translation>
+        <translation>用 Cloud Link 傳送</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="900"/>
@@ -16247,7 +16247,7 @@ What it needs
     <message>
         <location filename="rust_strings.h" line="894"/>
         <source>Files are turned off for this device. Turn them on in NectarLink.</source>
-        <translation>已為此裝置關閉檔案。請在 NectarLink 中開啟。</translation>
+        <translation>已為此裝置關閉檔案。請在 Cloud Link 中開啟。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="897"/>
@@ -16277,7 +16277,7 @@ What it needs
     <message>
         <location filename="rust_strings.h" line="896"/>
         <source>Pair your phone in NectarLink to share with it.</source>
-        <translation>請先在 NectarLink 中配對手機，才能分享到它。</translation>
+        <translation>請先在 Cloud Link 中配對手機，才能分享到它。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="902"/>
@@ -16446,7 +16446,7 @@ What it needs
     <message>
         <location filename="../qml/components/SettingsLogic.qml" line="136"/>
         <source>Needs a newer NectarLink on %1</source>
-        <translation>需要 %1 上較新的 NectarLink</translation>
+        <translation>需要 %1 上較新的 Cloud Link</translation>
     </message>
     <message>
         <location filename="../qml/components/SettingsLogic.qml" line="138"/>
@@ -16571,7 +16571,7 @@ What it needs
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5413"/>
         <source>Keep NectarLink windows, mirrored screens, and popups out of screen shares and screenshots.</source>
-        <translation>在螢幕分享和截圖中不顯示 NectarLink 視窗、鏡射畫面和快顯視窗。</translation>
+        <translation>在螢幕分享和截圖中不顯示 Cloud Link 視窗、鏡射畫面和快顯視窗。</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5759"/>
@@ -16684,7 +16684,7 @@ What it needs
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="6307"/>
         <source>Support NectarLink</source>
-        <translation>支援 NectarLink</translation>
+        <translation>支援 Cloud Link</translation>
     </message>
     <message>
         <source>Help keep it going</source>
@@ -17027,7 +17027,7 @@ What it needs
     </message>
     <message>
         <source>Makes text and everything else bigger. Applies when you restart NectarLink.</source>
-        <translation type="vanished">放大文字和其他所有內容。重新啟動 NectarLink 後生效。</translation>
+        <translation type="vanished">放大文字和其他所有內容。重新啟動 Cloud Link 後生效。</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="3955"/>
@@ -17114,7 +17114,7 @@ What it needs
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="4433"/>
         <source>NectarLink follows Windows unless you pick one.</source>
-        <translation>除非你另行選擇，NectarLink 會跟隨 Windows 的語言。</translation>
+        <translation>除非你另行選擇，Cloud Link 會跟隨 Windows 的語言。</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="3912"/>
@@ -17948,7 +17948,7 @@ What it needs
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="1700"/>
         <source>Pause pop-ups on Home stays on until you resume them, even when NectarLink or the PC restarts.</source>
-        <translation>首頁上的「暫停快顯通知」會一直有效，直到你恢復，即使 NectarLink 或電腦重新啟動。</translation>
+        <translation>首頁上的「暫停快顯通知」會一直有效，直到你恢復，即使 Cloud Link 或電腦重新啟動。</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="1711"/>
@@ -18615,7 +18615,7 @@ What it needs
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5837"/>
         <source>Applies when NectarLink restarts.</source>
-        <translation>NectarLink 重新啟動後生效。</translation>
+        <translation>Cloud Link 重新啟動後生效。</translation>
     </message>
     <message>
         <source>Connect, pair, install the app and start Elevated over a USB cable. Your phone asks once to allow USB debugging.</source>
@@ -18623,7 +18623,7 @@ What it needs
     </message>
     <message>
         <source>Off: NectarLink never asks a phone on a cable for USB debugging. Wi-Fi works as usual.</source>
-        <translation type="vanished">關閉後：NectarLink 不會向連線傳輸線的手機請求 USB 除錯。Wi-Fi 照常可用。</translation>
+        <translation type="vanished">關閉後：Cloud Link 不會向連線傳輸線的手機請求 USB 除錯。Wi-Fi 照常可用。</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5913"/>
@@ -18744,7 +18744,7 @@ What it needs
         <location filename="../qml/pages/SettingsPage.qml" line="6055"/>
         <location filename="../qml/pages/SettingsPage.qml" line="6243"/>
         <source>NectarLink %1</source>
-        <translation>NectarLink %1</translation>
+        <translation>Cloud Link %1</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="6244"/>
@@ -18845,7 +18845,7 @@ What it needs
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="6281"/>
         <source>Follow me. I post what&apos;s coming to NectarLink and other things I make.</source>
-        <translation>追蹤我。我會在那裡發布 NectarLink 接下來的內容和我做的其他東西。</translation>
+        <translation>追蹤我。我會在那裡發布 Cloud Link 接下來的內容和我做的其他東西。</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="6294"/>
@@ -18860,7 +18860,7 @@ What it needs
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="6308"/>
         <source>NectarLink is free and open source. If it makes your days a little easier, you can help keep it going. Thank you!</source>
-        <translation>NectarLink 免費且開放原始碼。如果它讓你的日子輕鬆了一點，可以支援它繼續走下去。謝謝！</translation>
+        <translation>Cloud Link 免費且開放原始碼。如果它讓你的日子輕鬆了一點，可以支援它繼續走下去。謝謝！</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="6313"/>
@@ -18987,7 +18987,7 @@ What it needs
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="6829"/>
         <source>Wi-Fi networks this PC has joined before. Your system keeps their passwords; NectarLink never sees them.</source>
-        <translation>此電腦以前連線過的 Wi-Fi 網路。密碼由系統儲存，NectarLink 不會看到。</translation>
+        <translation>此電腦以前連線過的 Wi-Fi 網路。密碼由系統儲存，Cloud Link 不會看到。</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="6830"/>
@@ -18997,7 +18997,7 @@ What it needs
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="6832"/>
         <source>Wi-Fi networks this PC has joined before. Windows keeps their passwords; NectarLink never sees them.</source>
-        <translation>此電腦以前連線過的 Wi-Fi 網路。密碼由 Windows 儲存，NectarLink 不會看到。</translation>
+        <translation>此電腦以前連線過的 Wi-Fi 網路。密碼由 Windows 儲存，Cloud Link 不會看到。</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="6833"/>
@@ -19039,7 +19039,7 @@ What it needs
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="4434"/>
         <source>NectarLink follows the system unless you pick one.</source>
-        <translation>除非你另行選擇，NectarLink 會跟隨系統語言。</translation>
+        <translation>除非你另行選擇，Cloud Link 會跟隨系統語言。</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="2201"/>
@@ -19284,7 +19284,7 @@ What it needs
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="168"/>
         <source>Use it as this PC&apos;s camera, as NectarLink Webcam.</source>
-        <translation>用作這台電腦的攝影機，即 NectarLink Webcam。</translation>
+        <translation>用作這台電腦的攝影機，即 Cloud Link Webcam。</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="172"/>
@@ -19872,7 +19872,7 @@ What it needs
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="2952"/>
         <source>Needs NectarLink signed with an Apple Developer ID, which this preview isn&apos;t yet. macOS only adds a camera from a signed app.</source>
-        <translation>需要以 Apple Developer ID 簽署的 NectarLink，而這個預覽版還沒有簽署。macOS 只會從已簽署的 App 加入攝影機。</translation>
+        <translation>需要以 Apple Developer ID 簽署的 Cloud Link，而這個預覽版還沒有簽署。macOS 只會從已簽署的 App 加入攝影機。</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="2954"/>
@@ -20026,7 +20026,7 @@ What it needs
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="3860"/>
         <source>Makes everything bigger, text included. Applies when you restart NectarLink.</source>
-        <translation>放大所有內容，包括文字。重新啟動 NectarLink 後生效。</translation>
+        <translation>放大所有內容，包括文字。重新啟動 Cloud Link 後生效。</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="3878"/>
@@ -20296,7 +20296,7 @@ What it needs
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5840"/>
         <source>Off: NectarLink never asks a phone on a cable for USB debugging. Wi-Fi works as usual, and Elevated can still start over Wireless debugging on the phone.</source>
-        <translation>關閉後：NectarLink 不會向連線傳輸線的手機請求 USB 除錯。Wi-Fi 照常可用，Elevated 仍可透過手機上的無線除錯啟動。</translation>
+        <translation>關閉後：Cloud Link 不會向連線傳輸線的手機請求 USB 除錯。Wi-Fi 照常可用，Elevated 仍可透過手機上的無線除錯啟動。</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="5862"/>
@@ -20381,7 +20381,7 @@ What it needs
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="6139"/>
         <source>It&apos;s the same for everyone who uses NectarLink on this PC.</source>
-        <translation>此電腦上所有使用 NectarLink 的人都使用同一頻道。</translation>
+        <translation>此電腦上所有使用 Cloud Link 的人都使用同一頻道。</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="6143"/>
@@ -20431,7 +20431,7 @@ What it needs
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="6576"/>
         <source>The phone asks once to let this PC in. NectarLink there also needs All files access, or this folder under Selected folders only.</source>
-        <translation>手機會詢問一次是否允許這台電腦存取。手機上的 NectarLink 還需要「所有檔案存取權限」，或在「僅選定的資料夾」中加入此資料夾。</translation>
+        <translation>手機會詢問一次是否允許這台電腦存取。手機上的 Cloud Link 還需要「所有檔案存取權限」，或在「僅選定的資料夾」中加入此資料夾。</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="6988"/>
@@ -20617,7 +20617,7 @@ What it needs
     </message>
     <message>
         <source>Open NectarLink</source>
-        <translation type="vanished">開啟 NectarLink</translation>
+        <translation type="vanished">開啟 Cloud Link</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="4569"/>
@@ -20799,12 +20799,12 @@ What it needs
         <location filename="../qml/components/UnlockExtra.qml" line="70"/>
         <location filename="../qml/pages/SettingsPage.qml" line="2950"/>
         <source>Needs NectarLink in its default folder, Program Files. Reinstall it there to use this; your settings and pairings stay.</source>
-        <translation>需要將 NectarLink 安裝在預設資料夾 Program Files 中。請重新安裝到該位置後再使用；你的設定和配對會保留。</translation>
+        <translation>需要將 Cloud Link 安裝在預設資料夾 Program Files 中。請重新安裝到該位置後再使用；你的設定和配對會保留。</translation>
     </message>
     <message>
         <location filename="../qml/components/UnlockExtra.qml" line="151"/>
         <source>Windows only loads this from NectarLink in Program Files. Reinstall it in its default folder, then turn this off and on.</source>
-        <translation>Windows 只會從 Program Files 中的 NectarLink 載入此功能。請重新安裝到預設資料夾，然後關閉再開啟此開關。</translation>
+        <translation>Windows 只會從 Program Files 中的 Cloud Link 載入此功能。請重新安裝到預設資料夾，然後關閉再開啟此開關。</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="3340"/>
@@ -20815,7 +20815,7 @@ What it needs
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="3342"/>
         <source>Pressing Play in NectarLink pauses whatever else is playing on this PC and your phones.</source>
-        <translation>在 NectarLink 中按播放時，會暫停本機和手機上正在播放的其他內容。</translation>
+        <translation>在 Cloud Link 中按播放時，會暫停本機和手機上正在播放的其他內容。</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="3354"/>
@@ -20898,7 +20898,7 @@ What it needs
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="301"/>
         <source>Quit NectarLink</source>
-        <translation>結束 NectarLink</translation>
+        <translation>結束 Cloud Link</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="302"/>
@@ -20954,7 +20954,7 @@ What it needs
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="1680"/>
         <source>Change this in NectarLink on %1</source>
-        <translation>請在 %1 上的 NectarLink 中更改</translation>
+        <translation>請在 %1 上的 Cloud Link 中更改</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="1681"/>
@@ -20997,7 +20997,7 @@ What it needs
     <message>
         <location filename="rust_strings.h" line="915"/>
         <source>Couldn&apos;t uninstall NectarLink: %1</source>
-        <translation>無法解除安裝 NectarLink：%1</translation>
+        <translation>無法解除安裝 Cloud Link：%1</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="920"/>
@@ -21027,7 +21027,7 @@ What it needs
     <message>
         <location filename="rust_strings.h" line="926"/>
         <source>The uninstaller is missing. Reinstall NectarLink, then uninstall it.</source>
-        <translation>缺少解除安裝程式。請重新安裝 NectarLink，然後再解除安裝。</translation>
+        <translation>缺少解除安裝程式。請重新安裝 Cloud Link，然後再解除安裝。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="927"/>
@@ -21062,7 +21062,7 @@ What it needs
     <message>
         <location filename="rust_strings.h" line="912"/>
         <source>Closing NectarLink</source>
-        <translation>正在關閉 NectarLink</translation>
+        <translation>正在關閉 Cloud Link</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="913"/>
@@ -21110,17 +21110,17 @@ What it needs
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="57"/>
         <source>Uninstall NectarLink</source>
-        <translation>解除安裝 NectarLink</translation>
+        <translation>解除安裝 Cloud Link</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="57"/>
         <source>NectarLink Setup</source>
-        <translation>NectarLink 安裝程式</translation>
+        <translation>Cloud Link 安裝程式</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="73"/>
         <source>Install NectarLink in</source>
-        <translation>將 NectarLink 安裝到</translation>
+        <translation>將 Cloud Link 安裝到</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="126"/>
@@ -21133,12 +21133,12 @@ What it needs
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="194"/>
         <source>NectarLink</source>
-        <translation>NectarLink</translation>
+        <translation>Cloud Link</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="223"/>
         <source>Couldn&apos;t uninstall NectarLink</source>
-        <translation>無法解除安裝 NectarLink</translation>
+        <translation>無法解除安裝 Cloud Link</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="223"/>
@@ -21148,27 +21148,27 @@ What it needs
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="225"/>
         <source>Uninstalling NectarLink</source>
-        <translation>正在解除安裝 NectarLink</translation>
+        <translation>正在解除安裝 Cloud Link</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="226"/>
         <source>Updating NectarLink</source>
-        <translation>正在更新 NectarLink</translation>
+        <translation>正在更新 Cloud Link</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="227"/>
         <source>Installing NectarLink</source>
-        <translation>正在安裝 NectarLink</translation>
+        <translation>正在安裝 Cloud Link</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="228"/>
         <source>Uninstall NectarLink?</source>
-        <translation>要解除安裝 NectarLink 嗎？</translation>
+        <translation>要解除安裝 Cloud Link 嗎？</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="243"/>
         <source>Sorry to see you go. This uninstalls NectarLink and deletes its settings and pairings on this PC. Files you received stay in %1.</source>
-        <translation>很遺憾你要離開。這會解除安裝 NectarLink，並刪除這台電腦上的設定和配對。你收到的檔案仍保留在 %1。</translation>
+        <translation>很遺憾你要離開。這會解除安裝 Cloud Link，並刪除這台電腦上的設定和配對。你收到的檔案仍保留在 %1。</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="245"/>
@@ -21218,7 +21218,7 @@ What it needs
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="305"/>
         <source>Keep NectarLink</source>
-        <translation>保留 NectarLink</translation>
+        <translation>保留 Cloud Link</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="363"/>
@@ -21249,12 +21249,12 @@ What it needs
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="476"/>
         <source>NectarLink is uninstalled</source>
-        <translation>NectarLink 已解除安裝</translation>
+        <translation>Cloud Link 已解除安裝</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="476"/>
         <source>NectarLink is ready</source>
-        <translation>NectarLink 已就緒</translation>
+        <translation>Cloud Link 已就緒</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="488"/>
@@ -21279,12 +21279,12 @@ What it needs
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="538"/>
         <source>Open NectarLink</source>
-        <translation>開啟 NectarLink</translation>
+        <translation>開啟 Cloud Link</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="598"/>
         <source>NectarLink goes into Program Files, or the folder you choose, for everyone on this PC. Setup also:</source>
-        <translation>NectarLink 將安裝到 Program Files 或你選擇的資料夾，供本機所有使用者使用。安裝程式還會：</translation>
+        <translation>Cloud Link 將安裝到 Program Files 或你選擇的資料夾，供本機所有使用者使用。安裝程式還會：</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="600"/>
@@ -21293,7 +21293,7 @@ What it needs
     </message>
     <message>
         <source>NectarLink goes into Program Files for everyone on this PC. Setup also:</source>
-        <translation type="vanished">NectarLink 將安裝到 Program Files，供本機所有使用者使用。安裝程式還會：</translation>
+        <translation type="vanished">Cloud Link 將安裝到 Program Files，供本機所有使用者使用。安裝程式還會：</translation>
     </message>
     <message>
         <location filename="../qml/setup/SetupWindow.qml" line="599"/>
@@ -21347,7 +21347,7 @@ What it needs
     <message>
         <location filename="../qml/ShelfWindow.qml" line="20"/>
         <source>NectarLink Shelf</source>
-        <translation>NectarLink Shelf</translation>
+        <translation>Cloud Link Shelf</translation>
     </message>
     <message>
         <location filename="../qml/ShelfWindow.qml" line="369"/>
@@ -21703,7 +21703,7 @@ What it needs
     <message>
         <location filename="../qml/components/StarPrompt.qml" line="317"/>
         <source>Enjoying NectarLink?</source>
-        <translation>喜歡 NectarLink 嗎？</translation>
+        <translation>喜歡 Cloud Link 嗎？</translation>
     </message>
     <message>
         <location filename="../qml/components/StarPrompt.qml" line="327"/>
@@ -21731,12 +21731,12 @@ What it needs
     <message>
         <location filename="rust_strings.h" line="938"/>
         <source>On the phone, allow All files access for NectarLink.</source>
-        <translation>請在手機上為 NectarLink 開啟「所有檔案存取權限」。</translation>
+        <translation>請在手機上為 Cloud Link 開啟「所有檔案存取權限」。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="939"/>
         <source>On the phone, turn on Browse this phone&apos;s storage in File Explorer in NectarLink.</source>
-        <translation>請在手機的 NectarLink 中開啟「在檔案總管中瀏覽此手機的儲存」。</translation>
+        <translation>請在手機的 Cloud Link 中開啟「在檔案總管中瀏覽此手機的儲存」。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="940"/>
@@ -22236,7 +22236,7 @@ What it needs
     <message>
         <location filename="rust_strings.h" line="975"/>
         <source>Accept in NectarLink to save to %1</source>
-        <translation>在 NectarLink 中接受即可儲存到 %1</translation>
+        <translation>在 Cloud Link 中接受即可儲存到 %1</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="977"/>
@@ -22290,15 +22290,15 @@ What it needs
     </message>
     <message>
         <source>Accept in NectarLink to save to Downloads\Nectarlink</source>
-        <translation type="vanished">在 NectarLink 中接受即可儲存到 Downloads\Nectarlink</translation>
+        <translation type="vanished">在 Cloud Link 中接受即可儲存到 Downloads\Cloud Link</translation>
     </message>
     <message>
         <source>From %1, opened from Downloads\Nectarlink</source>
-        <translation type="vanished">來自 %1，已從 Downloads\Nectarlink 開啟</translation>
+        <translation type="vanished">來自 %1，已從 Downloads\Cloud Link 開啟</translation>
     </message>
     <message>
         <source>From %1, saved in Downloads\Nectarlink</source>
-        <translation type="vanished">來自 %1，已儲存到 Downloads\Nectarlink</translation>
+        <translation type="vanished">來自 %1，已儲存到 Downloads\Cloud Link</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="971"/>
@@ -22339,7 +22339,7 @@ What it needs
     <message>
         <location filename="../qml/components/TrayClickRows.qml" line="32"/>
         <source>Open NectarLink</source>
-        <translation>開啟 NectarLink</translation>
+        <translation>開啟 Cloud Link</translation>
     </message>
     <message>
         <location filename="../qml/components/TrayClickRows.qml" line="33"/>
@@ -22521,27 +22521,27 @@ What it needs
     <message>
         <location filename="rust_strings.h" line="990"/>
         <source>NectarLink %1 is available</source>
-        <translation>NectarLink %1 已推出</translation>
+        <translation>Cloud Link %1 已推出</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="991"/>
         <source>NectarLink %1 is available.</source>
-        <translation>NectarLink %1 已推出。</translation>
+        <translation>Cloud Link %1 已推出。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="992"/>
         <source>NectarLink is still on the version you had. Try again from Settings.</source>
-        <translation>NectarLink 仍是原來的版本。請在設定中重試。</translation>
+        <translation>Cloud Link 仍是原來的版本。請在設定中重試。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="993"/>
         <source>NectarLink is up to date.</source>
-        <translation>NectarLink 已是最新版本。</translation>
+        <translation>Cloud Link 已是最新版本。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="994"/>
         <source>NectarLink is updated to %1</source>
-        <translation>NectarLink 已更新到 %1</translation>
+        <translation>Cloud Link 已更新到 %1</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="995"/>
@@ -22581,7 +22581,7 @@ What it needs
     <message>
         <location filename="rust_strings.h" line="1002"/>
         <source>The update is installed. Restart NectarLink to use it.</source>
-        <translation>更新已安裝。請重新啟動 NectarLink 以使用新版本。</translation>
+        <translation>更新已安裝。請重新啟動 Cloud Link 以使用新版本。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="1005"/>
@@ -22791,7 +22791,7 @@ What it needs
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="1562"/>
         <source>Keep NectarLink ready in the system tray when you sign in.</source>
-        <translation>登入後讓 NectarLink 常駐系統匣待命。</translation>
+        <translation>登入後讓 Cloud Link 常駐系統匣待命。</translation>
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="1630"/>
@@ -22836,7 +22836,7 @@ What it needs
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="97"/>
         <source>Welcome to NectarLink</source>
-        <translation>歡迎使用 NectarLink</translation>
+        <translation>歡迎使用 Cloud Link</translation>
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="98"/>
@@ -22846,7 +22846,7 @@ What it needs
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="99"/>
         <source>Install NectarLink on your phone</source>
-        <translation>在手機上安裝 NectarLink</translation>
+        <translation>在手機上安裝 Cloud Link</translation>
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="100"/>
@@ -22886,7 +22886,7 @@ What it needs
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="110"/>
         <source>Scan the QR code from the NectarLink Android app, or pick your phone from nearby devices.</source>
-        <translation>用 NectarLink Android 應用程式掃描 QR Code，或從附近裝置中選擇你的手機。</translation>
+        <translation>用 Cloud Link Android 應用程式掃描 QR Code，或從附近裝置中選擇你的手機。</translation>
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="111"/>
@@ -23046,7 +23046,7 @@ What it needs
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="1478"/>
         <source>macOS asks the first time NectarLink shows one. Change it any time in System Settings › Notifications.</source>
-        <translation>NectarLink 第一次顯示通知時 macOS 會詢問。可隨時在「系統設定 › 通知」中更改。</translation>
+        <translation>Cloud Link 第一次顯示通知時 macOS 會詢問。可隨時在「系統設定 › 通知」中更改。</translation>
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="1481"/>
@@ -23066,7 +23066,7 @@ What it needs
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="1485"/>
         <source>Notifications are off for NectarLink in Windows Settings.</source>
-        <translation>Windows 設定中已關閉 NectarLink 的通知。</translation>
+        <translation>Windows 設定中已關閉 Cloud Link 的通知。</translation>
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="1500"/>
@@ -23081,7 +23081,7 @@ What it needs
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="1561"/>
         <source>Keep NectarLink ready in the menu bar when you log in.</source>
-        <translation>登入後讓 NectarLink 在選單列中待命。</translation>
+        <translation>登入後讓 Cloud Link 在選單列中待命。</translation>
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="1629"/>
@@ -23111,7 +23111,7 @@ What it needs
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="1672"/>
         <source>Open the NectarLink Android app whenever you are ready to scan the QR code.</source>
-        <translation>準備好掃描 QR Code 時，開啟 NectarLink Android 應用程式。</translation>
+        <translation>準備好掃描 QR Code 時，開啟 Cloud Link Android 應用程式。</translation>
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="1677"/>
@@ -23121,7 +23121,7 @@ What it needs
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="1682"/>
         <source>Browse every feature in NectarLink, see what permissions it needs, and jump straight to it.</source>
-        <translation>瀏覽 NectarLink 的所有功能，檢視所需權限，並直接跳轉。</translation>
+        <translation>瀏覽 Cloud Link 的所有功能，檢視所需權限，並直接跳轉。</translation>
     </message>
     <message>
         <location filename="../qml/pages/WalkthroughPage.qml" line="1758"/>
@@ -23169,7 +23169,7 @@ What it needs
     <message>
         <location filename="rust_strings.h" line="1009"/>
         <source>Allow NectarLink Webcam in System Settings › General › Login Items &amp; Extensions › Camera Extensions, then try again.</source>
-        <translation>請在 系統設定 › 一般 › 登入項目與延伸功能 › 相機延伸功能 中允許 NectarLink Webcam，然後再試一次。</translation>
+        <translation>請在 系統設定 › 一般 › 登入項目與延伸功能 › 相機延伸功能 中允許 Cloud Link Webcam，然後再試一次。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="1010"/>
@@ -23216,7 +23216,7 @@ What it needs
     <message>
         <location filename="rust_strings.h" line="1016"/>
         <source>Move NectarLink.app to the Applications folder, then try again.</source>
-        <translation>請將 NectarLink.app 移到「應用程式」檔案夾，然後再試一次。</translation>
+        <translation>請將 Cloud Link.app 移到「應用程式」檔案夾，然後再試一次。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="1017"/>
@@ -23296,7 +23296,7 @@ What it needs
     <message>
         <location filename="rust_strings.h" line="1032"/>
         <source>The camera extension isn&apos;t inside this copy of NectarLink.app.</source>
-        <translation>這個 NectarLink.app 裡沒有相機延伸功能。</translation>
+        <translation>這個 Cloud Link.app 裡沒有相機延伸功能。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="1033"/>
@@ -23316,7 +23316,7 @@ What it needs
     <message>
         <location filename="rust_strings.h" line="1036"/>
         <source>The camera extension wasn&apos;t approved in time. Click Set up again, then turn on NectarLink Webcam in System Settings › General › Login Items &amp; Extensions › Camera Extensions.</source>
-        <translation>相機延伸功能沒有及時獲得核准。請再按一下「設定」，然後在 系統設定 › 一般 › 登入項目與延伸功能 › 相機延伸功能 中開啟 NectarLink Webcam。</translation>
+        <translation>相機延伸功能沒有及時獲得核准。請再按一下「設定」，然後在 系統設定 › 一般 › 登入項目與延伸功能 › 相機延伸功能 中開啟 Cloud Link Webcam。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="1037"/>
@@ -23351,17 +23351,17 @@ What it needs
     <message>
         <location filename="rust_strings.h" line="1043"/>
         <source>This copy of NectarLink doesn&apos;t include the camera extension. Install NectarLink from its DMG into the Applications folder.</source>
-        <translation>這個 NectarLink 不含相機延伸功能。請從它的 DMG 將 NectarLink 安裝到「應用程式」檔案夾。</translation>
+        <translation>這個 Cloud Link 不含相機延伸功能。請從它的 DMG 將 Cloud Link 安裝到「應用程式」檔案夾。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="1044"/>
         <source>This phone can&apos;t share its screen. Update NectarLink on the phone.</source>
-        <translation>此手機無法分享螢幕。請更新手機上的 NectarLink。</translation>
+        <translation>此手機無法分享螢幕。請更新手機上的 Cloud Link。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="1045"/>
         <source>This phone&apos;s app doesn&apos;t support Webcam yet. Update NectarLink on the phone.</source>
-        <translation>此手機上的應用程式尚不支援攝影機。請更新手機上的 NectarLink。</translation>
+        <translation>此手機上的應用程式尚不支援攝影機。請更新手機上的 Cloud Link。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="1046"/>
@@ -23381,7 +23381,7 @@ What it needs
     <message>
         <location filename="rust_strings.h" line="1049"/>
         <source>Waiting for your approval: turn on NectarLink Webcam in System Settings › General › Login Items &amp; Extensions › Camera Extensions.</source>
-        <translation>正在等待你的核准：請在 系統設定 › 一般 › 登入項目與延伸功能 › 相機延伸功能 中開啟 NectarLink Webcam。</translation>
+        <translation>正在等待你的核准：請在 系統設定 › 一般 › 登入項目與延伸功能 › 相機延伸功能 中開啟 Cloud Link Webcam。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="1050"/>
@@ -23396,7 +23396,7 @@ What it needs
     <message>
         <location filename="rust_strings.h" line="1052"/>
         <source>macOS didn&apos;t let this copy of NectarLink install the camera extension: its signature or provisioning profile doesn&apos;t allow system extensions.</source>
-        <translation>macOS 不允許這個 NectarLink 安裝相機延伸功能：它的簽名或佈建描述檔不允許系統延伸功能。</translation>
+        <translation>macOS 不允許這個 Cloud Link 安裝相機延伸功能：它的簽名或佈建描述檔不允許系統延伸功能。</translation>
     </message>
     <message>
         <location filename="rust_strings.h" line="1053"/>
@@ -23419,12 +23419,12 @@ What it needs
     <message>
         <location filename="../qml/pages/WelcomePage.qml" line="36"/>
         <source>Welcome to NectarLink</source>
-        <translation>歡迎使用 NectarLink</translation>
+        <translation>歡迎使用 Cloud Link</translation>
     </message>
     <message>
         <location filename="../qml/pages/WelcomePage.qml" line="46"/>
         <source>NectarLink couldn&apos;t start.</source>
-        <translation>NectarLink 無法啟動。</translation>
+        <translation>Cloud Link 無法啟動。</translation>
     </message>
     <message>
         <location filename="../qml/pages/WelcomePage.qml" line="47"/>
@@ -23506,7 +23506,7 @@ What it needs
     <message>
         <location filename="../qml/components/YourReportsSheet.qml" line="27"/>
         <source>NectarLink</source>
-        <translation>NectarLink</translation>
+        <translation>Cloud Link</translation>
     </message>
     <message>
         <location filename="../qml/components/YourReportsSheet.qml" line="28"/>
@@ -23531,7 +23531,7 @@ What it needs
     <message>
         <location filename="../qml/components/YourReportsSheet.qml" line="77"/>
         <source>Reports sent from NectarLink stay here for 30 days, with the answers to them. You can reply from here without a GitHub account. Replies are public on GitHub, like the report.</source>
-        <translation>從 NectarLink 傳送的報告及其回覆會在這裡保留 30 天。你無需 GitHub 帳號就能在這裡回覆。回覆和報告一樣會公開在 GitHub 上。</translation>
+        <translation>從 Cloud Link 傳送的報告及其回覆會在這裡保留 30 天。你無需 GitHub 帳號就能在這裡回覆。回覆和報告一樣會公開在 GitHub 上。</translation>
     </message>
     <message>
         <location filename="../qml/components/YourReportsSheet.qml" line="84"/>
@@ -23576,7 +23576,7 @@ What it needs
     <message>
         <location filename="../qml/components/YourReportsSheet.qml" line="203"/>
         <source>This report was sent before replies from NectarLink, so answer it on GitHub.</source>
-        <translation>這份報告傳送時還不能在 NectarLink 中回覆，請在 GitHub 上回覆。</translation>
+        <translation>這份報告傳送時還不能在 Cloud Link 中回覆，請在 GitHub 上回覆。</translation>
     </message>
     <message>
         <location filename="../qml/components/YourReportsSheet.qml" line="228"/>

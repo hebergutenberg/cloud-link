@@ -87,9 +87,8 @@ pub fn effective(language: &str) -> String {
     if is_known(language) && !language.is_empty() {
         return language.to_owned();
     }
-    // Qt goes down the whole list for a file, and English has none, so with English
-    // first and German second it took German (#280). This stops at English.
-    system_language(&crate::bridge::native::ffi::system_ui_languages()).to_owned()
+    // Cloud Link defaults to Brazilian Portuguese (pt_BR).
+    "pt_BR".to_owned()
 }
 
 /// Uses `language` ("" for the system's) from now on, retranslating the

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MPL-2.0
+﻿// SPDX-License-Identifier: MPL-2.0
 //! Sending a report to the report service (`tools/report-worker`), which
 //! files it as an issue, for people without a GitHub account.
 //!
@@ -17,8 +17,8 @@ use sha2::{Digest, Sha256};
 
 use super::report::{Report, SCHEMA};
 
-/// The report service. Reports go only here.
-pub const REPORT_SERVICE: &str = "https://nectarlink-reports.nectarlink.workers.dev";
+/// The report service (disabled in Cloud Link — no external report worker).
+pub const REPORT_SERVICE: &str = "";
 /// Zero bits the proof needs: about a second on a phone, once per report.
 pub const PROOF_BITS: u32 = 20;
 /// How many sent reports are kept to check for replies, and for how long.
@@ -144,7 +144,7 @@ impl Answer {
 
 /// The issue's page, built here rather than taken from the answer.
 pub fn issue_url(issue: u64) -> String {
-    format!("https://github.com/thtbee/nectarlink/issues/{issue}")
+    format!("https://github.com/hebergutenberg/cloud-link/issues/{issue}")
 }
 
 /// Finds `n` so that SHA-256 of `<body hash>|<t>|<n>` starts with `bits`
@@ -295,7 +295,7 @@ pub enum Notice {
 
 /// GitHub's public API address for `issue`: its state and comment count.
 pub fn issue_api_url(issue: u64) -> String {
-    format!("https://api.github.com/repos/thtbee/nectarlink/issues/{issue}")
+    format!("https://api.github.com/repos/hebergutenberg/cloud-link/issues/{issue}")
 }
 
 /// Reads GitHub's answer about the followed report `rid` (`status`, `body`)
@@ -332,7 +332,7 @@ pub fn check_issue(dir: &Path, rid: &str, status: u16, body: &[u8], now: u64) ->
 
 /// GitHub's public API address for `issue`'s comments, oldest first.
 pub fn comments_api_url(issue: u64) -> String {
-    format!("https://api.github.com/repos/thtbee/nectarlink/issues/{issue}/comments?per_page=100")
+    format!("https://api.github.com/repos/hebergutenberg/cloud-link/issues/{issue}/comments?per_page=100")
 }
 
 /// Who wrote one answer on a report's issue.
@@ -708,7 +708,7 @@ mod tests {
         assert_eq!(Answer::read(400, b""), Answer::Refused);
         assert_eq!(Answer::read(403, b""), Answer::Later);
         assert_eq!(Answer::read(503, b""), Answer::Later);
-        assert_eq!(issue_url(412), "https://github.com/thtbee/nectarlink/issues/412");
+        assert_eq!(issue_url(412), "https://github.com/hebergutenberg/cloud-link/issues/412");
     }
 
     #[test]
