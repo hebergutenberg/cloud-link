@@ -2510,7 +2510,7 @@ dependencies = [
 
 [[package]]
 name = "nectarlink-actions"
-version = "1.0.3"
+version = "1.0.4"
 dependencies = [
  "data-encoding",
  "nectarlink-core",
@@ -2529,7 +2529,7 @@ dependencies = [
 
 [[package]]
 name = "nectarlink-adb"
-version = "1.0.3"
+version = "1.0.4"
 dependencies = [
  "thiserror 2.0.21",
  "tokio",
@@ -2539,7 +2539,7 @@ dependencies = [
 
 [[package]]
 name = "nectarlink-cli"
-version = "1.0.3"
+version = "1.0.4"
 dependencies = [
  "anyhow",
  "clap",
@@ -2560,7 +2560,7 @@ dependencies = [
 
 [[package]]
 name = "nectarlink-core"
-version = "1.0.3"
+version = "1.0.4"
 dependencies = [
  "blake3",
  "bytes",
@@ -2598,7 +2598,7 @@ dependencies = [
 
 [[package]]
 name = "nectarlink-credprov"
-version = "1.0.3"
+version = "1.0.4"
 dependencies = [
  "windows 0.101.0",
  "windows-core 0.101.0",
@@ -2606,7 +2606,7 @@ dependencies = [
 
 [[package]]
 name = "nectarlink-desktop"
-version = "1.0.3"
+version = "1.0.4"
 dependencies = [
  "anyhow",
  "blake3",
@@ -2653,7 +2653,7 @@ dependencies = [
 
 [[package]]
 name = "nectarlink-feed-signature"
-version = "1.0.3"
+version = "1.0.4"
 dependencies = [
  "aws-lc-rs",
  "data-encoding",
@@ -2663,7 +2663,7 @@ dependencies = [
 
 [[package]]
 name = "nectarlink-ffi"
-version = "1.0.3"
+version = "1.0.4"
 dependencies = [
  "jni-sys 0.4.1",
  "nectarlink-core",
@@ -2678,7 +2678,7 @@ dependencies = [
 
 [[package]]
 name = "nectarlink-mcp"
-version = "1.0.3"
+version = "1.0.4"
 dependencies = [
  "anyhow",
  "clap",
@@ -2691,7 +2691,7 @@ dependencies = [
 
 [[package]]
 name = "nectarlink-pam-unlock"
-version = "1.0.3"
+version = "1.0.4"
 dependencies = [
  "libc",
  "nectarlink-protocol",
@@ -2704,7 +2704,7 @@ dependencies = [
 
 [[package]]
 name = "nectarlink-protocol"
-version = "1.0.3"
+version = "1.0.4"
 dependencies = [
  "ciborium",
  "data-encoding",
@@ -2719,7 +2719,7 @@ dependencies = [
 
 [[package]]
 name = "nectarlink-shellmenu"
-version = "1.0.3"
+version = "1.0.4"
 dependencies = [
  "windows 0.101.0",
  "windows-core 0.101.0",
@@ -2727,7 +2727,7 @@ dependencies = [
 
 [[package]]
 name = "nectarlink-vcam"
-version = "1.0.3"
+version = "1.0.4"
 dependencies = [
  "ab_glyph",
  "cc",
@@ -5752,7 +5752,7 @@ dependencies = [
 
 [[package]]
 name = "xtask"
-version = "1.0.3"
+version = "1.0.4"
 dependencies = [
  "anyhow",
  "miniz_oxide",

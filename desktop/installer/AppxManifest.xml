@@ -34,7 +34,7 @@
 
   <Applications>
     <Application
-      Id="Cloud Link"
+      Id="CloudLink"
       Executable="nectarlink-desktop.exe"
       uap10:TrustLevel="mediumIL"
       uap10:RuntimeBehavior="win32App">
@@ -69,10 +69,10 @@
         <desktop4:Extension Category="windows.fileExplorerContextMenus">
           <desktop4:FileExplorerContextMenus>
             <desktop5:ItemType Type="*">
-              <desktop5:Verb Id="Cloud LinkSend" Clsid="728FB82F-EBAF-4A6F-B8E2-64008ED454BF" />
+              <desktop5:Verb Id="CloudLinkSend" Clsid="728FB82F-EBAF-4A6F-B8E2-64008ED454BF" />
             </desktop5:ItemType>
             <desktop5:ItemType Type="Directory">
-              <desktop5:Verb Id="Cloud LinkSend" Clsid="728FB82F-EBAF-4A6F-B8E2-64008ED454BF" />
+              <desktop5:Verb Id="CloudLinkSend" Clsid="728FB82F-EBAF-4A6F-B8E2-64008ED454BF" />
             </desktop5:ItemType>
           </desktop4:FileExplorerContextMenus>
         </desktop4:Extension>
