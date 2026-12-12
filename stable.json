@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "channel": "stable",
+  "version": "1.0.6",
+  "name": "Pollen",
+  "published": "2026-12-12T22:02:57Z",
+  "notes": "https://github.com/hebergutenberg/cloud-link/releases/tag/v1.0.6",
+  "files": [
+    {
+      "name": "Nectarlink-1.0.6-android.apk",
+      "url": "https://github.com/hebergutenberg/cloud-link/releases/download/v1.0.6/Nectarlink-1.0.6-android.apk",
+      "sha256": "9d98ed84a71a7c2e2e6b66ee69d82d8d3b06c4786d595a1b705bc32679feaa40",
+      "size": 57218752
+    },
+    {
+      "name": "Nectarlink-1.0.6-arm64-setup.exe",
+      "url": "https://github.com/hebergutenberg/cloud-link/releases/download/v1.0.6/Nectarlink-1.0.6-arm64-setup.exe",
+      "sha256": "a778160656fcccdeb862f5b1ff934574b56dd391ee0e935134720392468f395e",
+      "size": 28349037
+    },
+    {
+      "name": "Nectarlink-1.0.6-linux-aarch64-cli.tar.xz",
+      "url": "https://github.com/hebergutenberg/cloud-link/releases/download/v1.0.6/Nectarlink-1.0.6-linux-aarch64-cli.tar.xz",
+      "sha256": "9493bcaaf1fc576e4f93f8864acc71893fc6a12bd1e8d26c17a7784eee49a18a",
+      "size": 8119588
+    },
+    {
+      "name": "Nectarlink-1.0.6-linux-x86_64.tar.gz",
+      "url": "https://github.com/hebergutenberg/cloud-link/releases/download/v1.0.6/Nectarlink-1.0.6-linux-x86_64.tar.gz",
+      "sha256": "855d244aa239d913475dcaf7753a0d6fa9f48e268062058e8bdca86d25dc197a",
+      "size": 72707672
+    },
+    {
+      "name": "Nectarlink-1.0.6-macos-universal.dmg",
+      "url": "https://github.com/hebergutenberg/cloud-link/releases/download/v1.0.6/Nectarlink-1.0.6-macos-universal.dmg",
+      "sha256": "3d65a31c55917a4e59f3045028bfc44545f2103acc65d624734a1420e09f8586",
+      "size": 72761986
+    },
+    {
+      "name": "Nectarlink-1.0.6-x64-setup.exe",
+      "url": "https://github.com/hebergutenberg/cloud-link/releases/download/v1.0.6/Nectarlink-1.0.6-x64-setup.exe",
+      "sha256": "4087d6f7ed2bc93eaa93ef7be3606474a3cc8285e5fc3b8eebff483e5733dd77",
+      "size": 33396967
+    },
+    {
+      "name": "Nectarlink-1.0.6-x86_64.AppImage",
+      "url": "https://github.com/hebergutenberg/cloud-link/releases/download/v1.0.6/Nectarlink-1.0.6-x86_64.AppImage",
+      "sha256": "cdb61e5dd6c88eaed699946660b518995c0d52de4d1c970c20a1abd25f17450f",
+      "size": 66087416
+    },
+    {
+      "name": "Nectarlink-1.0.6-x86_64.AppImage.zsync",
+      "url": "https://github.com/hebergutenberg/cloud-link/releases/download/v1.0.6/Nectarlink-1.0.6-x86_64.AppImage.zsync",
+      "sha256": "d4c0e2d5cc6cbc62f65448a67b59a2c547351522008006b43125405e0143ea69",
+      "size": 226125
+    },
+    {
+      "name": "install.sh",
+      "url": "https://github.com/hebergutenberg/cloud-link/releases/download/v1.0.6/install.sh",
+      "sha256": "5ba19f55b857478fb6dfd27cc67e5e08b0d1e39dd7d28384f4ee48d21b2b9942",
+      "size": 24064
+    },
+    {
+      "name": "nectarlink-1.0.6-1.x86_64.rpm",
+      "url": "https://github.com/hebergutenberg/cloud-link/releases/download/v1.0.6/nectarlink-1.0.6-1.x86_64.rpm",
+      "sha256": "02d29c1cee41ddcc72c6ddeae91b1bb2d5be22a9a3eebaabc3fc3e188e95e4a8",
+      "size": 47024861
+    },
+    {
+      "name": "nectarlink_1.0.6_amd64.deb",
+      "url": "https://github.com/hebergutenberg/cloud-link/releases/download/v1.0.6/nectarlink_1.0.6_amd64.deb",
+      "sha256": "e04b75930fc2a358221de74d8989acb3b17c694832bf1382ffce89a829de45a4",
+      "size": 47002132
+    }
+  ],
+  "seq": 1797113049,
+  "signed_at": 1797113049
+}
