@@ -527,7 +527,7 @@ Section "Install"
   WriteRegStr HKLM "Software\Classes\${TEL_PROGID}\DefaultIcon" "" '"$INSTDIR\${EXE}",0'
   WriteRegStr HKLM "Software\Classes\${TEL_PROGID}\shell\open\command" "" '"$INSTDIR\${EXE}" --tel "%1"'
   WriteRegStr HKLM "${CAPABILITIES_KEY}" "ApplicationName" "${DISPLAY}"
-  WriteRegStr HKLM "${CAPABILITIES_KEY}" "ApplicationDescription" "Open telephone links in the NectarLink dialer."
+  WriteRegStr HKLM "${CAPABILITIES_KEY}" "ApplicationDescription" "Abrir links de telefone no discador Cloud Link."
   WriteRegStr HKLM "${CAPABILITIES_KEY}\UrlAssociations" "tel" "${TEL_PROGID}"
   WriteRegStr HKLM "Software\RegisteredApplications" "${DISPLAY}" "${CAPABILITIES_KEY}"
   System::Call 'shell32::SHChangeNotify(i 0x08000000, i 0, p 0, p 0)'
@@ -537,7 +537,7 @@ Section "Install"
   WriteRegStr HKLM "${UNINSTALL_KEY}" "Publisher" "Heber Freitas - PriceDEV"
   WriteRegStr HKLM "${UNINSTALL_KEY}" "DisplayIcon" "$INSTDIR\${EXE}"
   WriteRegStr HKLM "${UNINSTALL_KEY}" "InstallLocation" "$INSTDIR"
-  WriteRegStr HKLM "${UNINSTALL_KEY}" "URLInfoAbout" "https://github.com/thtbee/nectarlink"
+  WriteRegStr HKLM "${UNINSTALL_KEY}" "URLInfoAbout" "https://github.com/hebergutenberg/cloud-link"
   ; Windows Settings > Apps opens NectarLink's own uninstall window.
   WriteRegStr HKLM "${UNINSTALL_KEY}" "UninstallString" '"$INSTDIR\${EXE}" --remove'
   WriteRegStr HKLM "${UNINSTALL_KEY}" "QuietUninstallString" '"$INSTDIR\uninstall.exe" /S'
@@ -568,7 +568,7 @@ Section "Uninstall"
   ${EndIf}
 
   !insertmacro Progress "step cleanup"
-  nsExec::Exec 'powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -Command "try { Get-AppxPackage -Name \"Nectarlink.Desktop\" -ErrorAction SilentlyContinue | Remove-AppxPackage -ErrorAction SilentlyContinue } catch {}"'
+  nsExec::Exec 'powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -Command "try { Get-AppxPackage -Name \"CloudLink.Desktop\" -ErrorAction SilentlyContinue | Remove-AppxPackage -ErrorAction SilentlyContinue } catch {}"'
   nsExec::Exec 'netsh advfirewall firewall delete rule name="${FIREWALL_RULE}" dir=in'
   ; With the app gone, every other rule for it goes too: an older setup's
   ; (Nectarlink) and the ones Windows made from its prompt.
@@ -587,6 +587,7 @@ Section "Uninstall"
   RMDir "$APPDATA\${APP}\updates"
   RMDir "$APPDATA\${APP}"
   Delete "$SMPROGRAMS\${DISPLAY}.lnk"
+  Delete "$SMPROGRAMS\Nectarlink.lnk"
   Delete "$DESKTOP\${DISPLAY}.lnk"
   ; Only ever a folder of our own (a silent install can be pointed
   ; anywhere with /D): never everything in, say, C:\. What the camera

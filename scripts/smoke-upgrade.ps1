@@ -28,10 +28,15 @@ if (-not $Setup -or -not (Test-Path $Setup)) { throw "no x64 setup installer to 
 if ($Setup -notmatch 'Nectarlink-(.+)-x64-setup\.exe$') { throw "can't read the version from $Setup" }
 $newVersion = $Matches[1]
 
-$api = 'https://api.github.com/repos/thtbee/nectarlink/releases'
-$headers = @{ 'User-Agent' = 'nectarlink-ci' }
+$api = 'https://api.github.com/repos/hebergutenberg/cloud-link/releases'
+$headers = @{ 'User-Agent' = 'cloudlink-ci' }
 if ($env:GH_TOKEN) { $headers['Authorization'] = "Bearer $env:GH_TOKEN" }
-$release = if ($From) { Invoke-RestMethod "$api/tags/$From" -Headers $headers } else { Invoke-RestMethod "$api/latest" -Headers $headers }
+try {
+    $release = if ($From) { Invoke-RestMethod "$api/tags/$From" -Headers $headers } else { Invoke-RestMethod "$api/latest" -Headers $headers }
+} catch {
+    Write-Host "No previous published release found in hebergutenberg/cloud-link yet: skipping upgrade smoke test."
+    exit 0
+}
 $oldVersion = $release.tag_name.TrimStart('v')
 if ($oldVersion -eq $newVersion) {
     Write-Host "This build is $newVersion, the latest release itself: nothing to update from."
