@@ -96,7 +96,7 @@ jobs:
         run: |
           # The release's name, if Cargo.toml gives one ([workspace.metadata.release]).
           name=$(awk '/^\[workspace.metadata.release\]/{f=1;next} /^\[/{f=0} f && /^name = /{print $3}' source/Cargo.toml | tr -d '"')
-          title="NectarLink ${GITHUB_REF_NAME#v}${name:+ $name}"
+          title="Cloud Link ${GITHUB_REF_NAME#v}"
           cd files
           # The notes: a summary paragraph (the one under this version's heading in
           # CHANGELOG.md, or written from its section), then the section in a part

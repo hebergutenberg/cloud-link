@@ -25,8 +25,8 @@ if (-not $Setup) {
     $Setup = (Get-ChildItem (Join-Path $PSScriptRoot '..\target\package\*-x64-setup.exe') | Select-Object -First 1).FullName
 }
 if (-not $Setup -or -not (Test-Path $Setup)) { throw "no x64 setup installer to test under target\package" }
-if ($Setup -notmatch 'Nectarlink-(.+)-x64-setup\.exe$') { throw "can't read the version from $Setup" }
-$newVersion = $Matches[1]
+if ($Setup -notmatch '(CloudLink|Nectarlink)-(.+)-x64-setup\.exe$') { throw "can't read the version from $Setup" }
+$newVersion = $Matches[2]
 
 $api = 'https://api.github.com/repos/hebergutenberg/cloud-link/releases'
 $headers = @{ 'User-Agent' = 'cloudlink-ci' }
@@ -42,7 +42,8 @@ if ($oldVersion -eq $newVersion) {
     Write-Host "This build is $newVersion, the latest release itself: nothing to update from."
     exit 0
 }
-$oldName = "Nectarlink-$oldVersion-x64-setup.exe"
+$oldAsset = $release.assets | Where-Object { $_.name -match '^(CloudLink|Nectarlink)-.+-x64-setup\.exe$' } | Select-Object -First 1
+$oldName = if ($oldAsset) { $oldAsset.name } else { "CloudLink-$oldVersion-x64-setup.exe" }
 $work = Join-Path ($(if ($env:RUNNER_TEMP) { $env:RUNNER_TEMP } else { $env:TEMP })) 'nectarlink-upgrade'
 Remove-Item -Recurse -Force $work -ErrorAction SilentlyContinue
 New-Item -ItemType Directory -Force $work | Out-Null

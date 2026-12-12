@@ -427,7 +427,7 @@ jobs:
           apk=android/app/build/outputs/apk/github/release/app-github-release.apk
           "$ANDROID_HOME/build-tools/37.0.0/apksigner" verify --print-certs "$apk"
           mkdir -p out
-          cp "$apk" "out/Nectarlink-${VERSION}-android.apk"
+          cp "$apk" "out/CloudLink-${VERSION}-android.apk"
       - name: Keep the code map
         # The release APK is minified, so a crash report from the phone names
         # classes like HomeScreenKt$$ExternalSyntheticLambda120. R8's mapping

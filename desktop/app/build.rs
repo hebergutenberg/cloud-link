@@ -351,13 +351,13 @@ BEGIN
   BEGIN
     BLOCK "040904B0"
     BEGIN
-      VALUE "CompanyName", "The NectarLink contributors"
-      VALUE "FileDescription", "NectarLink"
+      VALUE "CompanyName", "Heber Freitas - PriceDEV"
+      VALUE "FileDescription", "Cloud Link"
       VALUE "FileVersion", "{version}"
       VALUE "InternalName", "nectarlink-desktop"
       VALUE "LegalCopyright", "GPL-3.0-or-later"
       VALUE "OriginalFilename", "nectarlink-desktop.exe"
-      VALUE "ProductName", "NectarLink"
+      VALUE "ProductName", "Cloud Link"
       VALUE "ProductVersion", "{version}"
     END
   END
@@ -670,6 +670,7 @@ fn main() {
         }
     }
     println!("cargo:rerun-if-changed=src/mark.rs");
+    println!("cargo:rerun-if-changed=../../assets/brand/cloudlink-256.rgba");
     for qml in QML.iter().chain(QML_SINGLETONS.iter()) {
         println!("cargo:rerun-if-changed={qml}");
     }

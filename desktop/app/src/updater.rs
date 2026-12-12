@@ -639,7 +639,10 @@ fn is_old_installer(name: &str) -> bool {
 /// a file name under %TEMP%: a plain name only, never a path.
 fn is_installer_name(name: &str, suffix: &str) -> bool {
     name.ends_with(suffix)
-        && (name.starts_with("Nectarlink-")
+        && (name.starts_with("CloudLink-")
+            || name.starts_with("cloudlink-")
+            || name.starts_with("cloudlink_")
+            || name.starts_with("Nectarlink-")
             || name.starts_with("nectarlink_")
             || name.starts_with("nectarlink-"))
         && feed::is_plain_name(name)
@@ -1125,7 +1128,7 @@ fn relauncher_script(exe: &str, version: &str, arguments: &str) -> String {
          Start-Sleep -Seconds 3\n\
          while ((Get-Date) -lt $deadline) {{\n\
            $installed = (Get-ItemProperty -Path $key -Name DisplayVersion -ErrorAction SilentlyContinue).DisplayVersion\n\
-           $running = Get-Process -ErrorAction SilentlyContinue | Where-Object {{ $_.Name -like 'Nectarlink-*-setup' }}\n\
+           $running = Get-Process -ErrorAction SilentlyContinue | Where-Object {{ $_.Name -like 'CloudLink-*-setup' -or $_.Name -like 'Nectarlink-*-setup' }}\n\
            if ($installed -and $installed -ne '{version}' -and -not $running) {{ break }}\n\
            $logged = Get-Item -LiteralPath $log -ErrorAction SilentlyContinue\n\
            if ($logged -and $logged.LastWriteTime -gt $since -and -not $running) {{\n\

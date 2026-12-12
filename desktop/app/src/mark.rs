@@ -14,11 +14,17 @@
 
 /// Espresso tile, its glow, the honey rim, and the two loops and the drop
 /// (docs/design/tokens.json, Honey palette).
+#[allow(dead_code)]
 const TILE: [f32; 3] = rgb(0x2C, 0x16, 0x00);
+#[allow(dead_code)]
 const GLOW: [f32; 3] = rgb(0x69, 0x3C, 0x00);
+#[allow(dead_code)]
 const RIM: [f32; 3] = rgb(0xFF, 0xB9, 0x5F);
+#[allow(dead_code)]
 const PHONE: [f32; 3] = rgb(0xFF, 0xF8, 0xF3);
+#[allow(dead_code)]
 const PC: [f32; 3] = rgb(0xFF, 0xDD, 0xB8);
+#[allow(dead_code)]
 const NECTAR: [f32; 3] = rgb(0xFF, 0xB9, 0x5F);
 
 /// The loops in a 100×100 design grid, before the tilt: each is two cubic
@@ -55,6 +61,7 @@ const fn rgb(r: u8, g: u8, b: u8) -> [f32; 3] {
 }
 
 /// Sizes in the design grid: the small sizes are drawn bolder.
+#[allow(dead_code)]
 struct Geometry {
     inset: f32,
     corner: f32,
@@ -62,6 +69,7 @@ struct Geometry {
     drop: f32,
 }
 
+#[allow(dead_code)]
 impl Geometry {
     fn for_size(size: usize) -> Self {
         if size <= 32 {
@@ -72,61 +80,46 @@ impl Geometry {
     }
 }
 
-/// Renders the mark as straight-alpha RGBA, row by row, `size`×`size`.
-pub fn render(size: usize) -> Vec<u8> {
-    let g = Geometry::for_size(size);
-    let unit = 100.0 / size as f32;
-    let left = Stroke::new(&LEFT_LOOP);
-    let right = Stroke::new(&RIGHT_LOOP);
-    let (sin, cos) = (TILT_SIN, TILT_COS);
-    // The rim is at least about a pixel wide, so the tile keeps an edge on dark taskbars.
-    let rim = (1.5f32).max(unit * 0.6);
+/// Cloud Link 256×256 straight-alpha RGBA icon asset (used for .exe, installer, taskbar, tray, and SetupWindow).
+const CLOUDLINK_RGBA: &[u8] = include_bytes!(concat!(env!("CARGO_MANIFEST_DIR"), "/../../assets/brand/cloudlink-256.rgba"));
+const CLOUDLINK_SRC_SIZE: usize = 256;
 
+/// Renders the Cloud Link icon as straight-alpha RGBA, row by row, `size`×`size`.
+pub fn render(size: usize) -> Vec<u8> {
+    if size == 0 {
+        return Vec::new();
+    }
+    if size == CLOUDLINK_SRC_SIZE {
+        return CLOUDLINK_RGBA.to_vec();
+    }
     let mut out = vec![0u8; size * size * 4];
+    let src_max = (CLOUDLINK_SRC_SIZE - 1) as f32;
     for py in 0..size {
+        let sy = ((py as f32 + 0.5) * CLOUDLINK_SRC_SIZE as f32 / size as f32 - 0.5).clamp(0.0, src_max);
+        let y0 = sy.floor() as usize;
+        let y1 = (y0 + 1).min(CLOUDLINK_SRC_SIZE - 1);
+        let fy = sy - y0 as f32;
         for px in 0..size {
-            let mut color = [0f32; 3];
-            let mut covered = 0usize;
-            for sy in 0..SS {
-                for sx in 0..SS {
-                    // The sample in the design grid.
-                    let x = (px as f32 + (sx as f32 + 0.5) / SS as f32) * unit;
-                    let y = (py as f32 + (sy as f32 + 0.5) / SS as f32) * unit;
-                    let edge = rounded_square_distance(x, y, g.inset, g.corner);
-                    if edge > 0.0 {
-                        continue;
-                    }
-                    covered += 1;
-                    // Undo the tilt to test against the upright loops.
-                    let (dx, dy) = (x - 50.0, y - 50.0);
-                    let (ux, uy) = (50.0 + dx * cos - dy * sin, 50.0 + dx * sin + dy * cos);
-                    let half = g.stroke / 2.0;
-                    let paint = if (dx * dx + dy * dy).sqrt() <= g.drop {
-                        NECTAR
-                    } else if left.within((ux, uy), half) {
-                        PHONE
-                    } else if right.within((ux, uy), half) {
-                        PC
-                    } else if -edge <= rim {
-                        mix(TILE, RIM, 0.34)
-                    } else {
-                        // The glow fades from the middle to the tile color at 40 units.
-                        let t = ((dx * dx + dy * dy).sqrt() / 40.0).min(1.0);
-                        mix(GLOW, TILE, t)
-                    };
-                    for c in 0..3 {
-                        color[c] += paint[c];
-                    }
-                }
+            let sx = ((px as f32 + 0.5) * CLOUDLINK_SRC_SIZE as f32 / size as f32 - 0.5).clamp(0.0, src_max);
+            let x0 = sx.floor() as usize;
+            let x1 = (x0 + 1).min(CLOUDLINK_SRC_SIZE - 1);
+            let fx = sx - x0 as f32;
+            let i00 = (y0 * CLOUDLINK_SRC_SIZE + x0) * 4;
+            let i10 = (y0 * CLOUDLINK_SRC_SIZE + x1) * 4;
+            let i01 = (y1 * CLOUDLINK_SRC_SIZE + x0) * 4;
+            let i11 = (y1 * CLOUDLINK_SRC_SIZE + x1) * 4;
+            let w00 = (1.0 - fx) * (1.0 - fy);
+            let w10 = fx * (1.0 - fy);
+            let w01 = (1.0 - fx) * fy;
+            let w11 = fx * fy;
+            let dst = (py * size + px) * 4;
+            for c in 0..4 {
+                let v = CLOUDLINK_RGBA[i00 + c] as f32 * w00
+                    + CLOUDLINK_RGBA[i10 + c] as f32 * w10
+                    + CLOUDLINK_RGBA[i01 + c] as f32 * w01
+                    + CLOUDLINK_RGBA[i11 + c] as f32 * w11;
+                out[dst + c] = v.round().clamp(0.0, 255.0) as u8;
             }
-            if covered == 0 {
-                continue;
-            }
-            let i = (py * size + px) * 4;
-            for c in 0..3 {
-                out[i + c] = (color[c] / covered as f32).round() as u8;
-            }
-            out[i + 3] = ((covered as f32 / (SS * SS) as f32) * 255.0).round() as u8;
         }
     }
     out
@@ -440,12 +433,14 @@ fn crc32(bytes: &[u8]) -> u32 {
     !crc
 }
 
+#[allow(dead_code)]
 fn mix(a: [f32; 3], b: [f32; 3], t: f32) -> [f32; 3] {
     [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]
 }
 
 /// How far (x, y) is outside the rounded square from `inset` to
 /// `100 - inset` with corner radius `r` (negative inside).
+#[allow(dead_code)]
 fn rounded_square_distance(x: f32, y: f32, inset: f32, r: f32) -> f32 {
     let (lo, hi) = (inset + r, 100.0 - inset - r);
     let qx = (x.clamp(lo, hi) - x).abs();
