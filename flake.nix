@@ -1,4 +1,4 @@
-{
+﻿{
   description = "NectarLink - Android and Linux PC working as one";
 
   # Builds of stable releases and recent nightlies, pushed by CI
@@ -140,7 +140,7 @@ EOF
 
           meta = with pkgs.lib; {
             description = "Your Android phone and your PC, working as one";
-            homepage = "https://github.com/thtbee/nectarlink";
+            homepage = "https://github.com/hebergutenberg/cloud-link";
             license = licenses.gpl3Plus;
             maintainers = with maintainers; [ ];
             platforms = platforms.linux;

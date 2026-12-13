@@ -1,4 +1,4 @@
-[workspace]
+﻿[workspace]
 resolver = "3"
 members = [
     "core/nectarlink-adb",
@@ -24,13 +24,13 @@ exclude = ["third_party"]
 version = "1.0.12"
 edition = "2024"
 rust-version = "1.97"
-authors = ["The NectarLink contributors"]
-repository = "https://github.com/thtbee/nectarlink"
+authors = ["Heber Freitas - PriceDEV"]
+repository = "https://github.com/hebergutenberg/cloud-link"
 
 # Each release's name, from a bee's life (0.1 Pollen, …); the release
 # workflow puts it in the release's title.
 [workspace.metadata.release]
-name = "Pollen"
+name = "Cloud Link"
 
 [workspace.dependencies]
 nectarlink-adb = { path = "core/nectarlink-adb", version = "1.0.12" }
