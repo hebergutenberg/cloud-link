@@ -1,78 +1,78 @@
 {
   "schema": 1,
   "channel": "stable",
-  "version": "1.0.8",
+  "version": "1.0.11",
   "name": "Pollen",
-  "published": "2026-12-13T03:04:48Z",
-  "notes": "https://github.com/hebergutenberg/cloud-link/releases/tag/v1.0.8",
+  "published": "2026-12-13T16:54:01Z",
+  "notes": "https://github.com/hebergutenberg/cloud-link/releases/tag/v1.0.11",
   "files": [
     {
-      "name": "CloudLink-1.0.8-android.apk",
-      "url": "https://github.com/hebergutenberg/cloud-link/releases/download/v1.0.8/CloudLink-1.0.8-android.apk",
-      "sha256": "265bad2dd5d597dca48f3f99698a5bd53b3371b89c6ced84bbfd720e7847c161",
-      "size": 57218752
+      "name": "CloudLink-1.0.11-1.x86_64.rpm",
+      "url": "https://github.com/hebergutenberg/cloud-link/releases/download/v1.0.11/CloudLink-1.0.11-1.x86_64.rpm",
+      "sha256": "56ff4e694c66562a2ec67376f480def21de3e264fc622f714fff5a432e73e862",
+      "size": 48262433
     },
     {
-      "name": "CloudLink-1.0.8-arm64-setup.exe",
-      "url": "https://github.com/hebergutenberg/cloud-link/releases/download/v1.0.8/CloudLink-1.0.8-arm64-setup.exe",
-      "sha256": "f6559eb1024155adb172753e63c32a57f9da86d593003f9fe9ba9167dca32fae",
-      "size": 29507751
+      "name": "CloudLink-1.0.11-android.apk",
+      "url": "https://github.com/hebergutenberg/cloud-link/releases/download/v1.0.11/CloudLink-1.0.11-android.apk",
+      "sha256": "b27fdf0ad7d7d150cf706d81e1d4232f9a143ba7a69e335166e5653836c5b219",
+      "size": 57218764
     },
     {
-      "name": "CloudLink-1.0.8-x64-setup.exe",
-      "url": "https://github.com/hebergutenberg/cloud-link/releases/download/v1.0.8/CloudLink-1.0.8-x64-setup.exe",
-      "sha256": "4524a5427c0b2cfb25d9e3f1f88edb455645fa2aa0195199d97289786be5aefc",
-      "size": 34536525
+      "name": "CloudLink-1.0.11-arm64-setup.exe",
+      "url": "https://github.com/hebergutenberg/cloud-link/releases/download/v1.0.11/CloudLink-1.0.11-arm64-setup.exe",
+      "sha256": "240e548a0d7ab9d25386e128bfb5fdbc934a4ec3efc48be8a483a170b5600c65",
+      "size": 29493077
     },
     {
-      "name": "Nectarlink-1.0.8-linux-aarch64-cli.tar.xz",
-      "url": "https://github.com/hebergutenberg/cloud-link/releases/download/v1.0.8/Nectarlink-1.0.8-linux-aarch64-cli.tar.xz",
-      "sha256": "4f4317c51eddc99600f9a529fb6c99eb39e7e02d57ca40c2cd27bece67dc799d",
-      "size": 8119084
+      "name": "CloudLink-1.0.11-linux-aarch64-cli.tar.xz",
+      "url": "https://github.com/hebergutenberg/cloud-link/releases/download/v1.0.11/CloudLink-1.0.11-linux-aarch64-cli.tar.xz",
+      "sha256": "ff9700a5080ebda2663b9959a4e05dacff75448522a10c5700140872f8a72daf",
+      "size": 8122528
     },
     {
-      "name": "Nectarlink-1.0.8-linux-x86_64.tar.gz",
-      "url": "https://github.com/hebergutenberg/cloud-link/releases/download/v1.0.8/Nectarlink-1.0.8-linux-x86_64.tar.gz",
-      "sha256": "89bc7640dee84f0e15ea55363ed3b844d34acfc56c4e7f7698036d816905fbba",
-      "size": 73975006
+      "name": "CloudLink-1.0.11-linux-x86_64.tar.gz",
+      "url": "https://github.com/hebergutenberg/cloud-link/releases/download/v1.0.11/CloudLink-1.0.11-linux-x86_64.tar.gz",
+      "sha256": "bcf1e9b36d047b9ab75c0d08449fe07d1c7566489ce48bc7d277a3f4a3f713c0",
+      "size": 73975588
     },
     {
-      "name": "Nectarlink-1.0.8-macos-universal.dmg",
-      "url": "https://github.com/hebergutenberg/cloud-link/releases/download/v1.0.8/Nectarlink-1.0.8-macos-universal.dmg",
-      "sha256": "ec0685edcca9ba14212bb5d8f6272ef2a4fbf228fdde9318008a928f9e18827c",
-      "size": 74798761
+      "name": "CloudLink-1.0.11-macos-universal.dmg",
+      "url": "https://github.com/hebergutenberg/cloud-link/releases/download/v1.0.11/CloudLink-1.0.11-macos-universal.dmg",
+      "sha256": "814e8e61da9605dccd81829bc6b821e788d4af64ecee055a7f89b733aa9c6b3a",
+      "size": 73307432
     },
     {
-      "name": "Nectarlink-1.0.8-x86_64.AppImage",
-      "url": "https://github.com/hebergutenberg/cloud-link/releases/download/v1.0.8/Nectarlink-1.0.8-x86_64.AppImage",
-      "sha256": "d4984217641f5965e7d5de7dbd7e0eca7b1f594c1fdf593623faa7adb3d6f525",
-      "size": 67353080
+      "name": "CloudLink-1.0.11-x64-setup.exe",
+      "url": "https://github.com/hebergutenberg/cloud-link/releases/download/v1.0.11/CloudLink-1.0.11-x64-setup.exe",
+      "sha256": "2fa2395ae42c1993fe68b93bf52cef51a788ecad4c68206e01806c1de182b388",
+      "size": 34546986
     },
     {
-      "name": "Nectarlink-1.0.8-x86_64.AppImage.zsync",
-      "url": "https://github.com/hebergutenberg/cloud-link/releases/download/v1.0.8/Nectarlink-1.0.8-x86_64.AppImage.zsync",
-      "sha256": "6d5dcc701e42fa76b872db639c5dc66398e117cb1e8d57f4e22f723aea1ca961",
-      "size": 230451
+      "name": "CloudLink-1.0.11-x86_64.AppImage",
+      "url": "https://github.com/hebergutenberg/cloud-link/releases/download/v1.0.11/CloudLink-1.0.11-x86_64.AppImage",
+      "sha256": "892bf5cea3854ad67328018d9f4b6510c897911929d52139df8ceaf2a513b19c",
+      "size": 67357176
+    },
+    {
+      "name": "CloudLink-1.0.11-x86_64.AppImage.zsync",
+      "url": "https://github.com/hebergutenberg/cloud-link/releases/download/v1.0.11/CloudLink-1.0.11-x86_64.AppImage.zsync",
+      "sha256": "9a1265bca57cfc785cf6a9bd77a51af7b671617dd31c1941b2a1d6c8d650cea6",
+      "size": 230467
+    },
+    {
+      "name": "CloudLink_1.0.11_amd64.deb",
+      "url": "https://github.com/hebergutenberg/cloud-link/releases/download/v1.0.11/CloudLink_1.0.11_amd64.deb",
+      "sha256": "290f47ccd75a0d9b61460ed932885db76a117ac3da2fb17c19218917c2b1511c",
+      "size": 48258404
     },
     {
       "name": "install.sh",
-      "url": "https://github.com/hebergutenberg/cloud-link/releases/download/v1.0.8/install.sh",
+      "url": "https://github.com/hebergutenberg/cloud-link/releases/download/v1.0.11/install.sh",
       "sha256": "5ba19f55b857478fb6dfd27cc67e5e08b0d1e39dd7d28384f4ee48d21b2b9942",
       "size": 24064
-    },
-    {
-      "name": "nectarlink-1.0.8-1.x86_64.rpm",
-      "url": "https://github.com/hebergutenberg/cloud-link/releases/download/v1.0.8/nectarlink-1.0.8-1.x86_64.rpm",
-      "sha256": "6af00218f808d6d0015e22f612480882f5d6a0718a5d944fa7a3473bcd04a911",
-      "size": 48253369
-    },
-    {
-      "name": "nectarlink_1.0.8_amd64.deb",
-      "url": "https://github.com/hebergutenberg/cloud-link/releases/download/v1.0.8/nectarlink_1.0.8_amd64.deb",
-      "sha256": "1ea3def754a787b07663fca73fa7b247988a021930b9d6f9719300df98255857",
-      "size": 48225436
     }
   ],
-  "seq": 1797131139,
-  "signed_at": 1797131139
+  "seq": 1797181282,
+  "signed_at": 1797181282
 }
