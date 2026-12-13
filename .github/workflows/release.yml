@@ -82,6 +82,10 @@ jobs:
       - name: Sum the files
         run: |
           cd files
+          for f in *; do
+            newf=$(printf '%s' "$f" | sed -E 's/^[Nn]ectar[Ll]ink/CloudLink/')
+            if [ "$f" != "$newf" ]; then mv "$f" "$newf"; fi
+          done
           sha256sum *.exe *.dmg *.deb *.rpm *.AppImage *.AppImage.zsync *.tar.gz *.tar.xz *.apk install.sh > SHA256SUMS.txt
           cat SHA256SUMS.txt
       # Proof that these sums came from this workflow, for the tag: Channels

@@ -640,6 +640,7 @@ fn is_old_installer(name: &str) -> bool {
 fn is_installer_name(name: &str, suffix: &str) -> bool {
     name.ends_with(suffix)
         && (name.starts_with("CloudLink-")
+            || name.starts_with("CloudLink_")
             || name.starts_with("cloudlink-")
             || name.starts_with("cloudlink_")
             || name.starts_with("Nectarlink-")
