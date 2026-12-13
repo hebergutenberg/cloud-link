@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 //! Bluetooth through BlueZ over D-Bus. Broadcasts the PC's beacon
-//! (`nectarlink_core::beacon`, company `0xFFFF`, as on Windows) while a paired
+//! (`cloudlink_core::beacon`, company `0xFFFF`, as on Windows) while a paired
 //! phone needs it, for "Wake when PC is nearby" or to tell whether it's near
 //! (#862), with a tag that changes every 15 minutes. Says what the adapter can
 //! do, so phones can tell "can't hear the PC" from "away". Never spawns
@@ -14,7 +14,7 @@ use std::sync::{
 use std::thread::{self, JoinHandle};
 use std::time::Duration;
 
-use nectarlink_core::{PcBeacon, beacon::FRAME_LEN};
+use cloudlink_core::{PcBeacon, beacon::FRAME_LEN};
 use zbus::zvariant::{ObjectPath, OwnedObjectPath, OwnedValue, Value};
 
 pub const COMPANY_ID: u16 = 0xFFFF;
@@ -43,9 +43,9 @@ pub fn wake() {
 
 type ManagedObjects = HashMap<OwnedObjectPath, HashMap<String, HashMap<String, OwnedValue>>>;
 
-/// Keeps the beacon as `node` says ([`nectarlink_core::Node::beacon_frame`])
+/// Keeps the beacon as `node` says ([`cloudlink_core::Node::beacon_frame`])
 /// and tells it what the adapter can do.
-pub fn start(node: nectarlink_core::Node) {
+pub fn start(node: cloudlink_core::Node) {
     let reporter = node.clone();
     start_with(move || node.beacon_frame(), move |state| crate::core_host::report_beacon(&reporter, state));
 }
@@ -476,7 +476,7 @@ mod tests {
             .build()
             .unwrap();
         let (conn, mut beacon) = Beacon::serve(bus.connect()).unwrap();
-        let frame = nectarlink_core::beacon::frame(&[0x5A; 32], 7);
+        let frame = cloudlink_core::beacon::frame(&[0x5A; 32], 7);
         let register = format!("register {ADVERTISEMENT_PATH} broadcast {:?}", Some(frame.to_vec()));
         let unregister = format!("unregister {ADVERTISEMENT_PATH}");
         let (on, off) = (adapter("/org/bluez/hci0", true, true), adapter("/org/bluez/hci0", false, true));
@@ -491,7 +491,7 @@ mod tests {
         assert_eq!(manager.take(), std::slice::from_ref(&register));
 
         // The next window's frame is registered in its place.
-        let next = nectarlink_core::beacon::frame(&[0x5A; 32], 8);
+        let next = cloudlink_core::beacon::frame(&[0x5A; 32], 8);
         beacon.sync(&conn, &on, Some(next));
         assert_eq!(
             manager.take(),

@@ -58,22 +58,22 @@ class PullRequests(unittest.TestCase):
         self.assertEqual(result["linux_arch"], ["x64"])
 
     def test_a_shared_core_crate_reaches_both_apps(self):
-        result = pr("core/nectarlink-core/src/files.rs")
+        result = pr("core/cloudlink-core/src/files.rs")
         self.assertTrue({"core", "desktop", "android"} <= ran(result))
         self.assertEqual(result["core_os"], ["ubuntu-latest", "windows-latest"])
 
     def test_ffi_reaches_android_not_desktop(self):
-        result = pr("core/nectarlink-ffi/src/lib.rs")
+        result = pr("core/cloudlink-ffi/src/lib.rs")
         self.assertIn("android", ran(result))
         self.assertNotIn("desktop", ran(result))
 
     def test_mcp_reaches_desktop_not_android(self):
-        result = pr("core/nectarlink-mcp/src/lib.rs")
+        result = pr("core/cloudlink-mcp/src/lib.rs")
         self.assertIn("desktop", ran(result))
         self.assertNotIn("android", ran(result))
 
     def test_cli_builds_the_arm64_tarball(self):
-        result = pr("core/nectarlink-cli/src/main.rs")
+        result = pr("core/cloudlink-cli/src/main.rs")
         self.assertIn("ubuntu-24.04-arm", result["core_os"])
         self.assertNotIn("desktop", ran(result))
 
@@ -116,7 +116,7 @@ class PullRequests(unittest.TestCase):
         self.assertNotIn("linux_release", ran(pr("tools/xtask/src/main.rs")))
 
     def test_design_tokens_are_core(self):
-        # nectarlink-core embeds tokens.json and its tests and xtask's read it.
+        # cloudlink-core embeds tokens.json and its tests and xtask's read it.
         result = pr("docs/design/tokens.json")
         self.assertIn("core", ran(result))
         self.assertEqual(result["core_os"], ["ubuntu-latest", "windows-latest"])
@@ -177,23 +177,23 @@ class PlatformCode(unittest.TestCase):
         return path
 
     def test_apple_code_in_core_runs_core_on_macos(self):
-        path = self.write("core/nectarlink-core/src/identity.rs", '#[cfg(target_os = "macos")]\nfn a() {}\n')
+        path = self.write("core/cloudlink-core/src/identity.rs", '#[cfg(target_os = "macos")]\nfn a() {}\n')
         self.assertIn("macos-latest", pr(path, root=self.root)["core_os"])
 
     def test_code_for_neither_windows_nor_linux_runs_core_on_macos(self):
-        path = self.write("core/nectarlink-cli/src/main.rs", '#[cfg(not(any(windows, target_os = "linux")))]\nfn a() {}\n')
+        path = self.write("core/cloudlink-cli/src/main.rs", '#[cfg(not(any(windows, target_os = "linux")))]\nfn a() {}\n')
         self.assertIn("macos-latest", pr(path, root=self.root)["core_os"])
 
     def test_arm64_code_in_core_runs_core_on_arm64(self):
-        path = self.write("core/nectarlink-core/src/simd.rs", '#[cfg(target_arch = "aarch64")]\nfn a() {}\n')
+        path = self.write("core/cloudlink-core/src/simd.rs", '#[cfg(target_arch = "aarch64")]\nfn a() {}\n')
         self.assertIn("ubuntu-24.04-arm", pr(path, root=self.root)["core_os"])
 
     def test_portable_core_code_stays_on_linux_and_windows(self):
-        path = self.write("core/nectarlink-core/src/files.rs", "fn a() {}\n")
+        path = self.write("core/cloudlink-core/src/files.rs", "fn a() {}\n")
         self.assertEqual(pr(path, root=self.root)["core_os"], ["ubuntu-latest", "windows-latest"])
 
     def test_a_deleted_file_counts_as_portable(self):
-        self.assertEqual(pr("core/nectarlink-core/src/gone.rs", root=self.root)["core_os"], ["ubuntu-latest", "windows-latest"])
+        self.assertEqual(pr("core/cloudlink-core/src/gone.rs", root=self.root)["core_os"], ["ubuntu-latest", "windows-latest"])
 
 
 class Outputs(unittest.TestCase):
@@ -225,7 +225,7 @@ class AgreesWithDocsOnly(unittest.TestCase):
     PATHS = [
         "README.md", "docs/guide/a.md", "docs/design/tokens.json", "docs/adr/0001.md", "docs/img/a.png",
         "LICENSES/MIT.txt", "LICENSE", ".github/ISSUE_TEMPLATE/bug_report.yml", ".github/dependabot.yml",
-        "desktop/app/README.md", "core/nectarlink-core/src/lib.rs", "CHANGELOG.md",
+        "desktop/app/README.md", "core/cloudlink-core/src/lib.rs", "CHANGELOG.md",
     ]
 
     def test_each_path(self):

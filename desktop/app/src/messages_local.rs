@@ -23,7 +23,7 @@ use std::{
     time::{Duration, Instant},
 };
 
-use nectarlink_core::DeviceId;
+use cloudlink_core::DeviceId;
 use serde::{Deserialize, Serialize};
 
 use crate::core_host;
@@ -194,7 +194,7 @@ impl Local {
         }
         if complete {
             let gone = |thread: &String| is_chat(thread) == chats && !ids.contains(thread.as_str());
-            let aged = now_ms.saturating_sub(nectarlink_core::CHAT_RETENTION_SECS.saturating_mul(1000));
+            let aged = now_ms.saturating_sub(cloudlink_core::CHAT_RETENTION_SECS.saturating_mul(1000));
             self.cleared.retain(|thread, at| !gone(thread) || (chats && *at >= aged));
             self.deleted_texts.retain(|thread, _| !gone(thread));
             self.blanked.retain(|thread, _| !gone(thread));

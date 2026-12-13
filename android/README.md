@@ -1,7 +1,7 @@
 # NectarLink for Android
 
 Kotlin + Jetpack Compose (Material 3) on top of the shared Rust core,
-called through UniFFI (`core/nectarlink-ffi`).
+called through UniFFI (`core/cloudlink-ffi`).
 
 ## Build
 
@@ -33,9 +33,9 @@ optimizations, symbols kept for UniFFI and stripped when packaging) and
 generates the Kotlin bindings from the built library. Both are generated
 sources; nothing generated is checked in except the theme tokens
 (`ui/theme/Tokens.kt`, from `cargo xtask tokens`). CI keeps a hash of the
-bindings in `core/nectarlink-ffi/kotlin-bindings.sha256` and fails when they
+bindings in `core/cloudlink-ffi/kotlin-bindings.sha256` and fails when they
 change; after changing the ffi on purpose, run
-`python core/nectarlink-ffi/check-bindings.py --update`.
+`python core/cloudlink-ffi/check-bindings.py --update`.
 
 ## Layout
 

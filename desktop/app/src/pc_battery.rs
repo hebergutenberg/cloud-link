@@ -6,7 +6,7 @@
 
 use std::time::Duration;
 
-use nectarlink_core::Battery;
+use cloudlink_core::Battery;
 
 /// How often the battery is read while a device is online.
 const EVERY: Duration = Duration::from_secs(60);
@@ -30,7 +30,7 @@ fn next_read(misses: u32) -> Duration {
 
 /// Reads the battery now and then while a device is online, for as long as
 /// `node` runs.
-pub fn spawn(node: nectarlink_core::Node) {
+pub fn spawn(node: cloudlink_core::Node) {
     crate::core_host::spawn(async move {
         let mut misses = 0;
         loop {

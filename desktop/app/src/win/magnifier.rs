@@ -12,7 +12,7 @@ use std::{
     time::{Duration, Instant},
 };
 
-use nectarlink_core::MagnifyAction;
+use cloudlink_core::MagnifyAction;
 use windows::Win32::{
     Foundation::POINT,
     UI::{

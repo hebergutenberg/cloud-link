@@ -15,7 +15,7 @@ use std::{
     time::{Duration, Instant},
 };
 
-use nectarlink_core::{
+use cloudlink_core::{
     DeviceId, Direction, Error, FeatureState, LinkState, NodeEvent, Photo, PhotoAlbum, PhotoItem, PhotoThumb,
     Transfer, TransferState,
 };
@@ -371,7 +371,7 @@ fn deliver(transfer_id: &str, device: DeviceId, intent: Intent, ended: &Ended) {
     if ended.files().is_none()
         && let Intent::Attach { token } = intent
     {
-        crate::phone_picker::failed(token, &nectarlink_core::Error::Internal(String::new()));
+        crate::phone_picker::failed(token, &cloudlink_core::Error::Internal(String::new()));
         return;
     }
     let saved = ended.files().unwrap_or_default();
@@ -386,7 +386,7 @@ fn deliver(transfer_id: &str, device: DeviceId, intent: Intent, ended: &Ended) {
     }
     let Some(first) = saved.first() else {
         if let Intent::Attach { token } = intent {
-            crate::phone_picker::failed(token, &nectarlink_core::Error::NotFound);
+            crate::phone_picker::failed(token, &cloudlink_core::Error::NotFound);
         } else if let Intent::DragOut { token } = intent {
             crate::mirror_drag::photo_failed(token);
         }
@@ -555,7 +555,7 @@ fn complete_gallery_batch(
         let size: u64 = final_paths.iter().filter_map(|p| std::fs::metadata(p).ok().map(|m| m.len())).sum();
         node.update_timeline_by_ref(
             transfer_id,
-            nectarlink_core::TimelineKind::Photo,
+            cloudlink_core::TimelineKind::Photo,
             &title,
             &dest_label,
             &target,
@@ -1986,11 +1986,11 @@ pub fn open_latest_photo(device: DeviceId) {
 
     // Check if the timeline already has a local saved photo for this phone while we also query the phone.
     let timeline_fallback = node
-        .timeline_page(&nectarlink_core::TimelineQuery {
-            kind: Some(nectarlink_core::TimelineKind::Photo),
+        .timeline_page(&cloudlink_core::TimelineQuery {
+            kind: Some(cloudlink_core::TimelineKind::Photo),
             device: Some(device),
             limit: 10,
-            ..nectarlink_core::TimelineQuery::default()
+            ..cloudlink_core::TimelineQuery::default()
         })
         .map(|p| p.entries)
         .unwrap_or_default()
@@ -2004,7 +2004,7 @@ pub fn open_latest_photo(device: DeviceId) {
     let online = core_host::host().hub.read(|s| {
         s.devices
             .iter()
-            .any(|d| d.id == device && matches!(d.link, nectarlink_core::LinkState::Online { .. }))
+            .any(|d| d.id == device && matches!(d.link, cloudlink_core::LinkState::Online { .. }))
     });
     if !online {
         if let Some(path) = timeline_fallback {
@@ -2078,7 +2078,7 @@ struct ClipboardTransfer {
 impl ClipboardTransfer {
     fn next_batch(&self) -> &[String] {
         let remaining = &self.ids[self.downloaded.len()..];
-        let limit = nectarlink_protocol::messages::photos::MAX_GET_ITEMS;
+        let limit = cloudlink_protocol::messages::photos::MAX_GET_ITEMS;
         &remaining[..remaining.len().min(limit)]
     }
 }
@@ -2090,7 +2090,7 @@ pub fn copy_items(ids: Vec<String>) {
         || ids.len() > GALLERY_SELECTION_LIMIT
         || !ids
             .iter()
-            .all(|id| nectarlink_protocol::messages::is_valid_photo_id(id) && unique.insert(id.as_str()))
+            .all(|id| cloudlink_protocol::messages::is_valid_photo_id(id) && unique.insert(id.as_str()))
     {
         return;
     }
@@ -2259,7 +2259,7 @@ pub fn delete_items(ids: Vec<String>) {
     let Some(device) = gallery_state(|s| s.device) else { return };
     let Some(node) = core_host::node() else { return };
     // A phone from Google Play asks before anything goes (photos.delete.ask).
-    let asks = node.peer_offers(device, nectarlink_protocol::messages::photos::DELETE_ASKS);
+    let asks = node.peer_offers(device, cloudlink_protocol::messages::photos::DELETE_ASKS);
     core_host::spawn(async move {
         match node.photos_delete(device, ids.clone()).await {
             Ok(count) if count as usize >= asked => {
@@ -2301,7 +2301,7 @@ pub fn move_items(ids: Vec<String>, phone: DeviceId) -> bool {
     let Some(node) = core_host::node() else { return false };
     // A phone from Google Play asks before it moves them to the trash (photos.delete.ask):
     // the copies are saved first, then the phone asks.
-    let asks = node.peer_offers(phone, nectarlink_protocol::messages::photos::DELETE_ASKS);
+    let asks = node.peer_offers(phone, cloudlink_protocol::messages::photos::DELETE_ASKS);
     if node.peer_offers(phone, "photos.trash-check") {
         if !node.peer_offers(phone, "photos.trash") && !asks {
             show_message(tr!(
@@ -2333,7 +2333,7 @@ struct GalleryDownload {
 
 impl GalleryDownload {
     fn next_batch(&self) -> &[String] {
-        let limit = nectarlink_protocol::messages::photos::MAX_GET_ITEMS;
+        let limit = cloudlink_protocol::messages::photos::MAX_GET_ITEMS;
         &self.ids[self.processed..(self.processed + limit).min(self.ids.len())]
     }
 
@@ -2342,7 +2342,7 @@ impl GalleryDownload {
     }
 
     fn progress(&self, transfer: &str) -> Value {
-        let limit = nectarlink_protocol::messages::photos::MAX_GET_ITEMS;
+        let limit = cloudlink_protocol::messages::photos::MAX_GET_ITEMS;
         let folder = self.destination_folder();
         json!({
             "device": self.phone.to_string(),
@@ -2359,7 +2359,7 @@ impl GalleryDownload {
     }
 
     fn finished(&self, stopped: bool, status_text: Option<&str>) -> Value {
-        let limit = nectarlink_protocol::messages::photos::MAX_GET_ITEMS;
+        let limit = cloudlink_protocol::messages::photos::MAX_GET_ITEMS;
         let folder = self.destination_folder();
         let batches = self.ids.len().div_ceil(limit);
         let can_show_files = self.completed > 0 || !self.saved_paths.is_empty();
@@ -2390,7 +2390,7 @@ fn download_items(ids: Vec<String>, folder: Option<PathBuf>, move_from: Option<D
     if ids.is_empty()
         || !ids
             .iter()
-            .all(|id| nectarlink_protocol::messages::is_valid_photo_id(id) && unique.insert(id.as_str()))
+            .all(|id| cloudlink_protocol::messages::is_valid_photo_id(id) && unique.insert(id.as_str()))
     {
         return false;
     }
@@ -2501,7 +2501,7 @@ fn trash_after_save(job: GalleryDownload, folder: String) {
         let ids = job.ids.clone();
         let asked = ids.len();
         let asks = core_host::node()
-            .is_some_and(|node| node.peer_offers(phone, nectarlink_protocol::messages::photos::DELETE_ASKS));
+            .is_some_and(|node| node.peer_offers(phone, cloudlink_protocol::messages::photos::DELETE_ASKS));
         let result = match core_host::node() {
             Some(node) => node.photos_delete(phone, ids.clone()).await,
             None => Err(Error::Offline),
@@ -2565,7 +2565,7 @@ fn finish_clipboard_copy(phone: DeviceId, message: String) {
 /// the phone first unless they're all here already.
 pub fn share_items(ids: Vec<String>) {
     let ids: Vec<String> = ids.into_iter().filter(|id| !id.is_empty()).collect();
-    let limit = nectarlink_protocol::messages::photos::MAX_GET_ITEMS;
+    let limit = cloudlink_protocol::messages::photos::MAX_GET_ITEMS;
     if ids.len() > limit {
         show_message(tr!("Photos", "Select at most %1 items to share at once.", limit));
         return;
@@ -2588,7 +2588,7 @@ pub fn share_items(ids: Vec<String>) {
     });
     gallery_changed();
     if let Some(files) = cached {
-        let spawned = nectarlink_core::threads::spawn("photos-share", move || {
+        let spawned = cloudlink_core::threads::spawn("photos-share", move || {
             share_ready(stage_for_share(&share_dir(), files, true));
         });
         if spawned.is_none() {

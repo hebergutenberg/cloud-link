@@ -6,7 +6,7 @@
 use crate::i18n::tr;
 use std::path::{Path, PathBuf};
 
-use nectarlink_core::{DeviceId, Direction, Error, NodeEvent, Transfer, TransferState};
+use cloudlink_core::{DeviceId, Direction, Error, NodeEvent, Transfer, TransferState};
 
 use crate::{
     bridge::app::{describe, show_message},
@@ -68,7 +68,7 @@ enum Arrival {
 fn send_with_mode(device: DeviceId, paths: Vec<PathBuf>, arrival: Arrival, sent: Option<String>) {
     let Some(node) = core_host::node() else { return };
     core_host::spawn(async move {
-        let files = match tokio::task::spawn_blocking(move || nectarlink_core::outgoing_paths(&paths)).await {
+        let files = match tokio::task::spawn_blocking(move || cloudlink_core::outgoing_paths(&paths)).await {
             Ok(Ok(files)) if !files.is_empty() => files,
             Ok(Ok(_)) => return show_message(tr!("Transfers", "There's nothing to send in there.")),
             Ok(Err(Error::TooLarge)) => {
@@ -176,7 +176,7 @@ fn picker_problem(outcome: &str) -> Option<String> {
 
 /// Serializes the current `send_queue` into `(json, waiting_count, has_failed_or_expired)`.
 pub fn send_queue_snapshot() -> (String, i32, bool) {
-    use nectarlink_core::{QueueKind, QueueStatus};
+    use cloudlink_core::{QueueKind, QueueStatus};
 
     core_host::host().hub.read(|s| {
         let mut waiting_count: i32 = 0;
@@ -261,13 +261,13 @@ pub fn send_queue_snapshot() -> (String, i32, bool) {
 /// Whether a queued item is held only because the device is reached over
 /// Bluetooth, which carries light messages (clipboard text, links, tasks)
 /// but no files, pictures or camera: those wait for Wi-Fi or a cable.
-fn waits_on_bluetooth(kind: nectarlink_core::QueueKind, link: &nectarlink_core::LinkState) -> bool {
-    use nectarlink_core::QueueKind;
+fn waits_on_bluetooth(kind: cloudlink_core::QueueKind, link: &cloudlink_core::LinkState) -> bool {
+    use cloudlink_core::QueueKind;
     let heavy = !matches!(kind, QueueKind::Clipboard | QueueKind::Link | QueueKind::TaskNotify);
     heavy
         && matches!(
             link,
-            nectarlink_core::LinkState::Online { path: nectarlink_core::ConnectionPath::Bluetooth, .. }
+            cloudlink_core::LinkState::Online { path: cloudlink_core::ConnectionPath::Bluetooth, .. }
         )
 }
 
@@ -454,7 +454,7 @@ pub fn on_event(event: &NodeEvent) {
         && crate::settings::open_shared_files()
         && saved.len() == 1
         && first.is_file()
-        && first.file_name().and_then(|n| n.to_str()).is_some_and(nectarlink_core::is_safe_handoff_document);
+        && first.file_name().and_then(|n| n.to_str()).is_some_and(cloudlink_core::is_safe_handoff_document);
     if auto_open {
         open(first);
     }
@@ -516,7 +516,7 @@ mod tests {
 
     #[test]
     fn only_heavy_items_over_bluetooth_wait_for_wifi_or_a_cable() {
-        use nectarlink_core::{ConnectionPath, LinkState, QueueKind};
+        use cloudlink_core::{ConnectionPath, LinkState, QueueKind};
         let on = |path| LinkState::Online { path, rtt_ms: 40 };
         let bt = on(ConnectionPath::Bluetooth);
         for kind in [QueueKind::ClipboardImage, QueueKind::Files, QueueKind::Folder, QueueKind::CameraRequest]

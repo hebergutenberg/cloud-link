@@ -40,7 +40,7 @@ use std::sync::{
     mpsc,
 };
 
-use nectarlink_core::{DeviceId, MirrorInput, PointerEdge, PointerMove, PointerScreen};
+use cloudlink_core::{DeviceId, MirrorInput, PointerEdge, PointerMove, PointerScreen};
 use windows::Win32::{
     Foundation::{COLORREF, HWND, LPARAM, LRESULT, POINT, RECT, WPARAM},
     Graphics::Gdi::{GetMonitorInfoW, MONITOR_DEFAULTTONEAREST, MONITORINFO, MonitorFromPoint},
@@ -164,7 +164,7 @@ pub(super) fn phone_drop_target() -> Option<(DeviceId, Side)> {
     if ON_PHONE.load(Ordering::Acquire) || pc_has_the_mouse().is_some() {
         return None;
     }
-    use nectarlink_core::{DeviceKind, LinkState};
+    use cloudlink_core::{DeviceKind, LinkState};
     crate::core_host::try_host()?
         .hub
         .read(|s| {
@@ -238,8 +238,8 @@ fn start_hooks() -> Option<u32> {
 }
 
 /// Core events: the phone going away gives the mouse back.
-pub fn on_event(event: &nectarlink_core::NodeEvent) {
-    use nectarlink_core::{LinkState, NodeEvent};
+pub fn on_event(event: &cloudlink_core::NodeEvent) {
+    use cloudlink_core::{LinkState, NodeEvent};
     if let NodeEvent::LinkChanged { device, link } = event
         && !matches!(link, LinkState::Online { .. })
         && lock(&TARGET).is_some_and(|(d, _)| d == *device)
@@ -611,7 +611,7 @@ enum Out {
     Move(PointerMove),
     Input(MirrorInput),
     /// A key or text for another PC (D432).
-    Remote(nectarlink_core::RemoteInput),
+    Remote(cloudlink_core::RemoteInput),
     Leave,
 }
 
@@ -657,7 +657,7 @@ fn sender(device: DeviceId, handoff: u32) -> tokio::sync::mpsc::UnboundedSender<
                     }
                     node.pointer_move(device, moved).await
                 }
-                Out::Input(input) => node.mirror_input(device, nectarlink_core::MIRROR_SCREEN, input).await,
+                Out::Input(input) => node.mirror_input(device, cloudlink_core::MIRROR_SCREEN, input).await,
                 Out::Remote(input) => node.remote_input(device, input).await,
                 Out::Leave => {
                     let _ = node.pointer_leave(device).await;
@@ -784,7 +784,7 @@ impl Drop for GiveBackOnPanic {
 
 /// Whether `device` is a PC (a desktop or laptop) rather than a phone.
 fn is_pc(device: DeviceId) -> bool {
-    use nectarlink_core::DeviceKind;
+    use cloudlink_core::DeviceKind;
     crate::core_host::host().hub.read(|s| {
         s.devices
             .iter()
@@ -934,7 +934,7 @@ impl Flow {
                                 Ok(at) => Answer::At(at),
                                 // "The phone's pointer isn't showing": Android
                                 // 13 and older can't say where it is.
-                                Err(nectarlink_core::Error::NotFound) => Answer::CantSay,
+                                Err(cloudlink_core::Error::NotFound) => Answer::CantSay,
                                 Err(e) => {
                                     tracing::info!(error = %e, "the phone didn't say where its pointer is");
                                     Answer::Failed
@@ -982,12 +982,12 @@ impl Flow {
             (State::OnPhone { out, .. }, Event::BackButton) => {
                 let back = if self.to_pc {
                     // Back in a browser or Explorer.
-                    Out::Remote(nectarlink_core::RemoteInput::Key {
-                        key: nectarlink_core::remote_keys::LEFT.into(),
-                        mods: vec![nectarlink_core::KeyMod::Alt],
+                    Out::Remote(cloudlink_core::RemoteInput::Key {
+                        key: cloudlink_core::remote_keys::LEFT.into(),
+                        mods: vec![cloudlink_core::KeyMod::Alt],
                     })
                 } else {
-                    Out::Input(MirrorInput::Key { key: nectarlink_core::mirror_keys::BACK.into() })
+                    Out::Input(MirrorInput::Key { key: cloudlink_core::mirror_keys::BACK.into() })
                 };
                 let _ = out.send(back);
             }
@@ -1017,7 +1017,7 @@ impl Flow {
             KeyAction::NewLine => Some(MirrorInput::Text { text: "\n".into() }),
             KeyAction::Paste => match super::clipboard::read_for_paste() {
                 super::clipboard::Clip::Text { text, .. }
-                    if !text.is_empty() && text.len() <= nectarlink_core::MIRROR_MAX_TEXT_BYTES =>
+                    if !text.is_empty() && text.len() <= cloudlink_core::MIRROR_MAX_TEXT_BYTES =>
                 {
                     Some(MirrorInput::Text { text })
                 }
@@ -1039,13 +1039,13 @@ impl Flow {
 
     /// A key while the mouse is on another PC (D432).
     fn pc_key(&mut self, code: u16, scan: u16, down: bool, win_alone: bool) {
-        use nectarlink_core::RemoteInput;
+        use cloudlink_core::RemoteInput;
         let State::OnPhone { out, .. } = &self.state else { return };
         if !down {
             // Win pressed and let go on its own: Start over there.
             if (code == vk::LWIN || code == vk::RWIN) && win_alone {
                 let _ = out.send(Out::Remote(RemoteInput::Key {
-                    key: nectarlink_core::remote_keys::WIN.into(),
+                    key: cloudlink_core::remote_keys::WIN.into(),
                     mods: Vec::new(),
                 }));
             }

@@ -5,7 +5,7 @@ This guide summarizes the repository conventions, module header requirements, pr
 ## License
 
 NectarLink uses three licenses across the repository (see [`LICENSE`](../../LICENSE)):
-- **Core libraries** (`core/nectarlink-protocol`, `core/nectarlink-core`, `core/nectarlink-ffi`): [`MPL-2.0`](../../LICENSES/MPL-2.0.txt)
+- **Core libraries** (`core/cloudlink-protocol`, `core/cloudlink-core`, `core/cloudlink-ffi`): [`MPL-2.0`](../../LICENSES/MPL-2.0.txt)
 - **Applications and CLI** (`desktop/app`, `desktop/vcam`, `android`, `cli`): [`GPL-3.0-or-later`](../../LICENSES/GPL-3.0-or-later.txt) with an [`app-store exception`](../../LICENSES/APP-STORE-EXCEPTION.md)
 - **Protocol specification and documentation** (`docs/`): [`CC BY 4.0`](../../LICENSES/CC-BY-4.0.txt)
 
@@ -35,10 +35,10 @@ or for application and CLI files:
 - **Formatting**: Format all Rust code with `cargo fmt --all`. Configuration lives in [`rustfmt.toml`](../../rustfmt.toml).
 - **Lints**: Workspace-wide lints are configured in the root [`Cargo.toml`](../../Cargo.toml) (`unsafe_op_in_unsafe_fn = "warn"`, `dbg_macro = "warn"`, `todo = "warn"`). All code must pass `cargo clippy --workspace --all-targets -- -D warnings` with zero warnings.
 - **Error Handling**:
-  - Use typed `thiserror` enums (`CoreError`, `FrameError`, `PairError`) across `nectarlink-protocol` and `nectarlink-core` public APIs.
+  - Use typed `thiserror` enums (`CoreError`, `FrameError`, `PairError`) across `cloudlink-protocol` and `cloudlink-core` public APIs.
   - Never unwrap fallible network, CBOR, file I/O, or SQLite operations on untrusted peer inputs.
 - **`unsafe` Blocks**:
-  - Avoid `unsafe` in `nectarlink-protocol` and `nectarlink-core`.
+  - Avoid `unsafe` in `cloudlink-protocol` and `cloudlink-core`.
   - Where Win32/COM/FFI calls require `unsafe` (such as `DpapiKeyProtector`, `desktop/vcam` COM interfaces, or `desktop/app` Win32/WASAPI/DXGI interop), keep the `unsafe` block minimal and document the pointer/lifetime invariants.
 
 ### Kotlin (Android)
@@ -57,23 +57,23 @@ or for application and CLI files:
 When introducing a new cross-device capability or extending an existing wire message:
 
 1. **Specification First (`docs/protocol/`)**: Document the capability ID, stream framing, CBOR message schemas, and error handling in [`docs/protocol/`](../protocol/v0.md) and register the capability in [`docs/protocol/capabilities.md`](../protocol/capabilities.md).
-2. **Protocol Constants & Types (`core/nectarlink-protocol`)**:
+2. **Protocol Constants & Types (`core/cloudlink-protocol`)**:
    - Add the capability's name next to its message types in `src/messages.rs`, and list it in [`docs/protocol/capabilities.md`](../protocol/capabilities.md).
    - Define the serde-serializable structs in `src/messages.rs` using `#[serde(default)]` / `#[serde(skip_serializing_if = "Option::is_none")]` so wire changes remain backward-compatible.
-3. **Authorization Mapping (`core/nectarlink-core/src/features.rs`)**:
+3. **Authorization Mapping (`core/cloudlink-core/src/features.rs`)**:
    - Gate it on an existing or new toggle in `DEVICE_TOGGLES` (`Shared::toggle_on` in the handler), and add it to the matrix in `compute`.
    - Decide whether the feature is default-on or high-sensitivity opt-in (`default_enabled: false`), and whether it must be restricted over `ConnectionPath::Relay` (**Connect over mobile data** / `away_mode`).
-4. **Core & FFI Plumbing (`core/nectarlink-core`, `core/nectarlink-ffi`)**:
-   - Implement the handler in `nectarlink-core` and enforce `self.capabilities.is_allowed(&peer, cap::...)` on both inbound and outbound paths.
-   - If Android needs the API, expose it in `core/nectarlink-ffi/src/lib.rs` and run `android\gradlew.bat generateUniffiBindings` (or `cargo run -p nectarlink-ffi --bin uniffi-bindgen`).
-5. **Two-Device Integration Test (`core/nectarlink-core/tests/two_devices.rs`)**:
+4. **Core & FFI Plumbing (`core/cloudlink-core`, `core/cloudlink-ffi`)**:
+   - Implement the handler in `cloudlink-core` and enforce `self.capabilities.is_allowed(&peer, cap::...)` on both inbound and outbound paths.
+   - If Android needs the API, expose it in `core/cloudlink-ffi/src/lib.rs` and run `android\gradlew.bat generateUniffiBindings` (or `cargo run -p cloudlink-ffi --bin uniffi-bindgen`).
+5. **Two-Device Integration Test (`core/cloudlink-core/tests/two_devices.rs`)**:
    - Add an end-to-end test spinning up two in-process `Node` instances over QUIC to verify capability negotiation, happy-path execution, and toggle denial behavior.
 
-## Database Migrations (`core/nectarlink-core/src/store.rs`)
+## Database Migrations (`core/cloudlink-core/src/store.rs`)
 
 If a change alters the SQLite schema:
 
-1. Increment `SCHEMA_VERSION` in `core/nectarlink-core/src/store.rs`.
+1. Increment `SCHEMA_VERSION` in `core/cloudlink-core/src/store.rs`.
 2. Add an idempotent migration step in `Store::migrate` (using `ALTER TABLE` or `CREATE TABLE IF NOT EXISTS`) so existing user databases upgrade without data loss.
 3. Add a unit test in `store.rs` verifying both fresh database creation and migration from the previous version.
 

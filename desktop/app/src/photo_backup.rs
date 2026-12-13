@@ -26,7 +26,7 @@ use std::{
     time::{Duration, Instant, SystemTime, UNIX_EPOCH},
 };
 
-use nectarlink_core::{
+use cloudlink_core::{
     ConnectionPath, DeviceId, Error, LinkState, NodeEvent, PhotoItem, Transfer, TransferState,
 };
 use serde::{Deserialize, Serialize};
@@ -383,11 +383,11 @@ pub fn claims(t: &Transfer) -> bool {
     let s = state();
     s.filing.contains(&t.id)
         || s.devices.get(&t.device).is_some_and(|b| b.pending.contains_key(&t.id))
-        || (s.asking.contains(&t.device) && t.direction == nectarlink_core::Direction::Incoming)
+        || (s.asking.contains(&t.device) && t.direction == cloudlink_core::Direction::Incoming)
 }
 
 fn on_transfer(t: &Transfer) {
-    if t.direction != nectarlink_core::Direction::Incoming {
+    if t.direction != cloudlink_core::Direction::Incoming {
         return;
     }
     let finished =
@@ -690,7 +690,7 @@ pub fn start() {
 }
 
 /// One pass for one phone: find what's new, then copy it, one item at a time.
-async fn run(node: &nectarlink_core::Node, device: DeviceId) {
+async fn run(node: &cloudlink_core::Node, device: DeviceId) {
     let online = core_host::host()
         .hub
         .read(|s| s.devices.iter().any(|d| d.id == device && matches!(d.link, LinkState::Online { .. })));
@@ -799,7 +799,7 @@ fn forget_retry(device: DeviceId, id: &str) {
 
 /// Asks for one item and waits until it's filed, or stops making progress.
 async fn copy_one(
-    node: &nectarlink_core::Node,
+    node: &cloudlink_core::Node,
     device: DeviceId,
     item: &PhotoItem,
 ) -> Result<Outcome, Error> {

@@ -17,8 +17,8 @@ use std::{
     time::{Duration, Instant},
 };
 
-use nectarlink_core::PenSample;
-use nectarlink_protocol::pen::{LOST_AFTER, PenPlayout};
+use cloudlink_core::PenSample;
+use cloudlink_protocol::pen::{LOST_AFTER, PenPlayout};
 
 use crate::platform::pen::{PlatformAlarm, PlatformTablet};
 
@@ -421,7 +421,7 @@ fn play() {
 
 #[cfg(test)]
 mod tests {
-    use nectarlink_core::{PenContact, PenTool};
+    use cloudlink_core::{PenContact, PenTool};
 
     use super::*;
 

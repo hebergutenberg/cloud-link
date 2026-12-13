@@ -80,7 +80,7 @@ The phone opens a bidirectional stream to the PC and writes the stream header:
 { t: "stream", svc: "webcam", op: "video", v: 1 }
 ```
 
-Followed by a sequence of framed video packets (`core/nectarlink-protocol/src/video.rs`):
+Followed by a sequence of framed video packets (`core/cloudlink-protocol/src/video.rs`):
 
 ```
 [length: u32 big-endian][kind: u8][timestamp_us: u64 big-endian][payload: length bytes]

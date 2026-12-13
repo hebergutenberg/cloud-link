@@ -131,7 +131,7 @@ Once, as the repository owner:
    applies the ones not applied yet. Changing `COUNT_KEY` later starts the
    distinct-install figures over for 30 days.
 4. Put the Worker's address in `REPORT_SERVICE` in
-   `core/nectarlink-core/src/diag/send.rs`.
+   `core/cloudlink-core/src/diag/send.rs`.
 
 ## Testing
 

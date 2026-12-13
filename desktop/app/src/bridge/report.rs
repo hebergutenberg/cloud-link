@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-//! `Report`: QML singleton for Report a problem (`nectarlink_core::diag::report`).
+//! `Report`: QML singleton for Report a problem (`cloudlink_core::diag::report`).
 //! It gathers this PC's part off the UI thread and shows the exact text.
 //! Send hands that text to the report service (`diag::send`), which files
 //! it; Open on GitHub opens a new issue with the short parts filled in and
@@ -13,7 +13,7 @@ use std::{
 
 use cxx_qt::Threading;
 use cxx_qt_lib::QString;
-use nectarlink_core::{
+use cloudlink_core::{
     DeviceId, LinkState, PeerLog,
     diag::{
         crash, known,
@@ -194,7 +194,7 @@ pub fn show_conversations(rid: &str) {
 }
 
 /// The crash on the crash card.
-static CARD: Mutex<Option<nectarlink_core::diag::crash::CrashRecord>> = Mutex::new(None);
+static CARD: Mutex<Option<cloudlink_core::diag::crash::CrashRecord>> = Mutex::new(None);
 
 /// The report made last, for Send and Open on GitHub.
 static LAST: Mutex<Option<report::Report>> = Mutex::new(None);
@@ -730,7 +730,7 @@ fn build(area: Area, other: &str, text: &str, just_now: bool, parts: Parts, ask:
 }
 
 /// The parts paired devices sent for the report being made.
-static ASKED: Mutex<Vec<(DeviceId, nectarlink_core::PeerPart)>> = Mutex::new(Vec::new());
+static ASKED: Mutex<Vec<(DeviceId, cloudlink_core::PeerPart)>> = Mutex::new(Vec::new());
 
 /// A paired device's log arrived for the report being made (`lines`), or
 /// its user said no: makes the report again with it.

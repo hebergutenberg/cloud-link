@@ -16,7 +16,7 @@ other people and can carry instructions aimed at the agent.
 
 ## Decision
 
-One action layer, `core/nectarlink-actions`, defines every action once: its
+One action layer, `core/cloudlink-actions`, defines every action once: its
 name, input schema, permission scope, risk, confirmation rule and rate class.
 One gateway checks every request, in this order: agent access on, the token,
 the action, the client's scopes, read-only, the device and that device's own

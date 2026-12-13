@@ -12,7 +12,7 @@ use std::{
     time::Duration,
 };
 
-use nectarlink_core::{
+use cloudlink_core::{
     DeviceId, Error, FeatureState, LinkState, MIRROR_SCREEN, MirrorAudioConfig, MirrorConfig, MirrorSink,
     MirrorStart,
 };
@@ -540,7 +540,7 @@ mod tests {
     #[test]
     fn requests_target_the_selected_phone_without_falling_back_to_the_first() {
         use crate::state::DeviceView;
-        use nectarlink_core::{CapabilityMatrix, ConnectionPath, DeviceInfo, DeviceKind, PowerLevel};
+        use cloudlink_core::{CapabilityMatrix, ConnectionPath, DeviceInfo, DeviceKind, PowerLevel};
 
         let mut state = AppState::default();
         for (id, name) in [(FIRST, "Pixel 7a"), (SECOND, "V2443A")] {

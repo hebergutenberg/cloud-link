@@ -43,7 +43,7 @@ pub enum Request {
     TaskNotify {
         #[serde(default)]
         device: Option<String>,
-        task: nectarlink_core::TaskNotify,
+        task: cloudlink_core::TaskNotify,
     },
     /// Show the dialer with a number from a Windows telephone link.
     OpenDialer { number: String },
@@ -82,7 +82,7 @@ pub struct TextLink {
 /// starts a text to someone it didn't clearly name.
 #[cfg_attr(not(target_os = "linux"), allow(dead_code))]
 pub fn text_link(uri: &str) -> Option<TextLink> {
-    use nectarlink_protocol::messages::sms::{MAX_RECIPIENTS, MAX_SEND_BYTES};
+    use cloudlink_protocol::messages::sms::{MAX_RECIPIENTS, MAX_SEND_BYTES};
 
     let (scheme, rest) = uri.split_once(':')?;
     let smsto = scheme.eq_ignore_ascii_case("smsto");
@@ -275,7 +275,7 @@ mod tests {
 
     #[test]
     fn unclear_text_links_are_ignored() {
-        use nectarlink_protocol::messages::sms::{MAX_RECIPIENTS, MAX_SEND_BYTES};
+        use cloudlink_protocol::messages::sms::{MAX_RECIPIENTS, MAX_SEND_BYTES};
 
         let many = |n: usize| (0..n).map(|i| format!("55501{i:02}")).collect::<Vec<_>>().join(",");
         assert_eq!(
@@ -323,7 +323,7 @@ mod tests {
         assert!(drain(data.path()).is_empty(), "nothing queued yet");
         let task = Request::TaskNotify {
             device: Some("Pixel".into()),
-            task: nectarlink_core::TaskNotify {
+            task: cloudlink_core::TaskNotify {
                 id: "t1".into(),
                 title: "cargo test".into(),
                 active: true,

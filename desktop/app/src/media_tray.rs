@@ -19,7 +19,7 @@
 //! (`tray_clicks::Actions::media`), so a double-click never plays and pauses
 //! again at once.
 
-use nectarlink_core::{DeviceId, MediaAction};
+use cloudlink_core::{DeviceId, MediaAction};
 
 use crate::{i18n::tr, settings::TrayClickAction, state::PlayerView};
 
@@ -426,7 +426,7 @@ mod tests {
     fn player(device: DeviceId, playing: bool, actions: &[&str]) -> PlayerView {
         PlayerView {
             device,
-            player: nectarlink_core::MediaPlayer {
+            player: cloudlink_core::MediaPlayer {
                 id: "com.spotify.music".into(),
                 app: "Spotify".into(),
                 title: Some("Clair de lune".into()),

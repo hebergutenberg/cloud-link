@@ -13,7 +13,7 @@ This document covers the pinned toolchain versions, environment variables, build
 | **JDK** | JDK `17` or newer (`21` supported) | `JAVA_HOME` |
 | **Android SDK** | Platform `37.1` (`compileSdk = 37.1`, `targetSdk = 37`, `minSdk = 26` / Android 8.0) | `%LOCALAPPDATA%\Android\Sdk` |
 | **Android NDK** | `30.0.16248370` (or side-by-side NDK configured in `android/app/build.gradle.kts`) | `%LOCALAPPDATA%\Android\Sdk\ndk` |
-| **`cargo-ndk`** | `>= 3.5` | Used by Gradle (`buildRustAndroid`) to cross-compile `libnectarlink_ffi.so` |
+| **`cargo-ndk`** | `>= 3.5` | Used by Gradle (`buildRustAndroid`) to cross-compile `libcloudlink_ffi.so` |
 | **NSIS** | NSIS `3.x` (`makensis.exe`) | Used by `scripts/package.ps1` (`desktop/installer/nectarlink.nsi`) to build the Windows setup installer |
 
 ## Environment Variables
@@ -37,22 +37,22 @@ Note: [`scripts/check.ps1`](../../scripts/check.ps1) and [`scripts/package.ps1`]
 
 ### 1. Core Rust Crates and Headless CLI
 
-The core crates (`nectarlink-protocol`, `nectarlink-core`, `nectarlink-ffi`, `nectarlink-cli`) do not depend on Qt and can be built on any machine with the Rust toolchain:
+The core crates (`cloudlink-protocol`, `cloudlink-core`, `cloudlink-ffi`, `cloudlink-cli`) do not depend on Qt and can be built on any machine with the Rust toolchain:
 
 ```powershell
-cargo build -p nectarlink-protocol -p nectarlink-core -p nectarlink-ffi -p nectarlink-cli
+cargo build -p cloudlink-protocol -p cloudlink-core -p cloudlink-ffi -p cloudlink-cli
 ```
 
-To run the headless CLI (`core/nectarlink-cli/`):
+To run the headless CLI (`core/cloudlink-cli/`):
 
 ```powershell
-cargo run -p nectarlink-cli -- --help
+cargo run -p cloudlink-cli -- --help
 ```
 
 On 64-bit ARM Linux, the CLI can be built natively with:
 
 ```sh
-cargo build --locked --release -p nectarlink-cli
+cargo build --locked --release -p cloudlink-cli
 ```
 
 The release archive is built on Ubuntu 24.04 ARM and needs glibc 2.39 or newer.
@@ -61,18 +61,18 @@ The release archive is built on Ubuntu 24.04 ARM and needs glibc 2.39 or newer.
 
 ```powershell
 # Debug build
-cargo build -p nectarlink-desktop
+cargo build -p cloudlink-desktop
 
 # Release build (LTO = thin, codegen-units = 1, opt-level = 3)
-cargo build --release -p nectarlink-desktop
+cargo build --release -p cloudlink-desktop
 ```
 
 The compiled executable is placed at `target/release/nectarlink-desktop.exe`.
 
-### 3. Windows Virtual Camera DLL (`nectarlink-vcam`)
+### 3. Windows Virtual Camera DLL (`cloudlink-vcam`)
 
 ```powershell
-cargo build --release -p nectarlink-vcam
+cargo build --release -p cloudlink-vcam
 ```
 
 Produces `target/release/nectarlink_vcam.dll`. The desktop app registers its COM classes and the Frame Server source on Windows 11 or the DirectShow capture filter on Windows 10. Build the desktop app (section 2), then run in an elevated PowerShell prompt:
@@ -172,25 +172,25 @@ powershell -ExecutionPolicy Bypass -File scripts\check.ps1 -Android -Arm64
 
 ```powershell
 # Protocol framing, pairing SAS/QR proofs, and video packetization tests
-cargo test -p nectarlink-protocol
+cargo test -p cloudlink-protocol
 
 # Core unit tests (SQLite store v7, send_queue FIFO/TTL/replacement, ADB/USB tunnel, OKLab palette, clipboard vault)
-cargo test -p nectarlink-core --lib
+cargo test -p cloudlink-core --lib
 
 # End-to-end two-device QUIC integration tests (pairing, capabilities, transfers, pause/resume)
-cargo test -p nectarlink-core --test two_devices
+cargo test -p cloudlink-core --test two_devices
 
 # Scale benchmarks, opt-in (4 GiB transfer, 10,000 notifications, 5,000 timeline entries, encrypted clipboard history)
-cargo test -p nectarlink-core --release --features perf-tests --test scale_tests -- --ignored
+cargo test -p cloudlink-core --release --features perf-tests --test scale_tests -- --ignored
 
 # The weekly workflow (.github/workflows/weekly.yml) runs these, the transfer
 # benchmarks and the real relay tests on GitHub every Monday, or by hand
 
 # UniFFI binding round-trip tests
-cargo test -p nectarlink-ffi
+cargo test -p cloudlink-ffi
 
 # Desktop notification store, localhost HTTP API auth/CORS guards, and vcam shared memory tests
-cargo test -p nectarlink-desktop -p nectarlink-vcam
+cargo test -p cloudlink-desktop -p cloudlink-vcam
 ```
 
 ### Frame Times

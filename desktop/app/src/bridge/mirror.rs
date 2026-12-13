@@ -7,7 +7,7 @@ use std::pin::Pin;
 
 use cxx_qt::Threading;
 use cxx_qt_lib::{QString, QStringList};
-use nectarlink_core::{
+use cloudlink_core::{
     AppManageError, Error, FeatureState, LinkState, MIRROR_SCREEN, MirrorInput, app_manage,
 };
 
@@ -320,7 +320,7 @@ impl qobject::Mirror {
                     Phase::Ended(reason) => ("ended", reason.unwrap_or_default()),
                 };
                 let app_key = shown.pkg.clone().unwrap_or_default();
-                let (pkg, user_id) = nectarlink_core::parse_app_key(&app_key)
+                let (pkg, user_id) = cloudlink_core::parse_app_key(&app_key)
                     .map_or_else(|| (app_key.clone(), None), |(p, u)| (p.to_owned(), u));
                 let profile_kind = (!app_key.is_empty())
                     .then(|| mirror::app_profile_kind(&window.device, &app_key))
@@ -506,7 +506,7 @@ impl qobject::Mirror {
         };
         let (pkg, label) = (String::from(pkg), String::from(label));
         // A phone from Google Play asks first, in Android's own dialog (mirror.apps.uninstall.ask).
-        let asks = node.peer_offers(device, nectarlink_protocol::messages::mirror::APP_UNINSTALL_ASKS);
+        let asks = node.peer_offers(device, cloudlink_protocol::messages::mirror::APP_UNINSTALL_ASKS);
         if asks {
             crate::bridge::app::show_message(tr!("Apps", "Confirm on your phone to uninstall %1.", label));
         }
@@ -533,7 +533,7 @@ impl qobject::Mirror {
             return;
         };
         let action = String::from(action);
-        let Some(action) = nectarlink_core::app_manage::ACTIONS.into_iter().find(|a| *a == action) else {
+        let Some(action) = cloudlink_core::app_manage::ACTIONS.into_iter().find(|a| *a == action) else {
             return;
         };
         let (pkg, label) = (String::from(pkg), String::from(label));
@@ -596,7 +596,7 @@ impl qobject::Mirror {
 
     pub fn start_app(&self, device: &QString, pkg: &QString, label: &QString) {
         let pkg = String::from(pkg);
-        if let (Some(device), true) = (super::parse_device(device), nectarlink_core::is_app_key(&pkg)) {
+        if let (Some(device), true) = (super::parse_device(device), cloudlink_core::is_app_key(&pkg)) {
             mirror::start_app(device, pkg, String::from(label));
         }
     }
@@ -609,7 +609,7 @@ impl qobject::Mirror {
         notification_key: &QString,
     ) {
         let pkg = String::from(pkg);
-        if let (Some(device), true) = (super::parse_device(device), nectarlink_core::is_app_key(&pkg)) {
+        if let (Some(device), true) = (super::parse_device(device), cloudlink_core::is_app_key(&pkg)) {
             mirror::start_app_from_notification(
                 device,
                 pkg,
@@ -668,7 +668,7 @@ impl qobject::Mirror {
     }
 
     pub fn touch(&self, key: &QString, action: &QString, x: f64, y: f64) {
-        use nectarlink_core::TouchAction;
+        use cloudlink_core::TouchAction;
         let action = match String::from(action).as_str() {
             "down" => TouchAction::Down,
             "move" => TouchAction::Move,
@@ -696,7 +696,7 @@ impl qobject::Mirror {
 
     pub fn text(&self, key: &QString, text: &QString) {
         let text = String::from(text);
-        if !text.is_empty() && text.len() <= nectarlink_core::MIRROR_MAX_TEXT_BYTES {
+        if !text.is_empty() && text.len() <= cloudlink_core::MIRROR_MAX_TEXT_BYTES {
             self.send(key, MirrorInput::Text { text });
         }
     }
@@ -708,7 +708,7 @@ impl qobject::Mirror {
             // Long text goes in pieces, each a whole number of characters.
             let mut piece = String::new();
             for c in text.chars() {
-                if piece.len() + c.len_utf8() > nectarlink_core::MIRROR_MAX_TEXT_BYTES {
+                if piece.len() + c.len_utf8() > cloudlink_core::MIRROR_MAX_TEXT_BYTES {
                     self.send(key, MirrorInput::Text { text: std::mem::take(&mut piece) });
                 }
                 piece.push(c);

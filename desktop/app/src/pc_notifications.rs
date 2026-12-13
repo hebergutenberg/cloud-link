@@ -10,7 +10,7 @@ use std::{
     time::{SystemTime, UNIX_EPOCH},
 };
 
-use nectarlink_core::Notification;
+use cloudlink_core::Notification;
 
 use crate::{core_host, settings};
 

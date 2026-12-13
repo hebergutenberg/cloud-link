@@ -32,7 +32,7 @@ const MAX_SUB_AUTHORITIES: usize = 15;
 /// Largest identifier authority a SID can hold (48 bits).
 const MAX_AUTHORITY: u64 = (1 << 48) - 1;
 /// Keeps these hashes apart from any other use of the same inputs.
-const ID_DOMAIN: &[u8] = b"nectarlink-vcam-channel-v1";
+const ID_DOMAIN: &[u8] = b"cloudlink-vcam-channel-v1";
 
 /// One camera's private channel: who owns it and the names of its mappings.
 #[derive(Clone, PartialEq, Eq)]
@@ -256,7 +256,7 @@ mod tests {
         // same version must always agree on the names.
         let channel = CameraChannel::new(ALICE, SECRET).unwrap();
         let mut input = Vec::new();
-        input.extend_from_slice(b"nectarlink-vcam-channel-v1\0");
+        input.extend_from_slice(b"cloudlink-vcam-channel-v1\0");
         input.extend_from_slice(ALICE.as_bytes());
         input.push(0);
         input.extend_from_slice(SECRET.as_bytes());

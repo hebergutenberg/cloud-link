@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 //! macOS activity detection and synthetic input stubs.
 
-use nectarlink_core::{ButtonAction, KeyMod, MouseButton, SlideAction, TouchAction};
+use cloudlink_core::{ButtonAction, KeyMod, MouseButton, SlideAction, TouchAction};
 
 pub fn move_relative(_dx: f32, _dy: f32) {}
 /// Not on the Mac yet: it takes no input from another device (D432).
@@ -20,7 +20,7 @@ pub fn type_text(_text: &str) {}
 pub fn press_key(_key: &str, _mods: &[KeyMod]) {}
 pub fn slide(_action: SlideAction) {}
 /// Not offered on macOS (`input.gestures`), so never called.
-pub fn gesture(_gesture: nectarlink_core::TouchGesture) {}
+pub fn gesture(_gesture: cloudlink_core::TouchGesture) {}
 pub fn close_switcher() {}
 // This read-only CoreGraphics function accepts value arguments and has no
 // pointer or thread preconditions. It does not request Accessibility access.

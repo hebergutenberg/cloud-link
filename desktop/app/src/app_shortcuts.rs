@@ -7,7 +7,7 @@
 
 use std::path::{Path, PathBuf};
 
-use nectarlink_core::DeviceId;
+use cloudlink_core::DeviceId;
 
 /// The task a shortcut passes, before `<phone>:<package>`.
 pub const TASK_PREFIX: &str = "open-app:";
@@ -22,7 +22,7 @@ pub fn parse_task(action: &str) -> Option<(DeviceId, String)> {
     let rest = action.strip_prefix(TASK_PREFIX)?;
     let (device, pkg) = rest.split_once(':')?;
     let device: DeviceId = device.parse().ok()?;
-    nectarlink_core::is_app_key(pkg).then(|| (device, pkg.to_owned()))
+    cloudlink_core::is_app_key(pkg).then(|| (device, pkg.to_owned()))
 }
 
 /// Whether this system gets such shortcuts.
@@ -53,7 +53,7 @@ fn file_stem(label: &str, pkg: &str) -> String {
 /// Without these, pinning an app window pinned NectarLink itself.
 #[cfg(windows)]
 pub fn relaunch(data_dir: &Path, device: DeviceId, pkg: &str) -> Option<(String, String)> {
-    if !nectarlink_core::is_app_key(pkg) {
+    if !cloudlink_core::is_app_key(pkg) {
         return None;
     }
     let exe = std::env::current_exe().ok()?;
@@ -67,7 +67,7 @@ pub fn relaunch(data_dir: &Path, device: DeviceId, pkg: &str) -> Option<(String,
 
 /// The shortcuts NectarLink made for `pkg` on `device` that are still there.
 pub fn existing(device: DeviceId, pkg: &str) -> Vec<PathBuf> {
-    if !nectarlink_core::is_app_key(pkg) {
+    if !cloudlink_core::is_app_key(pkg) {
         return Vec::new();
     }
     imp::existing(&task(&device, pkg), pkg)
@@ -92,7 +92,7 @@ fn runs_task(text: &str, task: &str) -> bool {
 
 /// Adds the shortcut for `pkg` (shown as `label`) on `device`; where it went.
 pub fn add(data_dir: &Path, device: DeviceId, pkg: &str, label: &str) -> Result<PathBuf, String> {
-    if !nectarlink_core::is_app_key(pkg) {
+    if !cloudlink_core::is_app_key(pkg) {
         return Err("not an app".into());
     }
     let exe = std::env::current_exe().map_err(|e| e.to_string())?;

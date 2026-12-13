@@ -67,18 +67,18 @@ impl Os {
     }
 
     /// The workspace crates whose programs the package ships: the app, the
-    /// agent (`nectarlink-agent`, from nectarlink-mcp) and, on Windows, the
+    /// agent (`nectarlink-agent`, from cloudlink-mcp) and, on Windows, the
     /// add-on DLLs installed beside them.
     fn shipped_packages(self) -> &'static [&'static str] {
         match self {
             Os::Windows => &[
                 "nectarlink-desktop",
-                "nectarlink-mcp",
-                "nectarlink-vcam",
-                "nectarlink-credprov",
-                "nectarlink-shellmenu",
+                "cloudlink-mcp",
+                "cloudlink-vcam",
+                "cloudlink-credprov",
+                "cloudlink-shellmenu",
             ],
-            Os::Linux | Os::Mac => &["nectarlink-desktop", "nectarlink-mcp"],
+            Os::Linux | Os::Mac => &["nectarlink-desktop", "cloudlink-mcp"],
         }
     }
 }

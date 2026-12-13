@@ -166,7 +166,7 @@ for target in "${RUST_TARGETS[@]}"; do
     desktop_bin="${BIN_PATH:-$(release_bin "${target}" nectarlink-desktop)}"
     if [[ ! -f "${desktop_bin}" ]]; then
         echo "Building nectarlink-desktop (release, ${target})..."
-        (cd "${REPO_ROOT}" && cargo build --locked --release --target "${target}" -p nectarlink-desktop -p nectarlink-mcp)
+        (cd "${REPO_ROOT}" && cargo build --locked --release --target "${target}" -p cloudlink-desktop -p cloudlink-mcp)
     fi
 done
 

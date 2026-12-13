@@ -15,7 +15,7 @@ use std::{
     time::SystemTime,
 };
 
-use nectarlink_core::{ConnectionPath, DeviceId, LinkState, ProximityState, ProximityView};
+use cloudlink_core::{ConnectionPath, DeviceId, LinkState, ProximityState, ProximityView};
 use tokio::sync::oneshot;
 
 use crate::core_host;
@@ -399,8 +399,8 @@ pub fn clear_device_cache(device: DeviceId) {
 /// Checks whether the PC should fetch storage thumbnails from `device` right now.
 pub fn can_fetch_from(device: DeviceId) -> bool {
     let Some(node) = core_host::node() else { return false };
-    if !node.peer_offers(device, nectarlink_core::STORAGE_READ)
-        || !node.peer_offers(device, nectarlink_core::STORAGE_THUMB)
+    if !node.peer_offers(device, cloudlink_core::STORAGE_READ)
+        || !node.peer_offers(device, cloudlink_core::STORAGE_THUMB)
     {
         return false;
     }
@@ -568,7 +568,7 @@ fn finish_fetch(key: ThumbKey, path: Option<PathBuf>) {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use nectarlink_core::{ProximityGates, ProximityLevel};
+    use cloudlink_core::{ProximityGates, ProximityLevel};
 
     fn dev(n: u8) -> DeviceId {
         DeviceId([n; 32])

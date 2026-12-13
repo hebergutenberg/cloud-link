@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 //! NectarLink for Windows.
 //!
-//! One process: Rust runs the core (`nectarlink-core`) and OS integration,
+//! One process: Rust runs the core (`cloudlink-core`) and OS integration,
 //! Qt Quick draws the UI. Windows are created when opened and destroyed when
 //! closed; the app keeps running in the tray (docs/PLAN.md §5).
 
@@ -150,7 +150,7 @@ use std::{
 #[cfg(not(any(target_os = "linux", target_os = "macos")))]
 use cxx_qt_lib::QGuiApplication;
 use cxx_qt_lib::{QQmlApplicationEngine, QString, QUrl};
-use nectarlink_core::{
+use cloudlink_core::{
     MediaAction, MediaError, MirrorInput, MirrorStart, Platform, PowerAction, StorageEntry, StorageError,
     StorageReadFile, StorageWriteDone,
 };
@@ -177,15 +177,15 @@ struct DesktopPlatform;
 
 impl Platform for DesktopPlatform {
     /// A phone cleared one of this PC's forwarded notifications (#705).
-    fn dismiss_notification(&self, key: &str) -> Result<(), nectarlink_core::NotificationError> {
+    fn dismiss_notification(&self, key: &str) -> Result<(), cloudlink_core::NotificationError> {
         if pc_notifications::dismiss(key) {
             Ok(())
         } else {
-            Err(nectarlink_core::NotificationError::NotFound)
+            Err(cloudlink_core::NotificationError::NotFound)
         }
     }
 
-    fn diag_facts(&self) -> Option<(nectarlink_core::diag::report::DeviceFacts, Vec<(String, String)>)> {
+    fn diag_facts(&self) -> Option<(cloudlink_core::diag::report::DeviceFacts, Vec<(String, String)>)> {
         Some(bridge::report::own_facts())
     }
     fn start_ringing(&self) {
@@ -215,15 +215,15 @@ impl Platform for DesktopPlatform {
     #[cfg(windows)]
     fn unlock_from_phone(
         &self,
-        phone: nectarlink_core::DeviceId,
-    ) -> Result<(), nectarlink_core::unlock::FromPhoneRefusal> {
+        phone: cloudlink_core::DeviceId,
+    ) -> Result<(), cloudlink_core::unlock::FromPhoneRefusal> {
         platform::unlock::request_from_phone(phone)
     }
 
     fn power(&self, action: PowerAction) -> Result<(), String> {
         links::power(action)
     }
-    fn open_link(&self, _from: &nectarlink_core::DeviceId, url: &str) -> Result<(), String> {
+    fn open_link(&self, _from: &cloudlink_core::DeviceId, url: &str) -> Result<(), String> {
         links::open_here(url)
     }
     fn media_command(
@@ -240,32 +240,32 @@ impl Platform for DesktopPlatform {
     }
     fn mirror_requested(
         &self,
-        peer: &nectarlink_core::DeviceId,
+        peer: &cloudlink_core::DeviceId,
         options: &MirrorStart,
     ) -> Result<(), String> {
-        if options.session != nectarlink_core::MIRROR_SCREEN {
+        if options.session != cloudlink_core::MIRROR_SCREEN {
             return Err("unsupported mirror session on PC".into());
         }
         pc_mirror::start(*peer, options.clone())
     }
     #[cfg(windows)]
-    fn mirror_windows(&self, previews: bool) -> Vec<nectarlink_core::MirrorWindow> {
+    fn mirror_windows(&self, previews: bool) -> Vec<cloudlink_core::MirrorWindow> {
         platform::browser::shareable_windows(previews)
     }
 
     #[cfg(windows)]
     fn mirror_displays(
         &self,
-        _peer: &nectarlink_core::DeviceId,
+        _peer: &cloudlink_core::DeviceId,
         want_previews: bool,
-    ) -> Vec<nectarlink_core::MirrorDisplay> {
+    ) -> Vec<cloudlink_core::MirrorDisplay> {
         static SNAPSHOTS: std::sync::Mutex<()> = std::sync::Mutex::new(());
         let capture = want_previews.then(|| SNAPSHOTS.try_lock().ok()).flatten();
         platform::browser::use_physical_pixels();
         platform::displays::list()
             .into_iter()
-            .take(nectarlink_protocol::messages::mirror::MAX_DISPLAYS)
-            .map(|d| nectarlink_core::MirrorDisplay {
+            .take(cloudlink_protocol::messages::mirror::MAX_DISPLAYS)
+            .map(|d| cloudlink_core::MirrorDisplay {
                 id: d.id(),
                 width: d.width(),
                 height: d.height(),
@@ -279,79 +279,79 @@ impl Platform for DesktopPlatform {
     #[cfg(target_os = "linux")]
     fn mirror_displays(
         &self,
-        peer: &nectarlink_core::DeviceId,
+        peer: &cloudlink_core::DeviceId,
         _want_previews: bool,
-    ) -> Vec<nectarlink_core::MirrorDisplay> {
+    ) -> Vec<cloudlink_core::MirrorDisplay> {
         pc_mirror::displays(peer)
     }
-    fn mirror_stop_requested(&self, peer: &nectarlink_core::DeviceId, session: u32) {
-        if session == nectarlink_core::MIRROR_SCREEN {
+    fn mirror_stop_requested(&self, peer: &cloudlink_core::DeviceId, session: u32) {
+        if session == cloudlink_core::MIRROR_SCREEN {
             pc_mirror::stop_for(peer);
         }
     }
-    fn mirror_keyframe_requested(&self, peer: &nectarlink_core::DeviceId, session: u32) {
-        if session == nectarlink_core::MIRROR_SCREEN {
+    fn mirror_keyframe_requested(&self, peer: &cloudlink_core::DeviceId, session: u32) {
+        if session == cloudlink_core::MIRROR_SCREEN {
             pc_mirror::request_keyframe(peer);
         }
     }
-    fn mirror_input(&self, peer: &nectarlink_core::DeviceId, session: u32, input: MirrorInput) {
+    fn mirror_input(&self, peer: &cloudlink_core::DeviceId, session: u32, input: MirrorInput) {
         pc_mirror::handle_input(peer, session, input);
     }
     #[cfg(any(windows, target_os = "linux"))]
-    fn mirror_pen(&self, peer: &nectarlink_core::DeviceId, samples: &[nectarlink_core::PenSample]) {
+    fn mirror_pen(&self, peer: &cloudlink_core::DeviceId, samples: &[cloudlink_core::PenSample]) {
         pc_mirror::handle_pen(peer, samples);
     }
     fn mirror_sink(
         &self,
-        peer: &nectarlink_core::DeviceId,
+        peer: &cloudlink_core::DeviceId,
         session: u32,
-    ) -> Option<std::sync::Arc<dyn nectarlink_core::MirrorSink>> {
+    ) -> Option<std::sync::Arc<dyn cloudlink_core::MirrorSink>> {
         mirror::sink(peer, session)
     }
     fn mic_sink(
         &self,
-        peer: &nectarlink_core::DeviceId,
-    ) -> Option<std::sync::Arc<dyn nectarlink_core::MicSink>> {
+        peer: &cloudlink_core::DeviceId,
+    ) -> Option<std::sync::Arc<dyn cloudlink_core::MicSink>> {
         phone_mic::sink(peer)
     }
     fn call_audio_sink(
         &self,
-        peer: &nectarlink_core::DeviceId,
-    ) -> Option<std::sync::Arc<dyn nectarlink_core::MicSink>> {
+        peer: &cloudlink_core::DeviceId,
+    ) -> Option<std::sync::Arc<dyn cloudlink_core::MicSink>> {
         call_audio::sink(peer)
     }
     fn call_audio_test_sink(
         &self,
-        peer: &nectarlink_core::DeviceId,
-    ) -> Option<std::sync::Arc<dyn nectarlink_core::MicSink>> {
+        peer: &cloudlink_core::DeviceId,
+    ) -> Option<std::sync::Arc<dyn cloudlink_core::MicSink>> {
         call_audio_test::sink(peer)
     }
-    fn call_audio_stop_requested(&self, peer: &nectarlink_core::DeviceId) {
+    fn call_audio_stop_requested(&self, peer: &cloudlink_core::DeviceId) {
         call_audio::end(*peer);
     }
-    fn call_audio_lost(&self, peer: &nectarlink_core::DeviceId) {
+    fn call_audio_lost(&self, peer: &cloudlink_core::DeviceId) {
         call_audio::lost(*peer);
     }
-    fn mirror_volume_changed(&self, peer: &nectarlink_core::DeviceId, level: u8) {
+    fn mirror_volume_changed(&self, peer: &cloudlink_core::DeviceId, level: u8) {
         phone_sound::volume_from_phone(*peer, level);
     }
-    fn phone_sound_asked(&self, peer: &nectarlink_core::DeviceId) {
+    fn phone_sound_asked(&self, peer: &cloudlink_core::DeviceId) {
         tracing::info!(peer = %peer.short(), "the phone asked to play its sound here");
         phone_sound::set_on(*peer, true);
     }
     fn webcam_sink(
         &self,
-        peer: &nectarlink_core::DeviceId,
-    ) -> Option<std::sync::Arc<dyn nectarlink_core::WebcamSink>> {
+        peer: &cloudlink_core::DeviceId,
+    ) -> Option<std::sync::Arc<dyn cloudlink_core::WebcamSink>> {
         webcam::sink(peer)
     }
     fn remote_input(
         &self,
-        peer: &nectarlink_core::DeviceId,
-        input: nectarlink_core::RemoteInput,
+        peer: &cloudlink_core::DeviceId,
+        input: cloudlink_core::RemoteInput,
     ) -> Result<(), String> {
         // The magnifier answers whether it could: the phone shows "not available" otherwise.
-        if let nectarlink_core::RemoteInput::Magnify { action } = input {
+        if let cloudlink_core::RemoteInput::Magnify { action } = input {
             return remote::magnify(peer, action);
         }
         remote::handle_input(peer, input);
@@ -359,8 +359,8 @@ impl Platform for DesktopPlatform {
     }
     fn remote_pad(
         &self,
-        peer: &nectarlink_core::DeviceId,
-        pad: Option<nectarlink_core::PadState>,
+        peer: &cloudlink_core::DeviceId,
+        pad: Option<cloudlink_core::PadState>,
         wait: bool,
     ) -> Result<(), String> {
         match pad {
@@ -371,12 +371,12 @@ impl Platform for DesktopPlatform {
             }
         }
     }
-    fn deck_press(&self, peer: &nectarlink_core::DeviceId, tile: &str) -> Result<(), String> {
+    fn deck_press(&self, peer: &cloudlink_core::DeviceId, tile: &str) -> Result<(), String> {
         deck::handle_press(peer, tile)
     }
     fn set_pc_audio(
         &self,
-        peer: &nectarlink_core::DeviceId,
+        peer: &cloudlink_core::DeviceId,
         volume: Option<u8>,
         muted: Option<bool>,
     ) -> Result<(), String> {
@@ -384,18 +384,18 @@ impl Platform for DesktopPlatform {
     }
     fn set_pc_audio_by_keys(
         &self,
-        peer: &nectarlink_core::DeviceId,
+        peer: &cloudlink_core::DeviceId,
         volume: Option<u8>,
         muted: Option<bool>,
     ) -> Result<(), String> {
         deck::handle_set_audio_by_keys(peer, volume, muted)
     }
-    fn set_pc_audio_output(&self, _peer: &nectarlink_core::DeviceId, id: &str) -> Result<(), String> {
+    fn set_pc_audio_output(&self, _peer: &cloudlink_core::DeviceId, id: &str) -> Result<(), String> {
         deck::handle_set_output(id)
     }
     fn set_pc_radio(
         &self,
-        _peer: &nectarlink_core::DeviceId,
+        _peer: &cloudlink_core::DeviceId,
         wifi: Option<bool>,
         bluetooth: Option<bool>,
     ) -> Result<(), String> {
@@ -404,19 +404,19 @@ impl Platform for DesktopPlatform {
     // Another PC's mouse on this one (D432).
     fn pointer_enter(
         &self,
-        peer: &nectarlink_core::DeviceId,
-        edge: nectarlink_core::PointerEdge,
+        peer: &cloudlink_core::DeviceId,
+        edge: cloudlink_core::PointerEdge,
         y: f32,
-    ) -> Result<nectarlink_core::PointerScreen, String> {
+    ) -> Result<cloudlink_core::PointerScreen, String> {
         pointer_in::enter(peer, edge, y)
     }
-    fn pointer_move(&self, peer: &nectarlink_core::DeviceId, moved: nectarlink_core::PointerMove) {
+    fn pointer_move(&self, peer: &cloudlink_core::DeviceId, moved: cloudlink_core::PointerMove) {
         pointer_in::moved(peer, moved);
     }
-    fn pointer_where(&self, peer: &nectarlink_core::DeviceId) -> Option<nectarlink_core::PointerAt> {
+    fn pointer_where(&self, peer: &cloudlink_core::DeviceId) -> Option<cloudlink_core::PointerAt> {
         pointer_in::at(peer)
     }
-    fn pointer_leave(&self, peer: &nectarlink_core::DeviceId) {
+    fn pointer_leave(&self, peer: &cloudlink_core::DeviceId) {
         pointer_in::leave(peer);
     }
     fn storage_list(&self, path: &str) -> Result<Vec<StorageEntry>, StorageError> {
@@ -779,9 +779,9 @@ fn uninstall() {
 /// Rust: its own note of that and Windows' record are looked for in the
 /// background. Then this run notes such a crash too (#1099).
 fn note_previous_run(diag_dir: &Path) {
-    use nectarlink_core::diag::crash;
+    use cloudlink_core::diag::crash;
     let version = env!("CARGO_PKG_VERSION");
-    use nectarlink_core::diag::health::{self, Code, Feature};
+    use cloudlink_core::diag::health::{self, Code, Feature};
     health::init(diag_dir);
     // Before this run can write its own; it goes even after a clean run.
     let note = crash_events::take_note(diag_dir);
@@ -985,14 +985,14 @@ fn main() -> ExitCode {
         return ExitCode::FAILURE;
     }
     logging::init(&data_dir);
-    nectarlink_core::diag::crash::install_panic_hook();
+    cloudlink_core::diag::crash::install_panic_hook();
     // A thread Windows refused notes what the app held then (#1222).
     #[cfg(windows)]
-    nectarlink_core::diag::crash::set_resource_probe(platform::resources::describe);
+    cloudlink_core::diag::crash::set_resource_probe(platform::resources::describe);
     // Home and the other phone pages only load with a paired phone, and a
     // page that fails to load must fail the check.
     if options.ui_check
-        && let Err(e) = nectarlink_core::add_ui_check_phone(&data_dir)
+        && let Err(e) = cloudlink_core::add_ui_check_phone(&data_dir)
     {
         eprintln!("nectarlink: --ui-check: can't add the pretend phone: {e}");
         return ExitCode::FAILURE;
@@ -1160,7 +1160,7 @@ fn main() -> ExitCode {
     );
     otp::set_type_shortcut(settings.type_otp_hotkey_on, &settings.type_otp_hotkey);
     let updated_from = updater::note_running_version(&data_dir);
-    nectarlink_core::whats_new::note_start(&data_dir, updated_from.is_some());
+    cloudlink_core::whats_new::note_start(&data_dir, updated_from.is_some());
     // A new install has seen every new setting; an update shows them (#656).
     let _ = settings::Settings::update(&data_dir, |saved| {
         if let Some(seen) = new_settings::first_start(&saved.seen_new_settings, updated_from.is_some()) {
@@ -1336,7 +1336,7 @@ fn main() -> ExitCode {
     tracing::info!(code, "shutting down");
     let quit = quit_watchdog::Watchdog::start(quit_watchdog::DEADLINE, move |step| {
         tracing::error!(step = step.name(), "shutdown stuck, ending the process");
-        nectarlink_core::diag::crash::end_run();
+        cloudlink_core::diag::crash::end_run();
         std::process::exit(code);
     });
     use quit_watchdog::Step;
@@ -1380,8 +1380,8 @@ fn main() -> ExitCode {
     quit.at(Step::Qt);
     drop(app);
     quit.at(Step::Diagnostics);
-    nectarlink_core::diag::health::flush();
-    nectarlink_core::diag::crash::end_run();
+    cloudlink_core::diag::health::flush();
+    cloudlink_core::diag::crash::end_run();
     quit.done();
     if options.ui_check {
         let problems = bridge::native::ffi::qml_problem_count();

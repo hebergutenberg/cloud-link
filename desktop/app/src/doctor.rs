@@ -7,7 +7,7 @@
 //! and come back as a list for the UI.
 
 use crate::i18n::tr;
-use nectarlink_core::{ConnectionPath, LinkState, LinkTest, ThroughputSkipped};
+use cloudlink_core::{ConnectionPath, LinkState, LinkTest, ThroughputSkipped};
 use serde::Serialize;
 
 use crate::{core_host, platform::doctor as windows_checks};
@@ -111,8 +111,8 @@ pub fn gather() -> Facts {
             .collect()
     });
     let adb = core_host::adb_enabled().then(|| AdbFact {
-        installed: nectarlink_core::locate_adb().is_some(),
-        running: nectarlink_core::adb_server_answers(nectarlink_core::configured_adb_server()),
+        installed: cloudlink_core::locate_adb().is_some(),
+        running: cloudlink_core::adb_server_answers(cloudlink_core::configured_adb_server()),
     });
     Facts {
         local_address: adapters.local_address,
@@ -447,7 +447,7 @@ pub fn diagnose(facts: &Facts, now_secs: i64) -> Vec<Check> {
             && !phone_declined
             && d.mdns_seen_ago_secs.is_some_and(|s| s <= 120)
             && !d.mdns_addrs.is_empty()
-            && d.mdns_addrs.iter().all(|a| !nectarlink_core::is_lan_ip(a.ip()));
+            && d.mdns_addrs.iter().all(|a| !cloudlink_core::is_lan_ip(a.ip()));
         if outside_private {
             let id = if i == 0 { "outside-private".to_owned() } else { format!("outside-private-{i}") };
             let outcome =
@@ -571,13 +571,13 @@ pub struct LinkTestRow {
 }
 
 /// What a link test with the device called `name` came to (#726).
-pub fn link_test_row(name: &str, result: &nectarlink_core::Result<LinkTest>) -> LinkTestRow {
+pub fn link_test_row(name: &str, result: &cloudlink_core::Result<LinkTest>) -> LinkTestRow {
     let test = match result {
         Ok(test) => test,
         Err(e) => {
             let detail = match e {
-                nectarlink_core::Error::Offline => tr!("Doctor", "Not connected right now."),
-                nectarlink_core::Error::Timeout => {
+                cloudlink_core::Error::Offline => tr!("Doctor", "Not connected right now."),
+                cloudlink_core::Error::Timeout => {
                     tr!("Doctor", "No answer. The connection may have just dropped.")
                 }
                 _ => tr!("Doctor", "The test couldn't run. Try again."),
@@ -670,9 +670,9 @@ pub fn fix(id: &str) -> bool {
         "network-settings" => crate::platform::shell::open_url("ms-settings:network-status").is_ok(),
         // The USB watcher wakes immediately once adb answers, or falls back within seconds.
         "start-adb" => {
-            let adb_addr = nectarlink_core::configured_adb_server();
-            nectarlink_core::start_adb_server(adb_addr);
-            let up = nectarlink_core::adb_server_answers(adb_addr);
+            let adb_addr = cloudlink_core::configured_adb_server();
+            cloudlink_core::start_adb_server(adb_addr);
+            let up = cloudlink_core::adb_server_answers(adb_addr);
             if up && let Some(node) = core_host::node() {
                 node.poke_usb();
             }
@@ -992,9 +992,9 @@ mod tests {
         let mut broke = link_test(ConnectionPath::Usb);
         broke.skipped = Some(ThroughputSkipped::Failed);
         assert!(link_test_row("Pixel", &Ok(broke)).detail.ends_with("The speed test broke off. Try again."));
-        assert!(!link_test_row("Pixel", &Err(nectarlink_core::Error::Timeout)).ok);
+        assert!(!link_test_row("Pixel", &Err(cloudlink_core::Error::Timeout)).ok);
         assert_eq!(
-            link_test_row("Pixel", &Err(nectarlink_core::Error::Offline)).detail,
+            link_test_row("Pixel", &Err(cloudlink_core::Error::Offline)).detail,
             "Not connected right now."
         );
     }

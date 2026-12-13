@@ -7,7 +7,7 @@ use std::{
     time::{Duration, Instant},
 };
 
-use nectarlink_protocol::{DeviceId, LinuxUnlockChallenge};
+use cloudlink_protocol::{DeviceId, LinuxUnlockChallenge};
 use ring::{
     rand::SystemRandom,
     signature::{ECDSA_P256_SHA256_ASN1_SIGNING, EcdsaKeyPair, KeyPair},

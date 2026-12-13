@@ -1,6 +1,6 @@
 # Storage and Retention
 
-NectarLink persists all relational state in an embedded SQLite database (`nectarlink.db`) managed by `core/nectarlink-core/src/store.rs`, supplemented by a `KeyProtector`-encrypted clipboard vault (`core/nectarlink-core/src/clipboard_history.rs`) and bounded desktop notification state files (`desktop/app/src/notification_store.rs`).
+NectarLink persists all relational state in an embedded SQLite database (`nectarlink.db`) managed by `core/cloudlink-core/src/store.rs`, supplemented by a `KeyProtector`-encrypted clipboard vault (`core/cloudlink-core/src/clipboard_history.rs`) and bounded desktop notification state files (`desktop/app/src/notification_store.rs`).
 
 ## Data Directory Layout
 
@@ -25,7 +25,7 @@ NectarLink persists all relational state in an embedded SQLite database (`nectar
 
 ## SQLite Schema (`SCHEMA_VERSION = 7`)
 
-Configured in `core/nectarlink-core/src/store.rs` with `PRAGMA journal_mode = WAL`, `PRAGMA foreign_keys = ON`, and `PRAGMA user_version = 7`. All 7 tables use SQLite `STRICT` typing:
+Configured in `core/cloudlink-core/src/store.rs` with `PRAGMA journal_mode = WAL`, `PRAGMA foreign_keys = ON`, and `PRAGMA user_version = 7`. All 7 tables use SQLite `STRICT` typing:
 
 | Table | Primary Key | Purpose | Retention & Bounding Policy |
 |---|---|---|---|
@@ -61,7 +61,7 @@ In addition to SQLite conversation threads, the desktop app maintains fast JSON-
 
 ## Persistent Bidirectional Send Queue (`send_queue`)
 
-Implemented across `core/nectarlink-core/src/store.rs`, `core/nectarlink-core/src/node.rs`, and `core/nectarlink-core/src/transfer.rs`.
+Implemented across `core/cloudlink-core/src/store.rs`, `core/cloudlink-core/src/node.rs`, and `core/cloudlink-core/src/transfer.rs`.
 
 Whenever a user sends files, folders, links, clipboard payloads, voice recordings, handoff documents, task alerts, or camera requests while the target device is offline (or when the connection drops mid-operation), NectarLink enqueues the action into `send_queue` and delivers it automatically when a session is established.
 

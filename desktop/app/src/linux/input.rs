@@ -22,7 +22,7 @@ use std::{
     sync::{Arc, Mutex, OnceLock},
 };
 
-use nectarlink_core::{
+use cloudlink_core::{
     ButtonAction, KeyMod, MirrorInput, MouseButton, PowerAction, SlideAction, TouchAction,
 };
 
@@ -1756,8 +1756,8 @@ fn chord(mods: &[u16], key: u16) {
 
 /// A touchpad gesture from the phone, with the keys the desktop's own
 /// touchpad gestures use (GNOME, KDE, and Super-based defaults elsewhere).
-pub fn gesture(gesture: nectarlink_core::TouchGesture) {
-    use nectarlink_core::TouchGesture as G;
+pub fn gesture(gesture: cloudlink_core::TouchGesture) {
+    use cloudlink_core::TouchGesture as G;
     let desktop = std::env::var("XDG_CURRENT_DESKTOP").unwrap_or_default().to_ascii_lowercase();
     let kde = desktop.contains("kde");
     match gesture {

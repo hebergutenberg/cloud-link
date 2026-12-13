@@ -9,9 +9,9 @@
 /// to the first online phone when the PC itself turned the speaker on.
 #[cfg_attr(not(any(windows, target_os = "linux", target_os = "macos")), allow(dead_code))]
 fn pick_target(
-    wanted: Option<nectarlink_core::DeviceId>,
-    online: &[nectarlink_core::DeviceId],
-) -> Option<nectarlink_core::DeviceId> {
+    wanted: Option<cloudlink_core::DeviceId>,
+    online: &[cloudlink_core::DeviceId],
+) -> Option<cloudlink_core::DeviceId> {
     match wanted {
         Some(phone) => online.contains(&phone).then_some(phone),
         None => online.first().copied(),
@@ -264,7 +264,7 @@ mod mixer {
 #[cfg(test)]
 mod tests {
     use super::pick_target;
-    use nectarlink_core::DeviceId;
+    use cloudlink_core::DeviceId;
 
     #[test]
     fn sound_never_moves_to_a_phone_that_did_not_ask() {
@@ -402,15 +402,15 @@ mod imp {
     static WORKER_RUNNING: AtomicBool = AtomicBool::new(false);
     /// The phone that last turned "Phone speaker" on. Audio goes only there; when
     /// the PC turned it on, to the first phone that is online.
-    static TARGET: std::sync::Mutex<Option<nectarlink_core::DeviceId>> = std::sync::Mutex::new(None);
+    static TARGET: std::sync::Mutex<Option<cloudlink_core::DeviceId>> = std::sync::Mutex::new(None);
 
     /// The phone the sound goes to first, if one asked.
-    pub fn target() -> Option<nectarlink_core::DeviceId> {
+    pub fn target() -> Option<cloudlink_core::DeviceId> {
         *TARGET.lock().unwrap_or_else(|e| e.into_inner())
     }
 
     /// Records which phone asked to be the speaker.
-    pub fn set_target(phone: Option<nectarlink_core::DeviceId>) {
+    pub fn set_target(phone: Option<cloudlink_core::DeviceId>) {
         *TARGET.lock().unwrap_or_else(|e| e.into_inner()) = phone;
     }
 
@@ -705,7 +705,7 @@ mod imp {
             .paired_devices()
             .unwrap_or_default()
             .into_iter()
-            .filter(|d| matches!(d.link, nectarlink_core::LinkState::Online { .. }))
+            .filter(|d| matches!(d.link, cloudlink_core::LinkState::Online { .. }))
             .map(|d| d.id)
             .collect();
         let wanted = *TARGET.lock().unwrap_or_else(|e| e.into_inner());
@@ -1001,7 +1001,7 @@ mod imp {
             .paired_devices()
             .unwrap_or_default()
             .into_iter()
-            .filter(|d| matches!(d.link, nectarlink_core::LinkState::Online { .. }))
+            .filter(|d| matches!(d.link, cloudlink_core::LinkState::Online { .. }))
             .map(|d| d.id)
             .collect();
         let wanted = *TARGET.lock().unwrap_or_else(|e| e.into_inner());
@@ -1319,11 +1319,11 @@ mod imp {
     /// Whether `peer` is still online, as far as the app knows; one it doesn't
     /// know (yet) counts as online.
     #[cfg(windows)]
-    fn online(peer: &nectarlink_core::DeviceId) -> bool {
+    fn online(peer: &cloudlink_core::DeviceId) -> bool {
         core_host::host().hub.read(|s| {
             !s.devices
                 .iter()
-                .any(|d| d.id == *peer && !matches!(d.link, nectarlink_core::LinkState::Online { .. }))
+                .any(|d| d.id == *peer && !matches!(d.link, cloudlink_core::LinkState::Online { .. }))
         })
     }
 
@@ -1612,7 +1612,7 @@ mod imp {
             .paired_devices()
             .unwrap_or_default()
             .into_iter()
-            .filter(|d| matches!(d.link, nectarlink_core::LinkState::Online { .. }))
+            .filter(|d| matches!(d.link, cloudlink_core::LinkState::Online { .. }))
             .map(|d| d.id)
             .collect();
         let wanted = *TARGET.lock().unwrap_or_else(|e| e.into_inner());
@@ -1933,11 +1933,11 @@ mod imp {
 mod imp {
     #![allow(dead_code)]
 
-    pub fn target() -> Option<nectarlink_core::DeviceId> {
+    pub fn target() -> Option<cloudlink_core::DeviceId> {
         None
     }
 
-    pub fn set_target(_phone: Option<nectarlink_core::DeviceId>) {}
+    pub fn set_target(_phone: Option<cloudlink_core::DeviceId>) {}
 
     pub fn is_enabled() -> bool {
         false

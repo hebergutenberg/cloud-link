@@ -7,7 +7,7 @@ use std::pin::Pin;
 
 use cxx_qt::Threading;
 use cxx_qt_lib::QString;
-use nectarlink_actions::{Decision, Grant};
+use cloudlink_actions::{Decision, Grant};
 use serde_json::json;
 
 use crate::state::Changes;
@@ -89,9 +89,9 @@ impl cxx_qt::Initialize for qobject::Agents {
 }
 
 fn preset_of(grants: &std::collections::BTreeSet<Grant>) -> &'static str {
-    if *grants == nectarlink_actions::preset_read_only() {
+    if *grants == cloudlink_actions::preset_read_only() {
         "read_only"
-    } else if *grants == nectarlink_actions::preset_everyday() {
+    } else if *grants == cloudlink_actions::preset_everyday() {
         "everyday"
     } else {
         "custom"
@@ -143,8 +143,8 @@ impl qobject::Agents {
 
     pub fn add_agent(&self, label: &QString, name: &QString, kind: &QString, preset: &QString) -> QString {
         let grants = match String::from(preset).as_str() {
-            "everyday" => nectarlink_actions::preset_everyday(),
-            _ => nectarlink_actions::preset_read_only(),
+            "everyday" => cloudlink_actions::preset_everyday(),
+            _ => cloudlink_actions::preset_read_only(),
         };
         match crate::agents::add_client(
             &String::from(label),
@@ -193,16 +193,16 @@ impl qobject::Agents {
 
 impl qobject::Agents {
     pub fn set_access(&self, id: &QString, scope: &QString, level: &QString) {
-        let Some(scope) = nectarlink_actions::Scope::parse(&String::from(scope)) else { return };
+        let Some(scope) = cloudlink_actions::Scope::parse(&String::from(scope)) else { return };
         let level = String::from(level);
         crate::agents::update_client(&String::from(id), |c| {
             c.grants.retain(|g| g.scope != scope);
             match level.as_str() {
                 "read" => {
-                    c.grants.insert(Grant::new(scope, nectarlink_actions::Access::Read));
+                    c.grants.insert(Grant::new(scope, cloudlink_actions::Access::Read));
                 }
                 "write" => {
-                    c.grants.insert(Grant::new(scope, nectarlink_actions::Access::Write));
+                    c.grants.insert(Grant::new(scope, cloudlink_actions::Access::Write));
                 }
                 _ => {}
             }
@@ -361,8 +361,8 @@ mod tests {
     #[test]
     fn every_action_that_asks_has_a_translated_title() {
         let sheet = include_str!("../../qml/components/AgentConfirmSheet.qml");
-        for a in nectarlink_actions::registry::all() {
-            if a.confirm == nectarlink_actions::ConfirmRule::Never {
+        for a in cloudlink_actions::registry::all() {
+            if a.confirm == cloudlink_actions::ConfirmRule::Never {
                 continue;
             }
             let case = format!("case \"{}\": return qsTr(\"{}\")", a.id, a.title);

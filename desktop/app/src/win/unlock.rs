@@ -21,7 +21,7 @@ use std::{
     time::{Duration, Instant},
 };
 
-use nectarlink_core::{
+use cloudlink_core::{
     DeviceId, Error,
     unlock::{FromPhoneRefusal, Secret},
 };
@@ -1493,7 +1493,7 @@ pub async fn enroll(phone: DeviceId, password: String) -> Enrolled {
         Err(Error::Denied) => Enrolled::Declined,
         Err(Error::Offline | Error::Timeout) => Enrolled::PhoneAway,
         // Off on the phone, or the phone doesn't offer it at all.
-        Err(Error::Unsupported) if !node.peer_offers(phone, nectarlink_core::unlock::KEY) => {
+        Err(Error::Unsupported) if !node.peer_offers(phone, cloudlink_core::unlock::KEY) => {
             Enrolled::NoBiometric
         }
         Err(Error::Unsupported) => Enrolled::PhoneCant,

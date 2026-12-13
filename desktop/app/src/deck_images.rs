@@ -10,7 +10,7 @@ use std::{
     sync::Mutex,
 };
 
-use nectarlink_core::deck::{deck_image, image_id};
+use cloudlink_core::deck::{deck_image, image_id};
 
 use crate::{i18n::tr, platform::image::Bitmap};
 

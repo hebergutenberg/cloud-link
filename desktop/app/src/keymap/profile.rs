@@ -204,7 +204,7 @@ impl Profile {
         if name.is_empty() || name.chars().count() > MAX_NAME_CHARS || name.chars().any(char::is_control) {
             return Err(Invalid::Name);
         }
-        if self.app.as_deref().is_some_and(|app| !nectarlink_core::is_package_name(app)) {
+        if self.app.as_deref().is_some_and(|app| !cloudlink_core::is_package_name(app)) {
             return Err(Invalid::App);
         }
         if keys::is_button(&self.switch_key) || !keys::is_known(&self.switch_key) {

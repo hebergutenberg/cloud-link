@@ -9,7 +9,7 @@ use std::{
     time::{Duration, Instant},
 };
 
-use nectarlink_protocol::LinuxUnlockChallenge;
+use cloudlink_protocol::LinuxUnlockChallenge;
 use ring::rand::{SecureRandom, SystemRandom};
 use rustix::process::{geteuid, getuid};
 

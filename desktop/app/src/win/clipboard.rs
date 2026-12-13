@@ -75,7 +75,7 @@ const MAX_BITMAP_BYTES: usize = 160 * 1024 * 1024;
 /// What the watcher reads of a copied image for sending (#688): a PNG over
 /// what a phone takes can't be sent, and a bitmap past a 5K screen's is
 /// left alone rather than held open while tens of MB are copied.
-const WATCH_MAX_PNG_BYTES: usize = nectarlink_core::CLIP_MAX_IMAGE_BYTES as usize;
+const WATCH_MAX_PNG_BYTES: usize = cloudlink_core::CLIP_MAX_IMAGE_BYTES as usize;
 const WATCH_MAX_BITMAP_BYTES: usize = 64 * 1024 * 1024;
 /// How long the clipboard has to stay unchanged before a copy is read: apps
 /// such as Snipping Tool write in steps (a bitmap, then a PNG a few hundred
@@ -758,7 +758,7 @@ pub(crate) fn encode_cf_html(fragment: &str) -> Vec<u8> {
 pub(crate) fn decode_cf_html(bytes: &[u8]) -> Option<String> {
     let end = bytes.iter().rposition(|&b| b != 0).map_or(0, |i| i + 1);
     let raw = &bytes[..end];
-    if raw.is_empty() || raw.len() > nectarlink_core::CLIP_MAX_BYTES {
+    if raw.is_empty() || raw.len() > cloudlink_core::CLIP_MAX_BYTES {
         return None;
     }
     let text = std::str::from_utf8(raw).ok()?;
@@ -814,7 +814,7 @@ pub(crate) fn encode_cf_rtf(rtf: &str) -> Vec<u8> {
 pub(crate) fn decode_cf_rtf(bytes: &[u8]) -> Option<String> {
     let end = bytes.iter().rposition(|&b| b != 0).map_or(0, |i| i + 1);
     let raw = &bytes[..end];
-    if raw.is_empty() || raw.len() > nectarlink_core::CLIP_MAX_BYTES {
+    if raw.is_empty() || raw.len() > cloudlink_core::CLIP_MAX_BYTES {
         return None;
     }
     let s = std::str::from_utf8(raw).ok()?.trim();

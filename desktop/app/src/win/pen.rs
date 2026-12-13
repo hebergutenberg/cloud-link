@@ -14,7 +14,7 @@
 
 use std::{io, time::Instant};
 
-use nectarlink_core::{PenContact, PenSample, PenTool};
+use cloudlink_core::{PenContact, PenSample, PenTool};
 use windows::{
     Win32::{
         Foundation::{CloseHandle, E_INVALIDARG, HANDLE, POINT, RECT},

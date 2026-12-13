@@ -12,7 +12,7 @@
 
 use std::collections::HashMap;
 
-use nectarlink_core::{DeviceId, LinkState, NodeEvent, PairedDevice};
+use cloudlink_core::{DeviceId, LinkState, NodeEvent, PairedDevice};
 
 /// What a device's `LinkChanged` is, against what the app saw before.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -60,7 +60,7 @@ pub struct LinkTracker {
 
 impl LinkTracker {
     /// Sorts a `LinkChanged` for `device` and remembers it. `session` is
-    /// [`nectarlink_core::Node::session_epoch`] for the device now (`None`
+    /// [`cloudlink_core::Node::session_epoch`] for the device now (`None`
     /// when it's offline or unknown). A `replayed` link, given again after
     /// the app fell behind events, is never taken for a new round-trip time:
     /// whatever happened in between, pages get to refresh.
@@ -128,7 +128,7 @@ impl LinkTracker {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use nectarlink_core::{ConnectionPath, DeviceInfo, DeviceKind};
+    use cloudlink_core::{ConnectionPath, DeviceInfo, DeviceKind};
 
     const PHONE: DeviceId = DeviceId([1; 32]);
 

@@ -103,10 +103,10 @@ if (-not $SkipBuild) {
     if ($isArm64) {
         $env:QMAKE = Join-Path $arm64ToolDir "qmake6.exe"
         if (-not (Test-Path $env:QMAKE)) { $env:QMAKE = Join-Path $arm64ToolDir "qmake.exe" }
-        Invoke-Native "the build" { cargo build --locked --release --target aarch64-pc-windows-msvc -p nectarlink-desktop -p nectarlink-mcp -p nectarlink-vcam -p nectarlink-credprov -p nectarlink-shellmenu }
+        Invoke-Native "the build" { cargo build --locked --release --target aarch64-pc-windows-msvc -p cloudlink-desktop -p cloudlink-mcp -p cloudlink-vcam -p cloudlink-credprov -p cloudlink-shellmenu }
     } else {
         $env:PATH = "$(Join-Path $targetKit 'bin');$env:PATH"
-        Invoke-Native "the build" { cargo build --locked --release -p nectarlink-desktop -p nectarlink-mcp -p nectarlink-vcam -p nectarlink-credprov -p nectarlink-shellmenu }
+        Invoke-Native "the build" { cargo build --locked --release -p cloudlink-desktop -p cloudlink-mcp -p cloudlink-vcam -p cloudlink-credprov -p cloudlink-shellmenu }
     }
 }
 $exe = Join-Path $targetDir 'nectarlink-desktop.exe'

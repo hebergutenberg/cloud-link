@@ -21,7 +21,7 @@ use std::{
     time::{Duration, Instant},
 };
 
-use nectarlink_core::DeviceId;
+use cloudlink_core::DeviceId;
 use serde_json::json;
 
 use crate::{core_host, i18n::tr};
@@ -40,7 +40,7 @@ const QUIET_DB: f32 = -50.0;
 /// The least a level shows.
 pub const FLOOR_DB: f32 = -90.0;
 /// 16-bit mono: bytes in a second at the call's rate.
-const BYTES_PER_SECOND: usize = nectarlink_core::CALLS_AUDIO_RATE as usize * 2;
+const BYTES_PER_SECOND: usize = cloudlink_core::CALLS_AUDIO_RATE as usize * 2;
 
 /// Whether this system has a call's sound to test.
 pub fn supported() -> bool {
@@ -113,7 +113,7 @@ impl Meter {
 
 /// How long `bytes` of the call's sound last, in microseconds.
 fn duration_us(bytes: usize) -> u64 {
-    (bytes as u64 / 2) * 1_000_000 / u64::from(nectarlink_core::CALLS_AUDIO_RATE)
+    (bytes as u64 / 2) * 1_000_000 / u64::from(cloudlink_core::CALLS_AUDIO_RATE)
 }
 
 // ---- Stages ----
@@ -380,7 +380,7 @@ impl Run {
                 "native_channels": self.source.native_channels,
                 "bluetooth": self.source.bluetooth,
                 "system_volume": self.source.system_volume,
-                "rate": nectarlink_core::CALLS_AUDIO_RATE,
+                "rate": cloudlink_core::CALLS_AUDIO_RATE,
                 "channels": 1,
             },
             "output": self.output,
@@ -408,7 +408,7 @@ impl Run {
     /// What the numbers say is wrong, as codes the view words.
     fn hints(&self) -> Vec<&'static str> {
         let mut hints = Vec::new();
-        let heard = self.input.total_samples >= u64::from(nectarlink_core::CALLS_AUDIO_RATE) * 2;
+        let heard = self.input.total_samples >= u64::from(cloudlink_core::CALLS_AUDIO_RATE) * 2;
         if heard && dbfs(f64::from(self.input.loudest)) < QUIET_DB {
             hints.push("quiet");
         }
@@ -487,7 +487,7 @@ pub fn start() {
 }
 
 /// Where a loopback's sound comes back to: only while this PC asked `peer` for the test.
-pub fn sink(peer: &DeviceId) -> Option<std::sync::Arc<dyn nectarlink_core::MicSink>> {
+pub fn sink(peer: &DeviceId) -> Option<std::sync::Arc<dyn cloudlink_core::MicSink>> {
     let guard = RUN.lock().unwrap_or_else(|e| e.into_inner());
     let run = guard
         .as_ref()
@@ -501,14 +501,14 @@ fn phones() -> Phones {
         let online: Vec<_> = s
             .devices
             .iter()
-            .filter(|d| d.info.kind == nectarlink_core::DeviceKind::Phone)
-            .filter(|d| matches!(d.link, nectarlink_core::LinkState::Online { .. }))
+            .filter(|d| d.info.kind == cloudlink_core::DeviceKind::Phone)
+            .filter(|d| matches!(d.link, cloudlink_core::LinkState::Online { .. }))
             .collect();
         online
             .iter()
             .find(|d| {
                 s.matrices.get(&d.id).and_then(|m| m.state("calls.audio_test"))
-                    == Some(nectarlink_core::FeatureState::Available)
+                    == Some(cloudlink_core::FeatureState::Available)
             })
             .map(|d| Phones::OnlineWithTest(d.id))
             .unwrap_or(if online.is_empty() { Phones::None } else { Phones::OnlineWithoutTest })
@@ -564,7 +564,7 @@ async fn run_test(id: u64) {
 }
 
 /// The PC's microphone through the phone and back, until stopped.
-async fn run_loopback(id: u64, node: nectarlink_core::Node, phone: DeviceId) {
+async fn run_loopback(id: u64, node: cloudlink_core::Node, phone: DeviceId) {
     let result = async {
         let uplink = std::sync::Arc::new(
             node.call_audio_test_open(phone)
@@ -574,19 +574,19 @@ async fn run_loopback(id: u64, node: nectarlink_core::Node, phone: DeviceId) {
         let sending = uplink.clone();
         // Sending a config packet and starting the recorder block: off the runtime's threads.
         let recorder = tokio::task::spawn_blocking(move || {
-            let config = nectarlink_core::MirrorAudioConfig {
-                codec: nectarlink_core::MIRROR_PCM.into(),
-                rate: nectarlink_core::CALLS_AUDIO_RATE,
+            let config = cloudlink_core::MirrorAudioConfig {
+                codec: cloudlink_core::MIRROR_PCM.into(),
+                rate: cloudlink_core::CALLS_AUDIO_RATE,
                 channels: 1,
             };
-            sending.send(nectarlink_core::PacketKind::Config, 0, config.to_cbor());
+            sending.send(cloudlink_core::PacketKind::Config, 0, config.to_cbor());
             crate::call_audio::recorder_with(move |time_us, pcm| {
                 let now = Instant::now();
                 with_run(id, |r| {
                     r.recorded(now, &pcm);
-                    match sending.send(nectarlink_core::PacketKind::Frame, time_us, pcm) {
-                        nectarlink_core::MirrorSend::Queued => {}
-                        nectarlink_core::MirrorSend::Closed => r.stream_closed = true,
+                    match sending.send(cloudlink_core::PacketKind::Frame, time_us, pcm) {
+                        cloudlink_core::MirrorSend::Queued => {}
+                        cloudlink_core::MirrorSend::Closed => r.stream_closed = true,
                         _ => r.dropped += 1,
                     }
                 });
@@ -663,7 +663,7 @@ fn still_recording(bytes: usize, waited: Duration) -> bool {
 
 #[cfg(any(windows, target_os = "linux", target_os = "macos"))]
 fn play_back(id: u64, pcm: &[u8]) {
-    let player = match crate::platform::audio_out::Player::start(nectarlink_core::CALLS_AUDIO_RATE, 1) {
+    let player = match crate::platform::audio_out::Player::start(cloudlink_core::CALLS_AUDIO_RATE, 1) {
         Ok(player) => player,
         Err(e) => {
             tracing::warn!(error = %e, "can't play the call audio test");
@@ -710,8 +710,8 @@ impl Sink {
     }
 }
 
-impl nectarlink_core::MicSink for Sink {
-    fn config(&self, config: nectarlink_core::MirrorAudioConfig) {
+impl cloudlink_core::MicSink for Sink {
+    fn config(&self, config: cloudlink_core::MirrorAudioConfig) {
         #[cfg(any(windows, target_os = "linux", target_os = "macos"))]
         match crate::platform::audio_out::Player::start(config.rate, u16::from(config.channels)) {
             Ok(player) => *self.player.lock().unwrap_or_else(|e| e.into_inner()) = Some(player),
@@ -997,7 +997,7 @@ mod tests {
     }
 
     /// Needs a microphone and speakers: records 5 s and plays them back
-    /// (`cargo test -p nectarlink-desktop -- --ignored a_local_test_runs`).
+    /// (`cargo test -p cloudlink-desktop -- --ignored a_local_test_runs`).
     #[cfg(any(windows, target_os = "macos"))]
     #[test]
     #[ignore = "records the microphone and plays sound"]
@@ -1018,6 +1018,6 @@ mod tests {
         eprintln!("stage {stage:?}, {sent} chunks, {bytes} bytes, {returned} samples played");
         assert_eq!(stage, Stage::Done, "{:?}", with_run(id, |r| r.error.clone()));
         assert!(sent > 100);
-        assert_eq!(returned, 5 * u64::from(nectarlink_core::CALLS_AUDIO_RATE));
+        assert_eq!(returned, 5 * u64::from(cloudlink_core::CALLS_AUDIO_RATE));
     }
 }

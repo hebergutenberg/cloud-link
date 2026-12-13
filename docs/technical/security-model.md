@@ -18,7 +18,7 @@ For the full audit record and vulnerability remediation history, see [`docs/SECU
 
 ## Cryptographic Device Identity
 
-Implemented in `core/nectarlink-core/src/identity.rs`.
+Implemented in `core/cloudlink-core/src/identity.rs`.
 
 - Each installation generates a 32-byte Ed25519 secret key (`iroh::SecretKey`) using the OS CSPRNG (`rand::rng()`).
 - The corresponding 32-byte Ed25519 public key (`iroh::EndpointId`) serves as the canonical `DeviceId` (rendered in logs and URIs as z-base-32, with a 16-character `short()` prefix for UI display).
@@ -34,7 +34,7 @@ Implemented in `core/nectarlink-core/src/identity.rs`.
 
 ## Pairing Protocols (`ALPN_PAIR = "nectarlink-pair/0"`)
 
-Implemented in `core/nectarlink-protocol/src/pairing.rs` and `core/nectarlink-core/src/pairing.rs`. Pairing runs over a dedicated QUIC ALPN (`nectarlink-pair/0`) and enforces a 5-minute expiration (`PAIRING_TTL = 300s`) and a maximum of 5 failed attempts (`MAX_FAILED_ATTEMPTS = 5`) before invalidating the pairing session.
+Implemented in `core/cloudlink-protocol/src/pairing.rs` and `core/cloudlink-core/src/pairing.rs`. Pairing runs over a dedicated QUIC ALPN (`nectarlink-pair/0`) and enforces a 5-minute expiration (`PAIRING_TTL = 300s`) and a maximum of 5 failed attempts (`MAX_FAILED_ATTEMPTS = 5`) before invalidating the pairing session.
 
 ### 1. QR Code Pairing Flow
 
@@ -83,7 +83,7 @@ Every operational session connects over `ALPN_SESSION` (`"nectarlink/0"`):
 
 ## Authorization and the `CapabilityMatrix`
 
-Implemented in `core/nectarlink-core/src/features.rs`. Every paired device has an independent set of 19 feature toggles stored in the `peer_toggles` SQLite table (`DEVICE_TOGGLES`).
+Implemented in `core/cloudlink-core/src/features.rs`. Every paired device has an independent set of 19 feature toggles stored in the `peer_toggles` SQLite table (`DEVICE_TOGGLES`).
 
 ### Default-On vs Opt-In Toggles
 
@@ -107,7 +107,7 @@ When a session is connected over `ConnectionPath::Relay` (**Connect over mobile 
 
 ### Bluetooth Link
 
-Opt-in on both devices (`core/nectarlink-core/src/bluetooth.rs`). The phone listens on an RFCOMM service and the PC dials phones it's bonded with in the system's Bluetooth settings. The link carries the USB tunnel's hello and UDP-over-stream bridge, so the QUIC + TLS 1.3 session and its mutual key check are unchanged. Nothing pairs over it: a Bluetooth bond never stands in for NectarLink's own pairing. Only light message families pass (`bluetooth::allows`), with no streams or datagrams. A cable or a working network path replaces it.
+Opt-in on both devices (`core/cloudlink-core/src/bluetooth.rs`). The phone listens on an RFCOMM service and the PC dials phones it's bonded with in the system's Bluetooth settings. The link carries the USB tunnel's hello and UDP-over-stream bridge, so the QUIC + TLS 1.3 session and its mutual key check are unchanged. Nothing pairs over it: a Bluetooth bond never stands in for NectarLink's own pairing. Only light message families pass (`bluetooth::allows`), with no streams or datagrams. A cable or a working network path replaces it.
 
 ## Runtime Consent Gates
 
@@ -121,7 +121,7 @@ Even when a capability toggle is enabled, sensitive operations require interacti
 
 ## File System and Path Traversal Protections
 
-- **Incoming Transfers (`core/nectarlink-core/src/transfer.rs`)**: `is_valid_file_name` and `is_valid_folder` reject separators in names, control characters, `.` and `..`. `safe_file_name` keeps only the last path component, and `storable_name` removes what Windows treats specially (`<>:"|?*`, trailing dots and spaces, reserved device names), segment by segment, so writes stay inside the download folder.
+- **Incoming Transfers (`core/cloudlink-core/src/transfer.rs`)**: `is_valid_file_name` and `is_valid_folder` reject separators in names, control characters, `.` and `..`. `safe_file_name` keeps only the last path component, and `storable_name` removes what Windows treats specially (`<>:"|?*`, trailing dots and spaces, reserved device names), segment by segment, so writes stay inside the download folder.
 - **Storage Browser (`android/app/.../storage/PhoneStorage.kt`)**: Resolves every requested path canonically and checks it's inside the storage root and outside the blocked folders, so symlinks can't escape. `/data`, `Android/data`, `Android/obb` and NectarLink's own folders are never exposed.
 
 ## Automatic Updates and Release Verification
@@ -129,7 +129,7 @@ Even when a capability toggle is enabled, sensitive operations require interacti
 Implemented in `desktop/app/src/updater.rs` (`feed.rs`, `update_relay.rs`, `win/http.rs`, `linux/http.rs`), `desktop/installer/nectarlink.nsi` (the task's definition) and `android/app/src/main/kotlin/app/nectarlink/android/update/AppUpdater.kt`.
 
 - **Endpoint**: Both apps read their channel's signed feed, `https://raw.githubusercontent.com/thtbee/nectarlink/channels/<stable|nightly>.sig.json`, written by the release and nightly workflows, with a conditional request (`If-None-Match`). There's no other source: they don't fall back to the GitHub Releases API, which would get around the signature. 0.1.6 and older read the unsigned `<channel>.json` beside it, and fell back to the API. Over HTTPS with the OS TLS stack (`WinHTTP`, `curl` on Linux, `HttpURLConnection`). Only `https://` URLs are fetched, redirects stay on HTTPS, and responses are size-capped while they are read. No device identifiers or telemetry are sent.
-- **Signatures** (`core/nectarlink-feed-signature`): the signed feed is one file holding the feed's exact text and two signatures over it (with a fixed context string and the key's name): Ed25519 and ML-DSA-65 (FIPS 204), both from aws-lc. Both must hold against a public key built into the app, so forging one takes breaking both: Ed25519 today, ML-DSA-65 against a quantum computer. Feed and signatures travel together, so a cache can't pair a new feed with an old signature. The private key is a secret of the `feed-signing` environment (`FEED_SIGNING_KEY`), which only jobs on `main` or a release tag can use and which waits for a maintainer's approval. Only the nightly and channels workflows use it, and only in the step that signs. Channels signs only sums the release workflow attested for that tag (GitHub build provenance), so files swapped into a release afterwards are never signed (0.1.6, made before attestations, is pinned to the exact sums file it was published with); the nightly workflow signs the sums it just made itself. the signing tool is built in an earlier step without it, so no build script ever sees it. The tool refuses a key the apps don't have pinned and opens what it wrote before it's published.
+- **Signatures** (`core/cloudlink-feed-signature`): the signed feed is one file holding the feed's exact text and two signatures over it (with a fixed context string and the key's name): Ed25519 and ML-DSA-65 (FIPS 204), both from aws-lc. Both must hold against a public key built into the app, so forging one takes breaking both: Ed25519 today, ML-DSA-65 against a quantum computer. Feed and signatures travel together, so a cache can't pair a new feed with an old signature. The private key is a secret of the `feed-signing` environment (`FEED_SIGNING_KEY`), which only jobs on `main` or a release tag can use and which waits for a maintainer's approval. Only the nightly and channels workflows use it, and only in the step that signs. Channels signs only sums the release workflow attested for that tag (GitHub build provenance), so files swapped into a release afterwards are never signed (0.1.6, made before attestations, is pinned to the exact sums file it was published with); the nightly workflow signs the sums it just made itself. the signing tool is built in an earlier step without it, so no build script ever sees it. The tool refuses a key the apps don't have pinned and opens what it wrote before it's published.
 - **Keys and replacing them**: two keys are pinned. The workflows sign with the first; the second is a backup whose secret is only kept offline. If the first is lost, the environment's secret moves to the backup and installed apps keep accepting feeds without an app update; a later release then pins a new backup and drops the old key. A leak is worse: there's no revocation list, so the leaked key stays trusted by every install until it updates to a release that drops it, and whoever holds it can sign a feed for a newer version with files of their choosing, though only from this repository's releases. That release ships first, signed with the backup. A key the apps no longer pin can't sign anything they accept, and Android opens its saved copy of the feed again on every check, so a dropped key doesn't live on there either. Losing both secrets would leave installed apps unable to take a new feed until they're updated by hand.
 - **Feeds**: a feed is accepted only with schema 1, the channel it was fetched for, and a version of that channel (a stable feed lists releases only, a nightly one nightlies only). Its files are kept only when their address starts with `https://github.com/thtbee/nectarlink/releases/download/`, their name is a plain file name, and they carry a 64-digit SHA-256; the download is rejected unless it matches. So a feed can't point an updater anywhere but this repository's own release files, and without the signing key nobody can change which files and hashes it lists, not even someone who can change the repository's releases or branches.
 - **Old feeds served again** (0.1.7): each feed says when it was written, inside what's signed: `signed_at` and `seq` (both the publish time in Unix seconds, so `seq` only grows from one feed of a channel to the next and no workflow keeps a counter). Both apps remember the highest `seq` they took for each channel (the PC app in `feed-seq.json` in its data folder, Android in its update settings) and refuse a feed with a lower one, so someone who controls the connection or the `channels` branch can't hand an install an older signed feed than one it already read. A feed signed more than 180 days ago (Stable) or 60 days ago (Nightly) reads as "no update known", with a line in the log, never as an error: a stable feed can sit for months, and running the channels workflow again signs it afresh. A feed without these fields (signed before them) is read as before, and 0.1.6 and older ignore them. The signing tool refuses a feed without a current `seq` and `signed_at`. The Windows update task and the elevated update keep the highest `seq` in memory only, since they have no data folder of their own; they install nothing older than what runs anyway, and the app beside them keeps it.

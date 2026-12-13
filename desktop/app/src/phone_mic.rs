@@ -15,7 +15,7 @@ use std::{
     time::Duration,
 };
 
-use nectarlink_core::{AudioOutputDevice, DeviceId, Error, LinkState, MicSink, MirrorAudioConfig, NodeEvent};
+use cloudlink_core::{AudioOutputDevice, DeviceId, Error, LinkState, MicSink, MirrorAudioConfig, NodeEvent};
 
 use crate::{
     bridge::app::{describe, show_message},
@@ -215,7 +215,7 @@ pub fn phone() -> Option<(DeviceId, String)> {
     core_host::host().hub.read(|s| {
         let can = |id: &DeviceId| {
             s.matrices.get(id).and_then(|m| m.state("media.phone_mic"))
-                == Some(nectarlink_core::FeatureState::Available)
+                == Some(cloudlink_core::FeatureState::Available)
         };
         s.devices
             .iter()
@@ -286,7 +286,7 @@ fn after(phase: Phase, event: &NodeEvent) -> Phase {
     }
 }
 
-/// Where a phone's microphone goes: [`Platform::mic_sink`](nectarlink_core::Platform::mic_sink).
+/// Where a phone's microphone goes: [`Platform::mic_sink`](cloudlink_core::Platform::mic_sink).
 pub fn sink(peer: &DeviceId) -> Option<Arc<dyn MicSink>> {
     let sink = Arc::new(Sink {
         #[cfg(target_os = "linux")]

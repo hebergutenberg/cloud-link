@@ -1,5 +1,5 @@
 [package]
-name = "nectarlink-shellmenu"
+name = "cloudlink-shellmenu"
 description = "Send files to a phone from the first level of File Explorer's right-click menu"
 version.workspace = true
 edition.workspace = true

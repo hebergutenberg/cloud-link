@@ -266,7 +266,7 @@ composeCompiler {
     stabilityConfigurationFiles.add(project.layout.projectDirectory.file("compose_stability.conf"))
 }
 
-// ---- The Rust core (nectarlink-ffi) ----
+// ---- The Rust core (cloudlink-ffi) ----
 //
 // Built with cargo-ndk for the ABIs in `nectarlink.abis` (default: devices
 // and the x86_64 emulator), then UniFFI generates the Kotlin bindings from
@@ -285,7 +285,7 @@ object CargoPath {
         File(cargo).takeIf { it.isAbsolute }?.parentFile?.let { it.path + File.pathSeparator + System.getenv("PATH").orEmpty() }
 }
 
-/** Builds the Rust core into `<outputDir>/<abi>/libnectarlink_ffi.so`. */
+/** Builds the Rust core into `<outputDir>/<abi>/libcloudlink_ffi.so`. */
 abstract class CargoNdkBuild : DefaultTask() {
     @get:Inject abstract val exec: ExecOperations
     @get:Internal abstract val cargoBinary: Property<String>
@@ -306,7 +306,7 @@ abstract class CargoNdkBuild : DefaultTask() {
                 buildList {
                     addAll(listOf(cargoBinary.get(), "ndk", "--platform", "26", "-o", outputDir.get().asFile.path))
                     abis.get().forEach { addAll(listOf("-t", it)) }
-                    addAll(listOf("build", "--profile", "android", "--locked", "-p", "nectarlink-ffi"))
+                    addAll(listOf("build", "--profile", "android", "--locked", "-p", "cloudlink-ffi"))
                 },
             )
         }
@@ -314,7 +314,7 @@ abstract class CargoNdkBuild : DefaultTask() {
         // as shared libraries, and cargo-ndk copies them here. The core links them
         // statically and nothing loads them, so they stay out of the APK.
         outputDir.get().asFile.walk()
-            .filter { it.isFile && it.extension == "so" && it.name != "libnectarlink_ffi.so" && it.name != "libc++_shared.so" }
+            .filter { it.isFile && it.extension == "so" && it.name != "libcloudlink_ffi.so" && it.name != "libc++_shared.so" }
             .forEach { it.delete() }
     }
 }
@@ -333,7 +333,7 @@ abstract class UniffiBindgen : DefaultTask() {
             workingDir = workspace.get().asFile
             CargoPath.forCargo(cargoBinary.get())?.let { environment("PATH", it) }
             commandLine(
-                cargoBinary.get(), "run", "--quiet", "--locked", "-p", "nectarlink-ffi", "--features", "bindgen",
+                cargoBinary.get(), "run", "--quiet", "--locked", "-p", "cloudlink-ffi", "--features", "bindgen",
                 "--bin", "uniffi-bindgen", "--", "generate", "--library", library.get().asFile.path,
                 "--language", "kotlin", "--no-format", "--out-dir", outputDir.get().asFile.path,
             )
@@ -378,7 +378,7 @@ androidComponents {
         val bindgen = tasks.register<UniffiBindgen>("uniffiBindgen$suffix") {
             description = "Generates the Kotlin bindings for the Rust core."
             cargoBinary.set(cargoCommand)
-            library.set(cargo.flatMap { it.outputDir.file("${rustAbis.first()}/libnectarlink_ffi.so") })
+            library.set(cargo.flatMap { it.outputDir.file("${rustAbis.first()}/libcloudlink_ffi.so") })
             workspace.set(workspaceDir)
         }
         val fonts = tasks.register<BundleFonts>("bundleFonts$suffix") {

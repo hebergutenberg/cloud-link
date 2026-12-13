@@ -10,7 +10,7 @@ use std::process::{Command, Stdio};
 use std::sync::{OnceLock, mpsc};
 use std::time::Duration;
 
-use nectarlink_core::AudioOutputDevice;
+use cloudlink_core::AudioOutputDevice;
 
 static WATCH_STARTED: OnceLock<()> = OnceLock::new();
 

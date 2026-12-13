@@ -588,7 +588,7 @@ mod connect {
 mod tests {
     use std::io::Cursor;
 
-    use nectarlink_core::{DeviceId, MediaPlayer};
+    use cloudlink_core::{DeviceId, MediaPlayer};
 
     use super::*;
 

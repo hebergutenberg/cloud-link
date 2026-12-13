@@ -28,7 +28,7 @@ All 18 normative specification files live in [`docs/protocol/`](../protocol/v0.m
 | [`webcam.md`](../protocol/webcam.md) | `webcam.v0` | Phone-as-webcam video streaming into the Windows Media Foundation virtual camera (`nectarlink_vcam.dll`) with camera switching, resolution/FPS selection, and torch control |
 | [`proximity.md`](../protocol/proximity.md) | `proximity` | Whether the phone is near the PC: notifications held, trusted actions refused and clipboard sync paused while it's away, the beacon it judges by, and "When phone moves away" automations |
 
-## Wire Framing (`core/nectarlink-protocol/src/frame.rs`)
+## Wire Framing (`core/cloudlink-protocol/src/frame.rs`)
 
 All framed streams (the session control stream and per-service RPC headers) use unsigned LEB128 length-prefixed CBOR (`RFC 8949`):
 
@@ -77,7 +77,7 @@ A `nectarlink/0` session uses four distinct QUIC transport primitives:
 
 ## Resumable File Transfers (`files.v0`)
 
-Implemented in `core/nectarlink-core/src/transfer.rs` and specified in [`docs/protocol/files.md`](../protocol/files.md).
+Implemented in `core/cloudlink-core/src/transfer.rs` and specified in [`docs/protocol/files.md`](../protocol/files.md).
 
 ```text
 Sender                                                  Receiver
@@ -112,7 +112,7 @@ Streams remaining 73,400,320 raw bytes ─────────────�
 
 ## Real-Time Media Framing (`mirror.v0` & `webcam.v0`)
 
-Implemented in `core/nectarlink-protocol/src/video.rs` and specified in [`docs/protocol/mirror.md`](../protocol/mirror.md) and [`docs/protocol/webcam.md`](../protocol/webcam.md).
+Implemented in `core/cloudlink-protocol/src/video.rs` and specified in [`docs/protocol/mirror.md`](../protocol/mirror.md) and [`docs/protocol/webcam.md`](../protocol/webcam.md).
 
 ### Video Stream Packet Format
 

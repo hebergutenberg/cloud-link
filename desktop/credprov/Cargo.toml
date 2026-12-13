@@ -1,5 +1,5 @@
 [package]
-name = "nectarlink-credprov"
+name = "cloudlink-credprov"
 description = "Unlock a locked Windows session with the phone: the credential provider DLL and its pipe messages"
 version.workspace = true
 edition.workspace = true

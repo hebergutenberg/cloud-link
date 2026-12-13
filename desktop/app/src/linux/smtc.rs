@@ -15,7 +15,7 @@ use std::path::PathBuf;
 use std::sync::{Mutex, MutexGuard, OnceLock, mpsc};
 use std::time::{SystemTime, UNIX_EPOCH};
 
-use nectarlink_core::{DeviceId, MediaAction};
+use cloudlink_core::{DeviceId, MediaAction};
 use serde::{Deserialize, Serialize};
 use zbus::zvariant::{ObjectPath, OwnedValue, Str, Value};
 
@@ -523,7 +523,7 @@ pub fn handle_mpris_seek_offset(offset_us: i64) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use nectarlink_core::MediaPlayer;
+    use cloudlink_core::MediaPlayer;
     use std::sync::Arc;
 
     static TEST_LOCK: Mutex<()> = Mutex::new(());

@@ -21,7 +21,7 @@ use std::{
     time::{Duration, Instant},
 };
 
-use nectarlink_core::{DeviceId, Node};
+use cloudlink_core::{DeviceId, Node};
 
 use crate::bluetooth_link::{self as pace, Facts, LinkStatus, Pacer};
 use windows::{
@@ -36,12 +36,12 @@ use windows::{
     core::GUID,
 };
 
-/// [`nectarlink_core::bluetooth::SERVICE_UUID`].
+/// [`cloudlink_core::bluetooth::SERVICE_UUID`].
 const SERVICE: GUID = GUID::from_u128(0xa3f6b0e2_5c1d_4b7e_9e2a_7d4c1f8b6e53);
 const AF_BTH: u16 = 32;
 const BTHPROTO_RFCOMM: i32 = 3;
 /// How long a forwarded link waits for the core to connect: it does at once,
-/// giving up after 3 s ([`nectarlink_core::usb`]'s hello timeout).
+/// giving up after 3 s ([`cloudlink_core::usb`]'s hello timeout).
 const CORE_CONNECT_WAIT: Duration = Duration::from_secs(10);
 
 static ENABLED: AtomicBool = AtomicBool::new(false);
@@ -223,7 +223,7 @@ impl Link {
         let up = {
             let link = link.clone();
             let mut core_write = core;
-            nectarlink_core::threads::spawn("bt-link-up", move || {
+            cloudlink_core::threads::spawn("bt-link-up", move || {
                 let mut buf = vec![0u8; 16 * 1024];
                 // SAFETY: recv into a buffer this thread owns.
                 loop {
@@ -297,7 +297,7 @@ mod tests {
 
     #[test]
     fn the_service_matches_the_core() {
-        assert_eq!(format!("{SERVICE:?}").to_lowercase(), nectarlink_core::bluetooth::SERVICE_UUID);
+        assert_eq!(format!("{SERVICE:?}").to_lowercase(), cloudlink_core::bluetooth::SERVICE_UUID);
     }
 
     #[test]

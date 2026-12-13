@@ -38,7 +38,7 @@ jobs:
       contents: write  # the feed
       attestations: read  # the sums' build provenance
     steps:
-      # All of it: signing the feed builds core/nectarlink-feed-signature.
+      # All of it: signing the feed builds core/cloudlink-feed-signature.
       # The tags too, for the release's name as it was when it was tagged.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:

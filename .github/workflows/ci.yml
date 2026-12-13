@@ -28,7 +28,7 @@ env:
   CARGO_TERM_COLOR: always
   QT_VERSION: "6.12.0"
   # The crates that build without Qt or the Android NDK.
-  CORE_CRATES: -p nectarlink-protocol -p nectarlink-feed-signature -p nectarlink-core -p nectarlink-actions -p nectarlink-mcp -p nectarlink-ffi -p nectarlink-cli -p nectarlink-adb -p xtask
+  CORE_CRATES: -p cloudlink-protocol -p cloudlink-feed-signature -p cloudlink-core -p cloudlink-actions -p cloudlink-mcp -p cloudlink-ffi -p cloudlink-cli -p cloudlink-adb -p xtask
 
 jobs:
   # What the change touches (ci_surfaces.py), so a pull request builds only
@@ -144,15 +144,15 @@ jobs:
         shell: bash
         run: cargo test --locked $CORE_CRATES
       # The Android app's Kotlin bindings change only when the ffi surface
-      # does, on purpose (core/nectarlink-ffi/kotlin-bindings.sha256).
+      # does, on purpose (core/cloudlink-ffi/kotlin-bindings.sha256).
       - name: The ffi's Kotlin bindings are the recorded ones
         if: matrix.os == 'ubuntu-latest' && needs.changes.outputs.core == 'true'
-        run: python3 core/nectarlink-ffi/check-bindings.py
+        run: python3 core/cloudlink-ffi/check-bindings.py
       - name: Build and package the Linux ARM64 CLI
         if: matrix.os == 'ubuntu-24.04-arm'
         run: |
           version=$(grep -m1 '^version = ' Cargo.toml | cut -d'"' -f2)
-          cargo build --locked --release -p nectarlink-cli
+          cargo build --locked --release -p cloudlink-cli
           bash desktop/packaging/linux/build-cli-tarball.sh "$version"
       - name: Generated files are up to date
         if: matrix.os == 'ubuntu-latest'
@@ -201,9 +201,9 @@ jobs:
           arch: win64_msvc2022_64
           save: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
       - name: Clippy
-        run: cargo clippy --locked -p nectarlink-desktop -p nectarlink-vcam -p nectarlink-credprov -p nectarlink-shellmenu --all-targets -- -D warnings
+        run: cargo clippy --locked -p cloudlink-desktop -p cloudlink-vcam -p cloudlink-credprov -p cloudlink-shellmenu --all-targets -- -D warnings
       - name: Tests
-        run: cargo test --locked -p nectarlink-desktop -p nectarlink-vcam -p nectarlink-credprov -p nectarlink-shellmenu
+        run: cargo test --locked -p cloudlink-desktop -p cloudlink-vcam -p cloudlink-credprov -p cloudlink-shellmenu
       - name: QML tests
         shell: pwsh
         run: ./scripts/qml-tests.ps1
@@ -230,7 +230,7 @@ jobs:
           arch: win64_msvc2022_64
           save: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
       - name: Release build
-        run: cargo build --locked --release -p nectarlink-desktop -p nectarlink-mcp -p nectarlink-vcam -p nectarlink-credprov -p nectarlink-shellmenu
+        run: cargo build --locked --release -p cloudlink-desktop -p cloudlink-mcp -p cloudlink-vcam -p cloudlink-credprov -p cloudlink-shellmenu
       - name: Install NSIS
         shell: pwsh
         run: ./scripts/install-nsis.ps1
@@ -318,9 +318,9 @@ jobs:
           arch: clang_64
           save: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
       - name: Clippy
-        run: cargo clippy --locked -p nectarlink-desktop --all-targets -- -D warnings
+        run: cargo clippy --locked -p cloudlink-desktop --all-targets -- -D warnings
       - name: Tests
-        run: cargo test --locked -p nectarlink-desktop
+        run: cargo test --locked -p cloudlink-desktop
 
   desktop-macos-release:
     name: macOS app (release build)
@@ -346,7 +346,7 @@ jobs:
           arch: clang_64
           save: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
       - name: Release build
-        run: cargo build --locked --release -p nectarlink-desktop -p nectarlink-mcp
+        run: cargo build --locked --release -p cloudlink-desktop -p cloudlink-mcp
       # The same packaging Nightlies and releases use, for this runner's
       # architecture only (they join Apple silicon and Intel into one
       # universal app), so a broken DMG shows up here first.
@@ -442,12 +442,12 @@ jobs:
           arch: ${{ matrix.arch == 'arm64' && 'linux_gcc_arm64' || 'linux_gcc_64' }}
           save: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
       - name: Clippy
-        run: cargo clippy --locked -p nectarlink-desktop -p nectarlink-vcam -p nectarlink-credprov -p nectarlink-shellmenu -p nectarlink-pam-unlock --all-targets -- -D warnings
+        run: cargo clippy --locked -p cloudlink-desktop -p cloudlink-vcam -p cloudlink-credprov -p cloudlink-shellmenu -p cloudlink-pam-unlock --all-targets -- -D warnings
       - name: Tests
-        run: cargo test --locked -p nectarlink-desktop -p nectarlink-vcam -p nectarlink-credprov -p nectarlink-shellmenu -p nectarlink-pam-unlock
+        run: cargo test --locked -p cloudlink-desktop -p cloudlink-vcam -p cloudlink-credprov -p cloudlink-shellmenu -p cloudlink-pam-unlock
       - name: PAM authentication smoke test
         run: |
-          cargo build --locked -p nectarlink-pam-unlock
+          cargo build --locked -p cloudlink-pam-unlock
           smoke_dir=$(mktemp -d)
           trap 'rm -r -- "$smoke_dir"' EXIT
           chmod 0755 "$smoke_dir"
@@ -470,7 +470,7 @@ jobs:
         if: matrix.arch == 'x64'
         env:
           LIBAVCODEC_NO_PKG_CONFIG: "1"
-        run: env 'GSTREAMER_APP_1.0_NO_PKG_CONFIG=1' cargo check --locked -p nectarlink-desktop --tests
+        run: env 'GSTREAMER_APP_1.0_NO_PKG_CONFIG=1' cargo check --locked -p cloudlink-desktop --tests
 
   # Reports "Linux app (x64)", which main requires, when the change doesn't
   # need it (see core-skipped).
@@ -549,7 +549,7 @@ jobs:
           arch: linux_gcc_64
           save: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
       - name: Release build
-        run: cargo build --locked --release -p nectarlink-desktop -p nectarlink-mcp -p nectarlink-vcam -p nectarlink-credprov -p nectarlink-shellmenu
+        run: cargo build --locked --release -p cloudlink-desktop -p cloudlink-mcp -p cloudlink-vcam -p cloudlink-credprov -p cloudlink-shellmenu
       # The packages bundle only the Qt the app loads (qt-bundle.sh, which
       # also checks the QML modules): each library and plugin they ship must
       # find what it links in a clean system. Releases check the same (build.yml).

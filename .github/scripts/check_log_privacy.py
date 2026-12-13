@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Keeps log lines in the Rust code private by construction.
 
-The activity log (nectarlink_core::diag) hides any field it doesn't know is
+The activity log (cloudlink_core::diag) hides any field it doesn't know is
 safe, and strips folders and addresses from text. Two things it can't check
 are checked here:
 

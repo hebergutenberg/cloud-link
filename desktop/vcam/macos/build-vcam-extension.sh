@@ -50,7 +50,7 @@ esac
 
 rm -rf "${EXT_BUNDLE}"
 mkdir -p "${EXT_MACOS}"
-WORK_DIR="$(mktemp -d -t nectarlink-vcam-XXXXXX)"
+WORK_DIR="$(mktemp -d -t cloudlink-vcam-XXXXXX)"
 trap 'rm -rf "${WORK_DIR}"' EXIT
 
 # swift_build <output> <min macOS> <swiftc args...>: one slice per architecture, joined with lipo.

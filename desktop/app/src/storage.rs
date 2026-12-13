@@ -26,9 +26,9 @@ mod imp {
         time::Duration,
     };
 
-    use nectarlink_core::{DeviceId, NodeEvent};
+    use cloudlink_core::{DeviceId, NodeEvent};
     #[cfg(windows)]
-    use nectarlink_core::{LinkState, StorageEntry};
+    use cloudlink_core::{LinkState, StorageEntry};
     #[cfg(windows)]
     use windows::{
         Security::Cryptography::{BinaryStringEncoding, CryptographicBuffer},
@@ -202,10 +202,10 @@ mod imp {
     /// Reads a folder of `device`'s, at most [`LISTINGS_PER_PHONE`] at once.
     #[cfg(windows)]
     async fn list_folder(
-        node: &nectarlink_core::Node,
+        node: &cloudlink_core::Node,
         device: DeviceId,
         rel_path: &str,
-    ) -> Result<Vec<StorageEntry>, nectarlink_core::Error> {
+    ) -> Result<Vec<StorageEntry>, cloudlink_core::Error> {
         let limit = lock(&LISTINGS)
             .get_or_insert_with(HashMap::new)
             .entry(device)
@@ -574,7 +574,7 @@ mod imp {
     /// path outside the folder.
     #[cfg_attr(not(windows), allow(dead_code))]
     fn windows_can_store(name: &str) -> bool {
-        nectarlink_core::storable_name(name) == name
+        cloudlink_core::storable_name(name) == name
     }
 
     /// Converts a Unix timestamp in milliseconds to Windows FILETIME 100ns ticks
@@ -1084,10 +1084,10 @@ mod imp {
     /// A refusal (storage access off, or no All files access) isn't a network
     /// problem: it's "access denied", and NectarLink says what to turn on.
     #[cfg(windows)]
-    fn failure_status(device: DeviceId, error: &nectarlink_core::Error) -> NTSTATUS {
+    fn failure_status(device: DeviceId, error: &cloudlink_core::Error) -> NTSTATUS {
         match error {
-            nectarlink_core::Error::Denied | nectarlink_core::Error::Unsupported => {
-                explain_refusal(device, matches!(error, nectarlink_core::Error::Unsupported));
+            cloudlink_core::Error::Denied | cloudlink_core::Error::Unsupported => {
+                explain_refusal(device, matches!(error, cloudlink_core::Error::Unsupported));
                 STATUS_ACCESS_DENIED
             }
             _ => STATUS_CLOUD_NETWORK_UNAVAILABLE,
@@ -1401,8 +1401,8 @@ mod imp {
                         // must not be overwritten unseen.
                         let status = match node.storage_rename(root.device, &old_rel, &new_rel, false).await {
                             Ok(()) => STATUS_SUCCESS,
-                            Err(nectarlink_core::Error::Offline) => STATUS_CLOUD_NETWORK_UNAVAILABLE,
-                            Err(nectarlink_core::Error::Denied) => STATUS_ACCESS_DENIED,
+                            Err(cloudlink_core::Error::Offline) => STATUS_CLOUD_NETWORK_UNAVAILABLE,
+                            Err(cloudlink_core::Error::Denied) => STATUS_ACCESS_DENIED,
                             Err(e) => {
                                 tracing::warn!(error = %e, "the phone couldn't move or rename a file");
                                 STATUS_CLOUD_UNSUCCESSFUL
@@ -1444,7 +1444,7 @@ mod imp {
     #[cfg(windows)]
     async fn leave_phone_folder(
         root: &Arc<ActiveRoot>,
-        node: &nectarlink_core::Node,
+        node: &cloudlink_core::Node,
         rel: &str,
         is_dir: bool,
         to_recycle_bin: bool,
@@ -1947,13 +1947,13 @@ mod imp {
 
     /// What a delete on the phone means for Windows.
     #[cfg(windows)]
-    fn delete_status(result: nectarlink_core::Result<()>) -> NTSTATUS {
+    fn delete_status(result: cloudlink_core::Result<()>) -> NTSTATUS {
         match result {
             // Already gone from the phone: deleted, as asked.
-            Ok(()) | Err(nectarlink_core::Error::NotFound) => STATUS_SUCCESS,
-            Err(nectarlink_core::Error::Offline) => STATUS_CLOUD_NETWORK_UNAVAILABLE,
+            Ok(()) | Err(cloudlink_core::Error::NotFound) => STATUS_SUCCESS,
+            Err(cloudlink_core::Error::Offline) => STATUS_CLOUD_NETWORK_UNAVAILABLE,
             // With neither All files access nor a folder picked, the phone can't.
-            Err(nectarlink_core::Error::Denied | nectarlink_core::Error::Unsupported) => {
+            Err(cloudlink_core::Error::Denied | cloudlink_core::Error::Unsupported) => {
                 tracing::warn!("the phone doesn't let this PC delete its files");
                 STATUS_ACCESS_DENIED
             }
@@ -2038,7 +2038,7 @@ mod imp {
         lock(&root.populated_dirs).insert(rel_folder.to_owned());
 
         // A full listing (it stops at MAX_LISTED otherwise) says what's no longer there.
-        if entries.len() < nectarlink_core::MAX_STORAGE_LISTED {
+        if entries.len() < cloudlink_core::MAX_STORAGE_LISTED {
             let on_phone: HashSet<&str> = entries.iter().map(|e| e.name.as_str()).collect();
             remove_gone(&root, rel_folder, &local_dir, &on_phone);
         }
@@ -2628,7 +2628,7 @@ mod imp {
         #[cfg(windows)]
         #[test]
         fn maps_the_phone_s_answer_to_a_delete() {
-            use nectarlink_core::Error;
+            use cloudlink_core::Error;
             assert_eq!(delete_status(Ok(())), STATUS_SUCCESS);
             assert_eq!(delete_status(Err(Error::NotFound)), STATUS_SUCCESS);
             assert_eq!(delete_status(Err(Error::Offline)), STATUS_CLOUD_NETWORK_UNAVAILABLE);
@@ -2777,7 +2777,7 @@ mod imp {
 mod imp {
     #![allow(dead_code)]
 
-    use nectarlink_core::{DeviceId, NodeEvent};
+    use cloudlink_core::{DeviceId, NodeEvent};
     use std::path::{Path, PathBuf};
 
     pub fn start() {}

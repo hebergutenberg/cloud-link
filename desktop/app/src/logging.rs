@@ -2,7 +2,7 @@
 //! Logs go to `<data>\logs\nectarlink.log` and `nectarlink.1.log`, at most
 //! [`SEGMENT_BYTES`] each, so a bug report can include them. The log keeps
 //! names, messages, files, folders and addresses out by construction
-//! (`nectarlink_core::diag`).
+//! (`cloudlink_core::diag`).
 //!
 //! `RUST_LOG` changes what's logged. `NECTARLINK_LOG_FULL=1` writes every
 //! field as it is instead, for chasing a hard bug on your own PC; that log
@@ -15,7 +15,7 @@ use std::{
     sync::{Arc, Mutex, OnceLock},
 };
 
-use nectarlink_core::diag::{self, RingLayer, RingLog};
+use cloudlink_core::diag::{self, RingLayer, RingLog};
 use tracing_subscriber::{EnvFilter, Registry, fmt, prelude::*, reload};
 
 /// One of the two log files: days of normal use.
@@ -30,7 +30,7 @@ const DEFAULT_FILTER: &str = "info,iroh=warn,iroh_quinn=warn,iroh_quinn_proto=wa
 /// encoders sharing the PC's screen, clicks on the tray icons, and media commands and
 /// Open the player's app for this PC's players (#1157), and how each stroke of a phone's
 /// pen was played, at the level that says what each step did. Still within the private log's rules.
-const DETAILED_FILTER: &str = ",nectarlink_core::usb=debug,nectarlink_adb=debug,nectarlink_core::session=debug,nectarlink_core::node=debug,nectarlink_desktop::call_audio=debug,nectarlink_desktop::pc_mirror=debug,nectarlink_desktop::win::encoder_memory=debug,nectarlink_desktop::win::screen_capture=debug,nectarlink_desktop::tray_clicks=debug,nectarlink_desktop::media=debug,nectarlink_desktop::win::media_sessions=debug,nectarlink_desktop::win::player_window=debug,nectarlink_desktop::pen_player=debug,nectarlink_desktop::platform::pen=debug";
+const DETAILED_FILTER: &str = ",cloudlink_core::usb=debug,cloudlink_adb=debug,cloudlink_core::session=debug,cloudlink_core::node=debug,nectarlink_desktop::call_audio=debug,nectarlink_desktop::pc_mirror=debug,nectarlink_desktop::win::encoder_memory=debug,nectarlink_desktop::win::screen_capture=debug,nectarlink_desktop::tray_clicks=debug,nectarlink_desktop::media=debug,nectarlink_desktop::win::media_sessions=debug,nectarlink_desktop::win::player_window=debug,nectarlink_desktop::pen_player=debug,nectarlink_desktop::platform::pen=debug";
 
 /// Changes what's logged while the app runs.
 static FILTER: OnceLock<reload::Handle<EnvFilter, Registry>> = OnceLock::new();

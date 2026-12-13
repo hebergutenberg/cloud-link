@@ -15,7 +15,7 @@ use std::{
 };
 
 use data_encoding::BASE64;
-use nectarlink_core::{
+use cloudlink_core::{
     CLIP_MAX_IMAGE_BYTES, ClipKind, ClipSuggestion, ClipboardItemKind, DeviceId, Error, FeatureState,
     LinkState, Node, NodeEvent,
 };
@@ -178,7 +178,7 @@ pub fn history_json() -> String {
 
 /// One clip of the history, as QML reads it.
 fn history_item_json(
-    entry: nectarlink_core::ClipboardHistoryEntry,
+    entry: cloudlink_core::ClipboardHistoryEntry,
     image_data_url: String,
 ) -> serde_json::Value {
     let kind = match entry.kind {
@@ -206,7 +206,7 @@ fn make_thumbs(node: Node, ids: Vec<String>) {
         THUMBS_ASKED.store(true, Ordering::Release);
         return;
     }
-    let spawned = nectarlink_core::threads::spawn("clipboard-thumbs", move || {
+    let spawned = cloudlink_core::threads::spawn("clipboard-thumbs", move || {
         let mut made = false;
         for id in ids {
             let url = node
@@ -592,7 +592,7 @@ pub fn run_last_suggestion() {
             Ok(())
         }
         ClipKind::TrackingNumber => {
-            crate::platform::shell::open_url(&nectarlink_core::tracking_search_url(&suggestion.target))
+            crate::platform::shell::open_url(&cloudlink_core::tracking_search_url(&suggestion.target))
         }
         ClipKind::Email => crate::platform::shell::open_mailto(&suggestion.target),
     };
@@ -603,7 +603,7 @@ pub fn run_last_suggestion() {
 
 #[cfg(test)]
 mod tests {
-    use nectarlink_core::ClipboardHistoryEntry;
+    use cloudlink_core::ClipboardHistoryEntry;
 
     use super::*;
 

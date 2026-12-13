@@ -83,7 +83,7 @@ LINUX_BUNDLE = re.compile(
     r"^(desktop/packaging/linux/(qt-bundle|write-notices|check-libraries|build-deb|build-tarball)\.sh$"
     r"|tools/xtask/src/(notices|qt_sbom)\.rs$)"
 )
-ARM64_CLI = re.compile(r"^(core/nectarlink-cli/|desktop/packaging/linux/build-cli-tarball\.sh$)")
+ARM64_CLI = re.compile(r"^(core/cloudlink-cli/|desktop/packaging/linux/build-cli-tarball\.sh$)")
 # Core files with code for one platform, found by what they say rather than by
 # name: a cfg for Apple systems, or for 64-bit ARM.
 APPLE_CFG = re.compile(

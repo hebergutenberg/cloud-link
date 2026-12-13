@@ -294,7 +294,7 @@ pub fn session_locked() -> bool {
 /// Runs `f` outside any active Tokio runtime context so `zbus::blocking` calls
 /// (which use `zbus`'s internal Tokio `Runtime::block_on` when compiled with
 /// the `tokio` feature) never panic with "Cannot start a runtime from within a
-/// runtime" when invoked from a `nectarlink-core` worker thread.
+/// runtime" when invoked from a `cloudlink-core` worker thread.
 pub(crate) fn non_tokio<T: Send>(f: impl FnOnce() -> T + Send) -> T {
     if tokio::runtime::Handle::try_current().is_ok() {
         std::thread::scope(|s| match s.spawn(f).join() {

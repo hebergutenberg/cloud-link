@@ -109,7 +109,7 @@ then attach Qt's `qmlprofiler`:
 
 ```powershell
 $env:CXXFLAGS = "-DNECTARLINK_QML_DEBUG"
-cargo build --release -p nectarlink-desktop
+cargo build --release -p cloudlink-desktop
 Remove-Item Env:CXXFLAGS
 
 .\target\release\nectarlink-desktop.exe --data-dir $test -qmljsdebugger=port:3768,block

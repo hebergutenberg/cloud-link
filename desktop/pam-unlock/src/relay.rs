@@ -10,7 +10,7 @@ use std::{
     time::{Duration, Instant},
 };
 
-use nectarlink_protocol::LinuxUnlockChallenge;
+use cloudlink_protocol::LinuxUnlockChallenge;
 use ring::signature::{ECDSA_P256_SHA256_ASN1, UnparsedPublicKey};
 use rustix::{
     fs::{Mode, OFlags, openat},

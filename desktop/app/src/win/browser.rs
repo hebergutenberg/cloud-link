@@ -14,7 +14,7 @@
 #![allow(unsafe_code)]
 
 use super::window_capture::WindowCapture;
-use nectarlink_protocol::messages::mirror::{MAX_PREVIEW_BYTES, MAX_WINDOWS};
+use cloudlink_protocol::messages::mirror::{MAX_PREVIEW_BYTES, MAX_WINDOWS};
 use windows::{
     Win32::{
         Foundation::{CloseHandle, HWND, LPARAM, RECT},
@@ -160,7 +160,7 @@ pub fn shareable_window(id: &str) -> Option<HWND> {
     shareable_apps().take(MAX_WINDOWS).find_map(|(hwnd, candidate, _)| (candidate == id).then_some(hwnd))
 }
 
-pub fn shareable_windows(previews: bool) -> Vec<nectarlink_core::MirrorWindow> {
+pub fn shareable_windows(previews: bool) -> Vec<cloudlink_core::MirrorWindow> {
     static SNAPSHOTS: std::sync::Mutex<()> = std::sync::Mutex::new(());
     let mut apps = shareable_apps().peekable();
     let capture = (previews && apps.peek().is_some()).then(|| SNAPSHOTS.try_lock().ok()).flatten();
@@ -176,7 +176,7 @@ pub fn shareable_windows(previews: bool) -> Vec<nectarlink_core::MirrorWindow> {
                     Vec::new()
                 };
             remaining -= preview.len();
-            nectarlink_core::MirrorWindow { id, title, preview }
+            cloudlink_core::MirrorWindow { id, title, preview }
         })
         .collect()
 }

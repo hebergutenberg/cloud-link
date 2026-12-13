@@ -1,5 +1,5 @@
 [package]
-name = "nectarlink-vcam"
+name = "cloudlink-vcam"
 description = "NectarLink virtual camera for DirectShow and Media Foundation"
 version.workspace = true
 edition.workspace = true

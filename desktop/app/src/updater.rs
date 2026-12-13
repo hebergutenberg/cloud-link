@@ -846,7 +846,7 @@ fn quiet() -> bool {
         s.transfers.iter().any(|t| {
             matches!(
                 t.transfer.state,
-                nectarlink_core::TransferState::Running | nectarlink_core::TransferState::Waiting
+                cloudlink_core::TransferState::Running | cloudlink_core::TransferState::Waiting
             )
         })
     });

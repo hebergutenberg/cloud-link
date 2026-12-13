@@ -15,7 +15,7 @@ use std::{
     time::{Duration, Instant, SystemTime, UNIX_EPOCH},
 };
 
-use nectarlink_core::{MediaAction, MediaError, MediaPlayer};
+use cloudlink_core::{MediaAction, MediaError, MediaPlayer};
 use windows::{
     ApplicationModel::AppInfo,
     Foundation::TypedEventHandler,

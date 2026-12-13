@@ -19,7 +19,7 @@ use windows::Win32::{
 };
 
 /// This process's threads, handles and memory now, and the system's memory,
-/// for [`nectarlink_core::diag::crash::set_resource_probe`].
+/// for [`cloudlink_core::diag::crash::set_resource_probe`].
 pub fn describe() -> Option<String> {
     let mut handles = 0u32;
     // SAFETY: the current process's pseudo-handle; the count goes to a local.

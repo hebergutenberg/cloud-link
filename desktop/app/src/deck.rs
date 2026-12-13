@@ -13,7 +13,7 @@ use std::{
     time::{Duration, SystemTime},
 };
 
-use nectarlink_core::{
+use cloudlink_core::{
     DeckAction, DeckConfig, DeckLayout, DeckPageConfig, DeckState, DeckTileConfig, DeviceId, KeyMod,
     deck_colors, deck_icons, deck_kinds,
 };
@@ -53,7 +53,7 @@ fn sample_live_state() -> DeckState {
     let (wifi, bluetooth) = platform::radios::read();
     let mut output_devices = platform::audio::output_devices();
     if crate::pc_audio_stream::is_enabled() {
-        output_devices.push(nectarlink_core::AudioOutputDevice {
+        output_devices.push(cloudlink_core::AudioOutputDevice {
             id: "nectarlink:phone_speaker".to_owned(),
             name: "Phone speaker (NectarLink)".to_owned(),
             is_default: false,
@@ -300,14 +300,14 @@ pub async fn refresh_live_state() {
     }
 }
 
-fn update_local_media_playing(players: &[nectarlink_core::MediaPlayer]) -> bool {
+fn update_local_media_playing(players: &[cloudlink_core::MediaPlayer]) -> bool {
     HAS_MEDIA_SESSION.store(!players.is_empty(), Ordering::Relaxed);
     let playing = players.iter().any(|p| p.playing);
     MEDIA_PLAYING.swap(playing, Ordering::Relaxed) != playing
 }
 
 /// Called by `crate::media::local_changed` when the PC's SMTC media sessions change.
-pub fn on_local_media_changed(players: &[nectarlink_core::MediaPlayer]) {
+pub fn on_local_media_changed(players: &[cloudlink_core::MediaPlayer]) {
     if update_local_media_playing(players) {
         core_host::spawn(async {
             refresh_live_state().await;
@@ -372,7 +372,7 @@ pub fn handle_press(peer: &DeviceId, tile_id: &str) -> Result<(), String> {
 /// Whether `peer` may run Deck tiles with shell commands (its `commands` toggle).
 fn commands_allowed(peer: &DeviceId) -> bool {
     core_host::node().and_then(|node| node.device_toggles(*peer).ok()).is_some_and(|toggles| {
-        toggles.iter().any(|(name, on)| *name == nectarlink_core::DECK_COMMANDS_TOGGLE && *on)
+        toggles.iter().any(|(name, on)| *name == cloudlink_core::DECK_COMMANDS_TOGGLE && *on)
     })
 }
 
@@ -380,10 +380,10 @@ fn commands_allowed(peer: &DeviceId) -> bool {
 /// (`Platform::set_pc_audio`).
 pub fn handle_set_audio(peer: &DeviceId, volume: Option<u8>, muted: Option<bool>) -> Result<(), String> {
     if let Some(level) = volume {
-        if level == nectarlink_core::deck::PHONE_SPEAKER_OFF
-            || level == nectarlink_core::deck::PHONE_SPEAKER_ON
+        if level == cloudlink_core::deck::PHONE_SPEAKER_OFF
+            || level == cloudlink_core::deck::PHONE_SPEAKER_ON
         {
-            let on = level == nectarlink_core::deck::PHONE_SPEAKER_ON;
+            let on = level == cloudlink_core::deck::PHONE_SPEAKER_ON;
             // Everything the PC plays, a call's other side too, would go to the
             // phone: one this PC hasn't allowed asks here first. Stopping never asks.
             if on && !crate::settings::pc_audio_phones().contains(&peer.to_string()) {
@@ -560,9 +560,9 @@ fn execute_action(action: &DeckAction) -> Result<(), String> {
             platform::input::press_key("tab", &[KeyMod::Alt]);
             Ok(())
         }
-        DeckAction::ZoomIn => crate::magnifier::apply(nectarlink_core::MagnifyAction::In),
-        DeckAction::ZoomOut => crate::magnifier::apply(nectarlink_core::MagnifyAction::Out),
-        DeckAction::MagnifierOff => crate::magnifier::apply(nectarlink_core::MagnifyAction::Off),
+        DeckAction::ZoomIn => crate::magnifier::apply(cloudlink_core::MagnifyAction::In),
+        DeckAction::ZoomOut => crate::magnifier::apply(cloudlink_core::MagnifyAction::Out),
+        DeckAction::MagnifierOff => crate::magnifier::apply(cloudlink_core::MagnifyAction::Off),
         DeckAction::Screenshot => {
             #[cfg(target_os = "linux")]
             {
@@ -617,7 +617,7 @@ fn execute_action(action: &DeckAction) -> Result<(), String> {
 
 /// Runs a macro's steps in order, pausing after each as set. A step that
 /// fails is logged and the rest still run, as with keys pressed by hand.
-fn run_macro(steps: &[nectarlink_core::deck::MacroStep]) {
+fn run_macro(steps: &[cloudlink_core::deck::MacroStep]) {
     for (i, step) in steps.iter().enumerate() {
         if let Err(e) = execute_action(&step.action) {
             tracing::info!(step = i, kind = step.action.kind(), error = %e, "a macro step didn't run");
@@ -650,7 +650,7 @@ fn new_tile_id(existing: &mut HashSet<String>, legacy_id: Option<&str>) -> Strin
         let mut uuid: [u8; 16] = rand::random();
         uuid[6] = (uuid[6] & 0x0f) | 0x40;
         uuid[8] = (uuid[8] & 0x3f) | 0x80;
-        let uuid = nectarlink_core::beacon::uuid_string(&uuid);
+        let uuid = cloudlink_core::beacon::uuid_string(&uuid);
         let id = if let Some(old) = legacy_id { format!("{old}.{uuid}") } else { uuid };
         if existing.insert(id.clone()) {
             return id;
@@ -707,7 +707,7 @@ pub fn add_page(name: &str) -> String {
     let page_name = if trimmed.is_empty() { "New Page" } else { trimmed };
     let mut created_id = String::new();
     commit_config(|cfg| {
-        if cfg.pages.len() >= nectarlink_core::MAX_DECK_PAGES {
+        if cfg.pages.len() >= cloudlink_core::MAX_DECK_PAGES {
             return;
         }
         let ids: Vec<String> = cfg.pages.iter().map(|p| p.id.clone()).collect();
@@ -890,14 +890,14 @@ pub struct EditorStep {
 
 /// A macro's steps from the editor's JSON list (#490), each checked as its
 /// own action, with the step's number in what's wrong.
-pub fn build_macro_steps(json: &str) -> Result<Vec<nectarlink_core::MacroStep>, String> {
+pub fn build_macro_steps(json: &str) -> Result<Vec<cloudlink_core::MacroStep>, String> {
     let steps: Vec<EditorStep> =
         serde_json::from_str(json).map_err(|_| tr!("Deck", "Add the macro's steps."))?;
     if steps.is_empty() {
         return Err(tr!("Deck", "Add the macro's steps."));
     }
-    if steps.len() > nectarlink_core::MAX_MACRO_STEPS {
-        return Err(tr!("Deck", "A macro can have up to %1 steps.", nectarlink_core::MAX_MACRO_STEPS));
+    if steps.len() > cloudlink_core::MAX_MACRO_STEPS {
+        return Err(tr!("Deck", "A macro can have up to %1 steps.", cloudlink_core::MAX_MACRO_STEPS));
     }
     let mut out = Vec::with_capacity(steps.len());
     for (i, step) in steps.iter().enumerate() {
@@ -906,12 +906,12 @@ pub fn build_macro_steps(json: &str) -> Result<Vec<nectarlink_core::MacroStep>, 
         if !action.fits_in_macro() {
             return Err(tr!("Deck", "Step %1: restart, shut down and macros can't be steps.", i + 1));
         }
-        if step.delay > nectarlink_core::MAX_MACRO_DELAY_MS {
+        if step.delay > cloudlink_core::MAX_MACRO_DELAY_MS {
             return Err(tr!("Deck", "Step %1: wait at most 10 seconds.", i + 1));
         }
-        out.push(nectarlink_core::MacroStep { action, delay_ms: step.delay });
+        out.push(cloudlink_core::MacroStep { action, delay_ms: step.delay });
     }
-    if out.iter().map(|s| s.delay_ms).sum::<u32>() > nectarlink_core::MAX_MACRO_TOTAL_DELAY_MS {
+    if out.iter().map(|s| s.delay_ms).sum::<u32>() > cloudlink_core::MAX_MACRO_TOTAL_DELAY_MS {
         return Err(tr!("Deck", "A macro can wait 30 seconds in all."));
     }
     Ok(out)
@@ -986,7 +986,7 @@ pub fn save_tile(
             return;
         };
         if tile_id.is_empty() {
-            if page.tiles.len() >= nectarlink_core::MAX_DECK_TILES_PER_PAGE {
+            if page.tiles.len() >= cloudlink_core::MAX_DECK_TILES_PER_PAGE {
                 err = Some(tr!("Deck", "This page already has the maximum number of tiles (24)."));
                 return;
             }
@@ -1140,7 +1140,7 @@ mod tests {
 
     #[test]
     fn local_media_playing_change_only_triggers_on_transitions() {
-        let player = |playing| nectarlink_core::MediaPlayer {
+        let player = |playing| cloudlink_core::MediaPlayer {
             id: "player.1".into(),
             app: "Browser".into(),
             title: Some("Track".into()),

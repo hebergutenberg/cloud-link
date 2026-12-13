@@ -11,7 +11,7 @@
 
 use std::sync::Mutex;
 
-use nectarlink_core::{
+use cloudlink_core::{
     ButtonAction, DeviceId, MouseButton, PointerAt, PointerEdge, PointerMove, PointerScreen,
 };
 

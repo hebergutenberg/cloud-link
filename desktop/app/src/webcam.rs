@@ -23,7 +23,7 @@ use std::{
     time::{Duration, Instant},
 };
 
-use nectarlink_core::{
+use cloudlink_core::{
     DeviceId, Error, FeatureState, MIRROR_SCREEN, MirrorConfig, MirrorSink, MirrorStart, NodeEvent,
     WebcamConfig, WebcamSink, WebcamStart,
 };
@@ -386,14 +386,14 @@ pub fn selected_phone() -> Option<DeviceId> {
             && app
                 .devices
                 .iter()
-                .any(|d| d.id == id && matches!(d.link, nectarlink_core::LinkState::Online { .. }))
+                .any(|d| d.id == id && matches!(d.link, cloudlink_core::LinkState::Online { .. }))
         {
             return Some(id);
         }
         if let Some(online_id) = app
             .devices
             .iter()
-            .find(|d| matches!(d.link, nectarlink_core::LinkState::Online { .. }))
+            .find(|d| matches!(d.link, cloudlink_core::LinkState::Online { .. }))
             .map(|d| d.id)
         {
             return Some(online_id);
@@ -691,7 +691,7 @@ fn torch_on_start(device: DeviceId) {
     }
     let Some(node) = core_host::node() else { return };
     core_host::spawn(async move {
-        let on = nectarlink_core::PhoneToggleValue::Bool(true);
+        let on = cloudlink_core::PhoneToggleValue::Bool(true);
         if let Err(error) = node.set_phone_toggle(device, "flashlight".into(), on).await {
             tracing::info!(%error, "couldn't turn the webcam's torch on");
         }
@@ -1082,7 +1082,7 @@ enum RemoteStop {
 }
 
 impl RemoteStop {
-    async fn send(self, node: &nectarlink_core::Node) {
+    async fn send(self, node: &cloudlink_core::Node) {
         match self {
             RemoteStop::Camera(device) => node.webcam_stop(device).await,
             RemoteStop::Screen(device) => node.mirror_stop(device, MIRROR_SCREEN).await,
@@ -1534,7 +1534,7 @@ pub fn on_event(event: &NodeEvent) {
                 core_host::host().hub.changed(Changes::WEBCAM);
             }
         }
-        NodeEvent::LinkChanged { device, link: nectarlink_core::LinkState::Offline { .. } }
+        NodeEvent::LinkChanged { device, link: cloudlink_core::LinkState::Offline { .. } }
         | NodeEvent::DeviceRemoved(device) => {
             let changed = state(|s| {
                 if matches!(

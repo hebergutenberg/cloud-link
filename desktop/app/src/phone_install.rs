@@ -198,7 +198,7 @@ fn adb_name() -> &'static str {
 pub fn init(data: &Path) {
     let adb = tools_dir(data).join(adb_name());
     if adb.is_file() {
-        nectarlink_adb::set_fallback_adb(Some(adb));
+        cloudlink_adb::set_fallback_adb(Some(adb));
     }
 }
 
@@ -222,7 +222,7 @@ fn update(f: impl FnOnce(&mut Status)) {
 }
 
 fn server() -> std::net::SocketAddr {
-    nectarlink_adb::configured_server()
+    cloudlink_adb::configured_server()
 }
 
 /// The page opened (`true`) or closed: phones are watched only while it's open.
@@ -259,7 +259,7 @@ fn look(started_server_at: &mut Option<Instant>) {
         });
         return;
     }
-    let adb = nectarlink_adb::locate_adb();
+    let adb = cloudlink_adb::locate_adb();
     let own = adb.as_deref().is_some_and(|a| data_dir().is_some_and(|d| a.starts_with(tools_dir(&d))));
     update(|s| {
         s.usb_off = false;
@@ -275,22 +275,22 @@ fn look(started_server_at: &mut Option<Instant>) {
         update(|s| s.server = false);
         return;
     }
-    let mut answering = nectarlink_adb::server_answers(server());
+    let mut answering = cloudlink_adb::server_answers(server());
     // Started at most every 15 s: a server that won't start shouldn't be retried in a loop.
     if !answering && started_server_at.is_none_or(|at| at.elapsed() > Duration::from_secs(15)) {
         *started_server_at = Some(Instant::now());
-        nectarlink_adb::start_server(server());
-        answering = nectarlink_adb::server_answers(server());
+        cloudlink_adb::start_server(server());
+        answering = cloudlink_adb::server_answers(server());
     }
     update(|s| s.server = answering);
     if !answering {
         return;
     }
-    let devices = block_on(nectarlink_adb::list_devices(server())).unwrap_or_default();
+    let devices = block_on(cloudlink_adb::list_devices(server())).unwrap_or_default();
     let mut phones: Vec<Phone> = Vec::new();
     for device in devices {
         // Phones on a cable, and the emulator; not phones adb reaches over Wi-Fi.
-        if nectarlink_adb::is_network_serial(&device.serial) {
+        if cloudlink_adb::is_network_serial(&device.serial) {
             continue;
         }
         let state = match device.state.as_str() {
@@ -348,7 +348,7 @@ fn due(serial: &str) -> bool {
 
 /// Reads a ready phone's maker, model and Android version.
 fn describe(phone: &mut Phone) {
-    let said = block_on(nectarlink_adb::shell_output(
+    let said = block_on(cloudlink_adb::shell_output(
         server(),
         &phone.serial,
         "getprop ro.product.manufacturer; getprop ro.product.model; \
@@ -387,7 +387,7 @@ fn phone_name(maker: &str, model: &str) -> Option<String> {
 
 /// The phone app's version on `serial`, `None` when it isn't installed.
 fn installed_version(serial: &str) -> Option<String> {
-    let said = block_on(nectarlink_adb::shell_output(
+    let said = block_on(cloudlink_adb::shell_output(
         server(),
         serial,
         &format!("dumpsys package {PACKAGE} | grep -m1 versionName"),
@@ -515,8 +515,8 @@ pub fn get_tools() {
         match result {
             Ok(adb) => {
                 tracing::info!(adb = %adb.display(), "downloaded Android's USB tools");
-                nectarlink_adb::set_fallback_adb(Some(adb));
-                nectarlink_adb::start_server(server());
+                cloudlink_adb::set_fallback_adb(Some(adb));
+                cloudlink_adb::start_server(server());
                 update(|s| s.tools = Tools::Ready { own: true });
             }
             Err(e) => {
@@ -744,7 +744,7 @@ fn problem_for(reason: &str) -> Problem {
 
 /// Installs the newest phone app on `serial` and opens it.
 pub fn install(serial: String) {
-    if !nectarlink_adb::is_serial_allowed(&serial) || BUSY.swap(true, Ordering::AcqRel) {
+    if !cloudlink_adb::is_serial_allowed(&serial) || BUSY.swap(true, Ordering::AcqRel) {
         return;
     }
     let _ = std::thread::Builder::new().name("phone-install".into()).spawn(move || {
@@ -776,7 +776,7 @@ fn install_now(serial: &str) -> Result<String, Problem> {
     update(|s| s.job = Job::Downloading { serial: serial.to_owned(), done: 0, total: 0 });
     let (version, apk) = phone_app(serial)?;
     let mut last = Instant::now();
-    let answer = block_on(nectarlink_adb::install_apk(server(), serial, &apk, |done, total| {
+    let answer = block_on(cloudlink_adb::install_apk(server(), serial, &apk, |done, total| {
         if last.elapsed() > Duration::from_millis(100) || done == total {
             last = Instant::now();
             update(|s| {
@@ -789,7 +789,7 @@ fn install_now(serial: &str) -> Result<String, Problem> {
         }
     }))
     .map_err(|e| Problem::Lost(e.to_string()))?;
-    if let Some(reason) = nectarlink_adb::install_failure(&answer) {
+    if let Some(reason) = cloudlink_adb::install_failure(&answer) {
         tracing::info!(reason, "the phone didn't take the app");
         return Err(problem_for(&reason));
     }
@@ -800,31 +800,31 @@ fn install_now(serial: &str) -> Result<String, Problem> {
 
 /// Opens the phone app on `serial`.
 pub fn open_on_phone(serial: &str) {
-    if !nectarlink_adb::is_serial_allowed(serial) {
+    if !cloudlink_adb::is_serial_allowed(serial) {
         return;
     }
     // Woken first: started on a sleeping phone, it opens out of sight.
     let command =
         format!("input keyevent KEYCODE_WAKEUP; monkey -p {PACKAGE} -c android.intent.category.LAUNCHER 1");
-    let _ = block_on(nectarlink_adb::shell_output(server(), serial, &command, 4096));
+    let _ = block_on(cloudlink_adb::shell_output(server(), serial, &command, 4096));
 }
 
 /// Removes the phone app (another build of it, signed differently) from
 /// `serial`, then installs this one.
 pub fn replace(serial: String) {
-    if !nectarlink_adb::is_serial_allowed(&serial) || BUSY.swap(true, Ordering::AcqRel) {
+    if !cloudlink_adb::is_serial_allowed(&serial) || BUSY.swap(true, Ordering::AcqRel) {
         return;
     }
     let _ = std::thread::Builder::new().name("phone-install".into()).spawn(move || {
         update(|s| s.job = Job::Uninstalling { serial: serial.clone() });
-        let answer = block_on(nectarlink_adb::uninstall(server(), &serial, PACKAGE));
+        let answer = block_on(cloudlink_adb::uninstall(server(), &serial, PACKAGE));
         BUSY.store(false, Ordering::Release);
         match answer {
-            Ok(answer) if nectarlink_adb::install_failure(&answer).is_none() => install(serial),
+            Ok(answer) if cloudlink_adb::install_failure(&answer).is_none() => install(serial),
             Ok(answer) => update(|s| {
                 s.job = Job::Failed {
                     serial: serial.clone(),
-                    problem: Problem::Other(nectarlink_adb::install_failure(&answer).unwrap_or_default()),
+                    problem: Problem::Other(cloudlink_adb::install_failure(&answer).unwrap_or_default()),
                 }
             }),
             Err(e) => update(|s| {

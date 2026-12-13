@@ -39,7 +39,7 @@ fi
 BIN_PATH="${BIN_PATH:-${REPO_ROOT}/target/release/nectarlink-desktop}"
 if [[ ! -f "${BIN_PATH}" ]]; then
     echo "Building nectarlink-desktop (release)..."
-    (cd "${REPO_ROOT}" && cargo build --release -p nectarlink-desktop -p nectarlink-mcp)
+    (cd "${REPO_ROOT}" && cargo build --release -p cloudlink-desktop -p cloudlink-mcp)
 fi
 
 STAGE_DIR="$(mktemp -d -t nectarlink-deb-XXXXXX)"

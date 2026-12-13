@@ -7,7 +7,7 @@
 
 use std::{collections::HashMap, sync::Mutex};
 
-use nectarlink_core::NodeEvent;
+use cloudlink_core::NodeEvent;
 
 use crate::{
     core_host,

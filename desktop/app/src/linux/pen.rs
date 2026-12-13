@@ -17,7 +17,7 @@ use std::{
     time::Instant,
 };
 
-use nectarlink_core::{PenContact, PenSample, PenTool};
+use cloudlink_core::{PenContact, PenSample, PenTool};
 
 use super::input::{
     EV_KEY, EV_SYN, InputEvent, InputId, SYN_REPORT, UI_DEV_CREATE, UI_DEV_DESTROY, UI_DEV_SETUP,

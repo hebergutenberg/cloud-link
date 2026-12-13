@@ -13,7 +13,7 @@ use std::{
 
 use cxx_qt::{CxxQtType, Threading};
 use cxx_qt_lib::{QByteArray, QHash, QHashPair_i32_QByteArray, QList, QModelIndex, QString, QUrl, QVariant};
-use nectarlink_core::{DeviceId, LinkState, TimelineEntry, TimelineKind, TimelineQuery};
+use cloudlink_core::{DeviceId, LinkState, TimelineEntry, TimelineKind, TimelineQuery};
 use serde_json::json;
 
 use super::{
@@ -353,7 +353,7 @@ impl qobject::ChatModel {
             .unwrap_or_default();
         let node = core_host::node();
         let supported = match (peer, &node) {
-            (Some(id), Some(node)) => node.peer_offers(id, nectarlink_protocol::messages::chat::CAP),
+            (Some(id), Some(node)) => node.peer_offers(id, cloudlink_protocol::messages::chat::CAP),
             _ => false,
         };
         self.as_mut().set_device_name(QString::from(&name));
@@ -574,7 +574,7 @@ fn local_path(url: &QString) -> Option<PathBuf> {
 
 /// Saves a copy of the file at `from` as `to`, off the UI thread.
 fn save_copy(from: PathBuf, to: PathBuf) {
-    nectarlink_core::threads::spawn("chat-save-copy", move || {
+    cloudlink_core::threads::spawn("chat-save-copy", move || {
         if !from.exists() {
             return show_message(tr!("Chat", "That file was moved or deleted."));
         }
@@ -596,7 +596,7 @@ fn save_copy(from: PathBuf, to: PathBuf) {
 
 /// The latest `limit` items in the chat with `peer`, newest first, and
 /// whether there are older ones.
-fn read_chat(node: &nectarlink_core::Node, peer: DeviceId, limit: u32) -> (Vec<TimelineEntry>, bool) {
+fn read_chat(node: &cloudlink_core::Node, peer: DeviceId, limit: u32) -> (Vec<TimelineEntry>, bool) {
     let lists = KINDS.iter().map(|&kind| read_kind(node, peer, kind, limit)).collect();
     newest_first(lists, limit as usize)
 }
@@ -604,7 +604,7 @@ fn read_chat(node: &nectarlink_core::Node, peer: DeviceId, limit: u32) -> (Vec<T
 /// The latest `limit` entries of `kind` with `peer`, newest first, and
 /// whether there are older ones.
 fn read_kind(
-    node: &nectarlink_core::Node,
+    node: &cloudlink_core::Node,
     peer: DeviceId,
     kind: TimelineKind,
     limit: u32,
@@ -613,7 +613,7 @@ fn read_kind(
     let mut has_more = false;
     let mut offset = 0u32;
     while offset < limit {
-        let chunk = (limit - offset).min(nectarlink_core::MAX_TIMELINE_PAGE_LIMIT);
+        let chunk = (limit - offset).min(cloudlink_core::MAX_TIMELINE_PAGE_LIMIT);
         let query =
             TimelineQuery { kind: Some(kind), device: Some(peer), search: None, offset, limit: chunk };
         let Ok(page) = node.timeline_page(&query) else { break };

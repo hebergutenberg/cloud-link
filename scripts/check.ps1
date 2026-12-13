@@ -83,9 +83,9 @@ try {
     if ($Core) {
         # Keep in sync with CORE_CRATES in .github/workflows/ci.yml.
         $coreCrates = @(
-            "-p", "nectarlink-protocol", "-p", "nectarlink-feed-signature", "-p", "nectarlink-core",
-            "-p", "nectarlink-actions", "-p", "nectarlink-mcp", "-p", "nectarlink-ffi",
-            "-p", "nectarlink-cli", "-p", "nectarlink-adb", "-p", "xtask"
+            "-p", "cloudlink-protocol", "-p", "cloudlink-feed-signature", "-p", "cloudlink-core",
+            "-p", "cloudlink-actions", "-p", "cloudlink-mcp", "-p", "cloudlink-ffi",
+            "-p", "cloudlink-cli", "-p", "cloudlink-adb", "-p", "xtask"
         )
         Invoke-Step "Core Clippy" { cargo clippy --locked @coreCrates --all-targets -- -D warnings }
         if (-not $Fast) {
@@ -116,7 +116,7 @@ try {
                 & $pythonExe @pythonOptions scripts/move-check.py --self-test
                 if ($LASTEXITCODE -eq 0) { & $pythonExe @pythonOptions scripts/check-qml-files.py }
             }
-            Invoke-Step "FFI Kotlin bindings" { & $pythonExe @pythonOptions core/nectarlink-ffi/check-bindings.py }
+            Invoke-Step "FFI Kotlin bindings" { & $pythonExe @pythonOptions core/cloudlink-ffi/check-bindings.py }
         } else {
             # CI runs these, so -Core doesn't pass without them.
             Invoke-Step "Python checks" { throw "Python 3 wasn't found: the log privacy, QML file and ffi binding checks need it." }

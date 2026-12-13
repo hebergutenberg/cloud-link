@@ -19,7 +19,7 @@
 
 use std::collections::HashSet;
 
-use nectarlink_core::TouchAction;
+use cloudlink_core::TouchAction;
 
 use super::profile::{Item, Profile};
 
@@ -249,7 +249,7 @@ impl Engine {
             .filter_map(|t| t.finger)
             .chain(self.sticks.iter().filter_map(|s| s.finger))
             .collect();
-        (FIRST_FINGER..=nectarlink_core::MIRROR_MAX_POINTER).find(|f| !used.contains(f))
+        (FIRST_FINGER..=cloudlink_core::MIRROR_MAX_POINTER).find(|f| !used.contains(f))
     }
 }
 

@@ -11,7 +11,7 @@ For end-user setup and feature guides, see [docs/guide/README.md](../guide/READM
 | [Architecture](architecture.md) | Crate layout, runtime topology, discovery and transport (`Lan`, `Usb`, `Relay`), Android elevated helper, Windows Media Foundation virtual camera, and perceptual OKLab color engine |
 | [Security Model](security-model.md) | Ed25519 device identity, OS key protection (Windows DPAPI tied to user account and Android Keystore AES-256-GCM), QR and 6-digit pairing protocols, `CapabilityMatrix`, consent gates, update checks, and localhost HTTP API isolation |
 | [Protocol Overview](protocol-overview.md) | `nectarlink/0` wire framing (LEB128 + CBOR), QUIC stream taxonomy, control handshake, resumable BLAKE3 file transfers, real-time media framing, and index of the 18 specification files in [`docs/protocol/`](../protocol/v0.md) |
-| [Storage and Retention](storage-and-retention.md) | SQLite schema v8 (`core/nectarlink-core/src/store.rs`), timeline and `MessagingStyle` conversation caches, persistent FIFO send queue (`send_queue`), and `KeyProtector`-encrypted clipboard history |
+| [Storage and Retention](storage-and-retention.md) | SQLite schema v8 (`core/cloudlink-core/src/store.rs`), timeline and `MessagingStyle` conversation caches, persistent FIFO send queue (`send_queue`), and `KeyProtector`-encrypted clipboard history |
 | [Performance Budgets](performance-budgets.md) | Startup, memory, CPU, transport, and latency targets from [`docs/PERFORMANCE.md`](../PERFORMANCE.md), measured benchmarks, and key root-cause engineering optimizations |
 | [Building and Testing](building-and-testing.md) | Pinned toolchains (`Rust 1.97+`, `Qt 6.12`, `Android compileSdk 37.1 / minSdk 26`, `JDK 17+`), `cargo xtask` automation, PowerShell verification scripts, and test suites |
 | [Measuring Smoothness](measuring-smoothness.md) | The desktop app's frame log, Qt's render timings, PresentMon and the QML profiler, on a test instance with its own `--data-dir` |
@@ -25,13 +25,13 @@ nectarlink/
 ├── Cargo.toml                  Workspace manifest and shared dependency versions
 ├── rust-toolchain.toml         Exact Rust toolchain (1.100.0; MSRV 1.97, 2024 edition); builds add their targets
 ├── core/
-│   ├── nectarlink-protocol/    Wire framing, CBOR envelopes, capability constants, SAS derivation
-│   ├── nectarlink-core/        QUIC node, ADB/USB tunnel, session engine, SQLite store, send queue, OKLab palette
-│   ├── nectarlink-ffi/         UniFFI 0.32 bindings exposing nectarlink-core to Kotlin
-│   ├── nectarlink-adb/         ADB host protocol client for USB device tracking and port forwarding
-│   ├── nectarlink-actions/     Agent action registry and request gateway
-│   ├── nectarlink-mcp/         MCP server and CLI (`nectarlink-agent`) forwarding to the app's agent gateway
-│   └── nectarlink-cli/         Headless CLI (`nectarlink`) for pairing, file transfer, notify-when, and testing
+│   ├── cloudlink-protocol/    Wire framing, CBOR envelopes, capability constants, SAS derivation
+│   ├── cloudlink-core/        QUIC node, ADB/USB tunnel, session engine, SQLite store, send queue, OKLab palette
+│   ├── cloudlink-ffi/         UniFFI 0.32 bindings exposing cloudlink-core to Kotlin
+│   ├── cloudlink-adb/         ADB host protocol client for USB device tracking and port forwarding
+│   ├── cloudlink-actions/     Agent action registry and request gateway
+│   ├── cloudlink-mcp/         MCP server and CLI (`nectarlink-agent`) forwarding to the app's agent gateway
+│   └── cloudlink-cli/         Headless CLI (`nectarlink`) for pairing, file transfer, notify-when, and testing
 ├── desktop/
 │   ├── app/                    Desktop app (Rust + cxx-qt 0.10 bridges + Qt 6.12 QML)
 │   ├── vcam/                   Windows Media Foundation virtual camera COM DLL (nectarlink_vcam.dll)

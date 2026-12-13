@@ -14,7 +14,7 @@ use std::{
     time::{Instant, SystemTime},
 };
 
-use nectarlink_core::{RecordingMarker, Transfer, TransferState};
+use cloudlink_core::{RecordingMarker, Transfer, TransferState};
 #[cfg(windows)]
 use windows::{
     Win32::{
@@ -1211,7 +1211,7 @@ pub fn on_done(transfer: Transfer) {
             };
             node.update_timeline_by_ref(
                 &transfer.id,
-                nectarlink_core::TimelineKind::Recording,
+                cloudlink_core::TimelineKind::Recording,
                 &file_name,
                 &detail,
                 &final_path_str,

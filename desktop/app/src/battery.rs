@@ -13,7 +13,7 @@ use std::{
     },
 };
 
-use nectarlink_core::{Battery, DeviceId, NodeEvent};
+use cloudlink_core::{Battery, DeviceId, NodeEvent};
 
 use crate::{
     core_host,

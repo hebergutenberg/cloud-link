@@ -9,7 +9,7 @@ use std::{
     path::{Component, Path, PathBuf},
 };
 
-use nectarlink_protocol::DeviceId;
+use cloudlink_protocol::DeviceId;
 use ring::{agreement, rand::SystemRandom};
 use rustix::{
     fs::{AtFlags, Mode, OFlags, open, openat, unlinkat},

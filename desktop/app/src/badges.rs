@@ -15,7 +15,7 @@
 
 use std::{collections::HashMap, path::PathBuf, sync::Mutex};
 
-use nectarlink_core::{DeviceId, LinkState, NodeEvent};
+use cloudlink_core::{DeviceId, LinkState, NodeEvent};
 use serde::{Deserialize, Serialize};
 
 use crate::core_host;
@@ -39,7 +39,7 @@ struct SeenNote {
 }
 
 impl SeenNote {
-    fn of(n: &nectarlink_core::Notification) -> Self {
+    fn of(n: &cloudlink_core::Notification) -> Self {
         Self { key: n.key.clone(), when: n.when }
     }
 }
@@ -181,7 +181,7 @@ fn total(
     texts: &[Conversation],
     texts_base: Option<&HashMap<String, i64>>,
     seen: &HashMap<String, i64>,
-    chats: &[nectarlink_core::ChatThreadRecord],
+    chats: &[cloudlink_core::ChatThreadRecord],
     chats_base: Option<&HashMap<String, i64>>,
     hidden: &std::collections::BTreeSet<String>,
     open: Option<&str>,
@@ -309,7 +309,7 @@ fn mark_notifications_seen(only: Option<(DeviceId, &str)>) -> bool {
 
 /// A phone's notifications came: the first list a phone sends is what was
 /// there before, already seen; after that only what was looked at is.
-fn notifications_came(device: DeviceId, first_list: Option<&[nectarlink_core::Notification]>) {
+fn notifications_came(device: DeviceId, first_list: Option<&[cloudlink_core::Notification]>) {
     state(|b| {
         let r = b.remembered.entry(device).or_default();
         if r.notifications.is_some() {
@@ -378,9 +378,9 @@ pub fn refresh(device: DeviceId) {
 /// The phone's conversations, with the received texts that could be new in
 /// those that have something after what was read here.
 async fn conversations(
-    node: &nectarlink_core::Node,
+    node: &cloudlink_core::Node,
     device: DeviceId,
-    threads: Vec<nectarlink_core::SmsThread>,
+    threads: Vec<cloudlink_core::SmsThread>,
 ) -> Vec<Conversation> {
     let base = state(|b| b.remembered.get(&device).and_then(|r| r.texts.clone())).unwrap_or_default();
     let seen = crate::messages::seen_for(device);
@@ -517,7 +517,7 @@ fn counts(device: DeviceId, watched: bool) -> (u32, u32) {
 
 /// Whether `n` was looked at: the same post (key and time) or, for a live
 /// item (a delivery, a timer), the same key, since it changes as it goes.
-fn was_seen(seen: &[SeenNote], n: &nectarlink_core::Notification) -> bool {
+fn was_seen(seen: &[SeenNote], n: &cloudlink_core::Notification) -> bool {
     seen.iter().any(|s| s.key == n.key && (s.when == n.when || n.live.is_some()))
 }
 
@@ -599,7 +599,7 @@ pub fn publish() {
 
 #[cfg(test)]
 mod tests {
-    use nectarlink_core::Notification;
+    use cloudlink_core::Notification;
 
     use super::*;
 
@@ -642,8 +642,8 @@ mod tests {
         total(texts, Some(base), seen, &[], None, &BTreeSet::new(), open, &Local::default())
     }
 
-    fn chat(id: &str, app: &str, updated_ms: i64, unread: u32) -> nectarlink_core::ChatThreadRecord {
-        nectarlink_core::ChatThreadRecord {
+    fn chat(id: &str, app: &str, updated_ms: i64, unread: u32) -> cloudlink_core::ChatThreadRecord {
+        cloudlink_core::ChatThreadRecord {
             peer: DeviceId([1; 32]),
             thread_id: id.into(),
             app: app.into(),
@@ -709,7 +709,7 @@ mod tests {
     #[test]
     fn a_live_item_moving_on_stays_looked_at() {
         let mut live = note_view(1, "ride", "com.taxi", false);
-        live.notification.live = Some(nectarlink_core::NotificationLive::default());
+        live.notification.live = Some(cloudlink_core::NotificationLive::default());
         live.notification.when = 500;
         let looked = HashMap::from([(DeviceId([1; 32]), vec![seen("ride", 100)])]);
         assert_eq!(count_active_notifications(&[live.clone()], |_| false, Some(&looked)), 0);

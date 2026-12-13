@@ -587,6 +587,236 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1c133bc6a41be0d194c306b5506d15e6feeea7b1d6604bd3f8310dfb2ca96486"
 
 [[package]]
+name = "cloudlink-actions"
+version = "1.0.13"
+dependencies = [
+ "cloudlink-core",
+ "cloudlink-protocol",
+ "data-encoding",
+ "rand",
+ "rusqlite",
+ "schemars",
+ "serde",
+ "serde_json",
+ "sha2",
+ "tempfile",
+ "thiserror 2.0.21",
+ "tokio",
+ "tracing",
+]
+
+[[package]]
+name = "cloudlink-adb"
+version = "1.0.13"
+dependencies = [
+ "thiserror 2.0.21",
+ "tokio",
+ "tokio-util",
+ "tracing",
+]
+
+[[package]]
+name = "cloudlink-cli"
+version = "1.0.13"
+dependencies = [
+ "anyhow",
+ "clap",
+ "cloudlink-core",
+ "cloudlink-mcp",
+ "dirs",
+ "hostname",
+ "libc",
+ "qrcode",
+ "serde",
+ "serde_json",
+ "tempfile",
+ "tokio",
+ "tracing",
+ "tracing-subscriber",
+ "windows 0.101.0",
+]
+
+[[package]]
+name = "cloudlink-core"
+version = "1.0.13"
+dependencies = [
+ "blake3",
+ "bytes",
+ "cloudlink-adb",
+ "cloudlink-core",
+ "cloudlink-protocol",
+ "data-encoding",
+ "iroh",
+ "iroh-mdns-address-lookup",
+ "iroh-relay",
+ "libc",
+ "material-colors",
+ "n0-future",
+ "netdev 0.48.1",
+ "noq-proto",
+ "rand",
+ "ring",
+ "rusqlite",
+ "rustls",
+ "rustls-pki-types",
+ "serde",
+ "serde_json",
+ "sha2",
+ "socket2",
+ "tempfile",
+ "thiserror 2.0.21",
+ "tokio",
+ "tokio-rustls",
+ "tokio-util",
+ "tracing",
+ "tracing-subscriber",
+ "url",
+ "windows 0.101.0",
+]
+
+[[package]]
+name = "cloudlink-credprov"
+version = "1.0.13"
+dependencies = [
+ "windows 0.101.0",
+ "windows-core 0.101.0",
+]
+
+[[package]]
+name = "cloudlink-desktop"
+version = "1.0.13"
+dependencies = [
+ "anyhow",
+ "blake3",
+ "cc",
+ "cloudlink-actions",
+ "cloudlink-adb",
+ "cloudlink-core",
+ "cloudlink-feed-signature",
+ "cloudlink-protocol",
+ "cloudlink-vcam",
+ "cxx",
+ "cxx-qt",
+ "cxx-qt-build",
+ "cxx-qt-lib",
+ "data-encoding",
+ "dirs",
+ "embed-resource",
+ "hostname",
+ "libc",
+ "material-colors",
+ "miniz_oxide",
+ "percent-encoding",
+ "pinyin",
+ "pkg-config",
+ "qrcode",
+ "rand",
+ "serde",
+ "serde_json",
+ "sha1_smol",
+ "sha2",
+ "tempfile",
+ "tokio",
+ "tracing",
+ "tracing-subscriber",
+ "unicode-normalization",
+ "vigem-client",
+ "wayland-client",
+ "wayland-protocols",
+ "windows 0.101.0",
+ "windows-collections 0.101.0",
+ "windows-core 0.101.0",
+ "zbus",
+]
+
+[[package]]
+name = "cloudlink-feed-signature"
+version = "1.0.13"
+dependencies = [
+ "aws-lc-rs",
+ "data-encoding",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "cloudlink-ffi"
+version = "1.0.13"
+dependencies = [
+ "cloudlink-core",
+ "cloudlink-feed-signature",
+ "jni-sys 0.4.1",
+ "paranoid-android",
+ "thiserror 2.0.21",
+ "tokio",
+ "tracing",
+ "tracing-subscriber",
+ "uniffi",
+]
+
+[[package]]
+name = "cloudlink-mcp"
+version = "1.0.13"
+dependencies = [
+ "anyhow",
+ "clap",
+ "dirs",
+ "rmcp",
+ "serde_json",
+ "tempfile",
+ "tokio",
+]
+
+[[package]]
+name = "cloudlink-pam-unlock"
+version = "1.0.13"
+dependencies = [
+ "cloudlink-protocol",
+ "libc",
+ "ring",
+ "rustix",
+ "serde",
+ "serde_json",
+ "tempfile",
+]
+
+[[package]]
+name = "cloudlink-protocol"
+version = "1.0.13"
+dependencies = [
+ "ciborium",
+ "data-encoding",
+ "hmac",
+ "serde",
+ "serde_bytes",
+ "sha2",
+ "thiserror 2.0.21",
+ "tokio",
+ "url",
+]
+
+[[package]]
+name = "cloudlink-shellmenu"
+version = "1.0.13"
+dependencies = [
+ "windows 0.101.0",
+ "windows-core 0.101.0",
+]
+
+[[package]]
+name = "cloudlink-vcam"
+version = "1.0.13"
+dependencies = [
+ "ab_glyph",
+ "cc",
+ "embed-resource",
+ "libc",
+ "sha2",
+ "windows 0.101.0",
+ "windows-core 0.101.0",
+]
+
+[[package]]
 name = "cmake"
 version = "0.1.58"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2506,236 +2736,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "8c196769dd60fd4f363e11d948139556a344e79d451aeb2fa2fd040738ef7691"
 dependencies = [
  "jni-sys 0.3.1",
-]
-
-[[package]]
-name = "nectarlink-actions"
-version = "1.0.13"
-dependencies = [
- "data-encoding",
- "nectarlink-core",
- "nectarlink-protocol",
- "rand",
- "rusqlite",
- "schemars",
- "serde",
- "serde_json",
- "sha2",
- "tempfile",
- "thiserror 2.0.21",
- "tokio",
- "tracing",
-]
-
-[[package]]
-name = "nectarlink-adb"
-version = "1.0.13"
-dependencies = [
- "thiserror 2.0.21",
- "tokio",
- "tokio-util",
- "tracing",
-]
-
-[[package]]
-name = "nectarlink-cli"
-version = "1.0.13"
-dependencies = [
- "anyhow",
- "clap",
- "dirs",
- "hostname",
- "libc",
- "nectarlink-core",
- "nectarlink-mcp",
- "qrcode",
- "serde",
- "serde_json",
- "tempfile",
- "tokio",
- "tracing",
- "tracing-subscriber",
- "windows 0.101.0",
-]
-
-[[package]]
-name = "nectarlink-core"
-version = "1.0.13"
-dependencies = [
- "blake3",
- "bytes",
- "data-encoding",
- "iroh",
- "iroh-mdns-address-lookup",
- "iroh-relay",
- "libc",
- "material-colors",
- "n0-future",
- "nectarlink-adb",
- "nectarlink-core",
- "nectarlink-protocol",
- "netdev 0.48.1",
- "noq-proto",
- "rand",
- "ring",
- "rusqlite",
- "rustls",
- "rustls-pki-types",
- "serde",
- "serde_json",
- "sha2",
- "socket2",
- "tempfile",
- "thiserror 2.0.21",
- "tokio",
- "tokio-rustls",
- "tokio-util",
- "tracing",
- "tracing-subscriber",
- "url",
- "windows 0.101.0",
-]
-
-[[package]]
-name = "nectarlink-credprov"
-version = "1.0.13"
-dependencies = [
- "windows 0.101.0",
- "windows-core 0.101.0",
-]
-
-[[package]]
-name = "nectarlink-desktop"
-version = "1.0.13"
-dependencies = [
- "anyhow",
- "blake3",
- "cc",
- "cxx",
- "cxx-qt",
- "cxx-qt-build",
- "cxx-qt-lib",
- "data-encoding",
- "dirs",
- "embed-resource",
- "hostname",
- "libc",
- "material-colors",
- "miniz_oxide",
- "nectarlink-actions",
- "nectarlink-adb",
- "nectarlink-core",
- "nectarlink-feed-signature",
- "nectarlink-protocol",
- "nectarlink-vcam",
- "percent-encoding",
- "pinyin",
- "pkg-config",
- "qrcode",
- "rand",
- "serde",
- "serde_json",
- "sha1_smol",
- "sha2",
- "tempfile",
- "tokio",
- "tracing",
- "tracing-subscriber",
- "unicode-normalization",
- "vigem-client",
- "wayland-client",
- "wayland-protocols",
- "windows 0.101.0",
- "windows-collections 0.101.0",
- "windows-core 0.101.0",
- "zbus",
-]
-
-[[package]]
-name = "nectarlink-feed-signature"
-version = "1.0.13"
-dependencies = [
- "aws-lc-rs",
- "data-encoding",
- "serde",
- "serde_json",
-]
-
-[[package]]
-name = "nectarlink-ffi"
-version = "1.0.13"
-dependencies = [
- "jni-sys 0.4.1",
- "nectarlink-core",
- "nectarlink-feed-signature",
- "paranoid-android",
- "thiserror 2.0.21",
- "tokio",
- "tracing",
- "tracing-subscriber",
- "uniffi",
-]
-
-[[package]]
-name = "nectarlink-mcp"
-version = "1.0.13"
-dependencies = [
- "anyhow",
- "clap",
- "dirs",
- "rmcp",
- "serde_json",
- "tempfile",
- "tokio",
-]
-
-[[package]]
-name = "nectarlink-pam-unlock"
-version = "1.0.13"
-dependencies = [
- "libc",
- "nectarlink-protocol",
- "ring",
- "rustix",
- "serde",
- "serde_json",
- "tempfile",
-]
-
-[[package]]
-name = "nectarlink-protocol"
-version = "1.0.13"
-dependencies = [
- "ciborium",
- "data-encoding",
- "hmac",
- "serde",
- "serde_bytes",
- "sha2",
- "thiserror 2.0.21",
- "tokio",
- "url",
-]
-
-[[package]]
-name = "nectarlink-shellmenu"
-version = "1.0.13"
-dependencies = [
- "windows 0.101.0",
- "windows-core 0.101.0",
-]
-
-[[package]]
-name = "nectarlink-vcam"
-version = "1.0.13"
-dependencies = [
- "ab_glyph",
- "cc",
- "embed-resource",
- "libc",
- "sha2",
- "windows 0.101.0",
- "windows-core 0.101.0",
 ]
 
 [[package]]

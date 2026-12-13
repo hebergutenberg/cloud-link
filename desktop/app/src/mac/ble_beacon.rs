@@ -2,7 +2,7 @@
 //! The PC's Bluetooth beacon on macOS (#862), through CoreBluetooth
 //! (`cpp/mac_beacon.mm`). macOS doesn't let an app put manufacturer data in
 //! an advert, so the beacon is a rotating service UUID
-//! ([`nectarlink_core::Node::beacon_uuid`]) that phones offering
+//! ([`cloudlink_core::Node::beacon_uuid`]) that phones offering
 //! `beacon.uuid` recognise. It's broadcast only while a paired phone needs it.
 
 #![allow(unsafe_code)]
@@ -13,7 +13,7 @@ use std::{
     time::{Duration, Instant},
 };
 
-use nectarlink_core::{PcBeacon, beacon::UUID_LEN};
+use cloudlink_core::{PcBeacon, beacon::UUID_LEN};
 
 /// How often the beacon is checked while starting or recovering from an error.
 const CHECK_EVERY: Duration = Duration::from_secs(5);
@@ -87,7 +87,7 @@ fn set(uuid: Option<[u8; UUID_LEN]>) {
 }
 
 /// Keeps the beacon as `node` says, and tells it what Bluetooth can do.
-pub fn start(node: nectarlink_core::Node) {
+pub fn start(node: cloudlink_core::Node) {
     let mut worker = WORKER.lock().unwrap_or_else(|e| e.into_inner());
     if worker.is_some() {
         return;

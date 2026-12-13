@@ -16,7 +16,7 @@ use std::{
     time::{Duration, Instant, SystemTime, UNIX_EPOCH},
 };
 
-use nectarlink_core::{ConnectionPath, DeviceId, LinkState, Node, NodeEvent};
+use cloudlink_core::{ConnectionPath, DeviceId, LinkState, Node, NodeEvent};
 use serde::{Deserialize, Serialize};
 use unicode_normalization::UnicodeNormalization;
 
@@ -515,7 +515,7 @@ const CLOCK_SLACK_MS: i64 = 5_000;
 /// answers with the date the file really has, and that's the one recorded.
 /// One before answers with the date asked for, whatever the file kept, so
 /// `window` is kept to check its listing against (see [`keep_listed_phone_dates`]).
-fn pushed(done: &nectarlink_core::StorageWriteDone, pc_ms: Option<i64>, window: WriteWindow) -> Copied {
+fn pushed(done: &cloudlink_core::StorageWriteDone, pc_ms: Option<i64>, window: WriteWindow) -> Copied {
     // The PC's date from before the copy: an edit made while it went across
     // is still an edit.
     let pc_ms = pc_ms.unwrap_or(done.modified);
@@ -773,7 +773,7 @@ fn join_phone_path(folder: &str, rel_path: &str) -> String {
 /// refuses `:`, reserved names such as `CON`, and trailing dots or spaces, and
 /// `C:x` would even resolve to a path on drive C outside the sync folder.
 fn storable_here(name: &str) -> bool {
-    !cfg!(windows) || nectarlink_core::storable_name(name) == name
+    !cfg!(windows) || cloudlink_core::storable_name(name) == name
 }
 
 /// A phone folder's files, and whether all of its subfolders could be read.
@@ -781,7 +781,7 @@ async fn list_phone_entries(
     node: &Node,
     peer: DeviceId,
     base_folder: &str,
-) -> nectarlink_core::Result<(Vec<SyncEntry>, bool)> {
+) -> cloudlink_core::Result<(Vec<SyncEntry>, bool)> {
     let mut complete = true;
     let mut out = Vec::new();
     let mut queue = std::collections::VecDeque::new();
@@ -1348,7 +1348,7 @@ pub async fn sync_now(node: &Node, retry_failed: bool) -> SyncReport {
         };
         let (phone_files, listed_all) = match list_phone_entries(node, peer, &phone_folder).await {
             Ok(listed) => listed,
-            Err(nectarlink_core::Error::Denied) => {
+            Err(cloudlink_core::Error::Denied) => {
                 report.refused += 1;
                 continue;
             }
@@ -1475,7 +1475,7 @@ pub async fn sync_now(node: &Node, retry_failed: bool) -> SyncReport {
             // A photo or video goes to the phone's trash without confirming. Anything
             // else has to be confirmed, which turning on this folder's option did.
             let removed = match node.storage_delete(peer, remote.clone(), false).await {
-                Err(nectarlink_core::Error::Denied) => node.storage_delete(peer, remote, true).await,
+                Err(cloudlink_core::Error::Denied) => node.storage_delete(peer, remote, true).await,
                 other => other,
             };
             match removed {
@@ -2398,7 +2398,7 @@ mod tests {
                     let src = pc.iter().find(|e| &e.rel_path == pc_path).unwrap().clone();
                     let written = now_ms + peer.ahead_ms;
                     put(phone, entry(phone_path, src.size, written));
-                    let done = nectarlink_core::StorageWriteDone {
+                    let done = cloudlink_core::StorageWriteDone {
                         size: src.size,
                         modified: if peer.answers_actual { written } else { src.modified_ms },
                         actual: peer.answers_actual,

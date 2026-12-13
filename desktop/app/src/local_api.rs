@@ -39,7 +39,7 @@ use std::{
 };
 
 use data_encoding::HEXLOWER;
-use nectarlink_core::{DeviceId, FeatureState, LinkState, TaskNotify};
+use cloudlink_core::{DeviceId, FeatureState, LinkState, TaskNotify};
 use serde::{Deserialize, Deserializer, Serialize};
 use serde_json::{Value, json};
 use tokio::{
@@ -474,12 +474,12 @@ fn with_state<T>(_f: impl FnOnce(&crate::state::AppState) -> T) -> Option<T> {
 }
 
 #[cfg(not(test))]
-fn try_node() -> Option<nectarlink_core::Node> {
+fn try_node() -> Option<cloudlink_core::Node> {
     crate::core_host::node()
 }
 
 #[cfg(test)]
-fn try_node() -> Option<nectarlink_core::Node> {
+fn try_node() -> Option<cloudlink_core::Node> {
     None
 }
 
@@ -616,7 +616,7 @@ async fn route_request(req: HttpRequest) -> Reply {
     }
 }
 
-fn battery_json(battery: &nectarlink_core::Battery) -> Value {
+fn battery_json(battery: &cloudlink_core::Battery) -> Value {
     json!({
         "level": battery.level,
         "charging": battery.charging,
@@ -636,11 +636,11 @@ fn handle_get_devices() -> Reply {
                     LinkState::Online { path, .. } => (
                         true,
                         match path {
-                            nectarlink_core::ConnectionPath::Lan => "lan",
-                            nectarlink_core::ConnectionPath::Usb => "usb",
-                            nectarlink_core::ConnectionPath::Relay => "relay",
-                            nectarlink_core::ConnectionPath::Bluetooth => "bluetooth",
-                            nectarlink_core::ConnectionPath::UsbNetwork => "usbnet",
+                            cloudlink_core::ConnectionPath::Lan => "lan",
+                            cloudlink_core::ConnectionPath::Usb => "usb",
+                            cloudlink_core::ConnectionPath::Relay => "relay",
+                            cloudlink_core::ConnectionPath::Bluetooth => "bluetooth",
+                            cloudlink_core::ConnectionPath::UsbNetwork => "usbnet",
                         },
                     ),
                     LinkState::Connecting => (false, "connecting"),
@@ -712,7 +712,7 @@ async fn handle_post_send(body: &[u8]) -> (u16, &'static str, Value) {
         if !payload.paths.is_empty() {
             let paths: Vec<PathBuf> = payload.paths.iter().map(PathBuf::from).collect();
             if let Ok(Ok(outgoing)) =
-                tokio::task::spawn_blocking(move || nectarlink_core::outgoing_paths(&paths)).await
+                tokio::task::spawn_blocking(move || cloudlink_core::outgoing_paths(&paths)).await
                 && !outgoing.is_empty()
             {
                 let _ = node.send_files(device, outgoing).await;
@@ -738,8 +738,8 @@ fn handle_get_clipboard() -> (u16, &'static str, Value) {
                 .take(20)
                 .map(|item| {
                     let kind = match item.kind {
-                        nectarlink_core::ClipboardItemKind::Text => "text",
-                        nectarlink_core::ClipboardItemKind::Image => "image",
+                        cloudlink_core::ClipboardItemKind::Text => "text",
+                        cloudlink_core::ClipboardItemKind::Image => "image",
                     };
                     json!({
                         "id": item.id,
@@ -919,12 +919,12 @@ fn handle_get_timeline(query: &HashMap<String, String>) -> (u16, &'static str, V
         .get("limit")
         .and_then(|s| s.parse::<u32>().ok())
         .unwrap_or(20)
-        .clamp(1, nectarlink_core::MAX_TIMELINE_PAGE_LIMIT);
+        .clamp(1, cloudlink_core::MAX_TIMELINE_PAGE_LIMIT);
     let search = query.get("q").map(|s| s.trim().to_owned()).filter(|s| !s.is_empty());
 
     let items = try_node()
         .and_then(|node| {
-            node.timeline_page(&nectarlink_core::TimelineQuery {
+            node.timeline_page(&cloudlink_core::TimelineQuery {
                 kind: None,
                 device: None,
                 search,
@@ -1434,7 +1434,7 @@ mod tests {
 
     #[test]
     fn a_charge_estimate_shows_only_while_charging() {
-        let mut battery = nectarlink_core::Battery {
+        let mut battery = cloudlink_core::Battery {
             level: 42,
             charging: true,
             full_in: Some(75),

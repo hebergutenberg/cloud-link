@@ -14,7 +14,7 @@ use std::process::Command;
 use std::sync::{Mutex, OnceLock, mpsc};
 use std::time::{Duration, Instant};
 
-use nectarlink_core::{MediaAction, MediaError, MediaPlayer};
+use cloudlink_core::{MediaAction, MediaError, MediaPlayer};
 use zbus::zvariant::{ObjectPath, OwnedValue};
 
 /// Maximum inline artwork payload (256 KiB); larger covers are scaled and JPEG-encoded.

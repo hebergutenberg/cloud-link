@@ -33,7 +33,7 @@ pub fn run(job: impl FnOnce() + Send + 'static) {
         }
     }
     let (sender, jobs) = mpsc::channel::<Job>();
-    let started = nectarlink_core::threads::spawn("switches", move || {
+    let started = cloudlink_core::threads::spawn("switches", move || {
         for job in jobs {
             run_one(job);
         }

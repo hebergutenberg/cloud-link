@@ -7,7 +7,7 @@ use std::{
     sync::{Mutex, OnceLock},
 };
 
-use nectarlink_core::{DeviceId, NodeEvent};
+use cloudlink_core::{DeviceId, NodeEvent};
 use serde::{Deserialize, Serialize};
 
 use crate::{deck, link_change::LinkChange, platform, settings};
@@ -119,7 +119,7 @@ fn on_phone_walked(away: bool) {
         let active = rule.action_kind == ACTION_LOCK_PC
             && *user_active.get_or_insert_with(|| {
                 platform::input::is_user_active_within_ms(
-                    nectarlink_core::proximity::tuning::LOCK_INPUT_GUARD_MS,
+                    cloudlink_core::proximity::tuning::LOCK_INPUT_GUARD_MS,
                 )
             });
         if may_run_on_move(rule, active) {
@@ -245,7 +245,7 @@ thread_local! {
 mod tests {
     use super::*;
     use crate::link_change::LinkTracker;
-    use nectarlink_core::{ConnectionPath, LinkState};
+    use cloudlink_core::{ConnectionPath, LinkState};
 
     /// The triggers a run of links for one phone fires, as dispatch hands them on.
     fn fired_by(links: &[(LinkState, Option<u64>)]) -> Vec<String> {
@@ -294,7 +294,7 @@ mod tests {
         assert!(may_run_on_move(&lock, false));
         // Anything else runs either way.
         assert!(may_run_on_move(&rule(TRIGGER_PHONE_MOVED_AWAY, ACTION_PAUSE_PC_MEDIA), true));
-        assert_eq!(nectarlink_core::proximity::tuning::LOCK_INPUT_GUARD_MS, 10_000);
+        assert_eq!(cloudlink_core::proximity::tuning::LOCK_INPUT_GUARD_MS, 10_000);
     }
 
     #[test]

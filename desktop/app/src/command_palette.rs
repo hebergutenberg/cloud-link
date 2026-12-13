@@ -12,7 +12,7 @@
 use crate::i18n::tr;
 use std::{collections::HashSet, path::PathBuf, sync::Mutex, time::Instant};
 
-use nectarlink_core::{ClipboardItemKind, DeviceId, LinkState, PhoneToggleValue, TimelineKind};
+use cloudlink_core::{ClipboardItemKind, DeviceId, LinkState, PhoneToggleValue, TimelineKind};
 use serde_json::{Value, json};
 
 use crate::{
@@ -639,19 +639,19 @@ fn build_candidates() -> Vec<PaletteCandidate> {
     });
     let (link_title, link_sub, link_badge, link_keywords) = match crate::links::handoff_from_clipboard() {
         Some(h) => match h.kind {
-            nectarlink_core::HandoffKind::MapLocation => (
+            cloudlink_core::HandoffKind::MapLocation => (
                 tr!("CommandPalette", "Open copied location in Maps on phone"),
                 h.label,
                 tr!("CommandPalette", "Handoff · Map"),
                 "open copied link map location address directions geo handoff phone".to_owned(),
             ),
-            nectarlink_core::HandoffKind::VideoLink => (
+            cloudlink_core::HandoffKind::VideoLink => (
                 tr!("CommandPalette", "Continue copied video on phone"),
                 h.label,
                 tr!("CommandPalette", "Handoff · Video"),
                 "open copied link video youtube timestamp watch continue handoff phone".to_owned(),
             ),
-            nectarlink_core::HandoffKind::WebLink => (
+            cloudlink_core::HandoffKind::WebLink => (
                 tr!("CommandPalette", "Open copied link on phone"),
                 h.label,
                 tr!("CommandPalette", "Handoff"),
@@ -1071,7 +1071,7 @@ fn build_candidates() -> Vec<PaletteCandidate> {
         for (idx, (pkg, label, profile_kind)) in crate::mirror::palette_apps(*dev_id).into_iter().enumerate()
         {
             let boost = if idx < 5 { 57 } else { 48 };
-            let (_, user_id) = nectarlink_core::parse_app_key(&pkg).unwrap_or((pkg.as_str(), None));
+            let (_, user_id) = cloudlink_core::parse_app_key(&pkg).unwrap_or((pkg.as_str(), None));
             let badge = match (profile_kind.as_deref(), user_id) {
                 (Some("work"), Some(_)) => tr!("CommandPalette", "%1 · Work", dev_name),
                 (_, Some(_)) => tr!("CommandPalette", "%1 · Clone", dev_name),
@@ -1234,9 +1234,9 @@ fn build_candidates() -> Vec<PaletteCandidate> {
         }
 
         let timeline_entries = node
-            .timeline_page(&nectarlink_core::TimelineQuery {
+            .timeline_page(&cloudlink_core::TimelineQuery {
                 limit: 20,
-                ..nectarlink_core::TimelineQuery::default()
+                ..cloudlink_core::TimelineQuery::default()
             })
             .map(|p| p.entries)
             .unwrap_or_default();
@@ -1290,8 +1290,8 @@ fn build_candidates() -> Vec<PaletteCandidate> {
 /// list: copy a number anywhere, open the palette with its shortcut, press
 /// Enter (#83). Nothing when the clipboard holds no number or no phone is paired.
 fn clipboard_number_candidates(candidates: &[PaletteCandidate], clip: &str) -> Vec<PaletteCandidate> {
-    let Some(number) = nectarlink_core::classify_clip(clip)
-        .filter(|s| s.kind == nectarlink_core::ClipKind::PhoneNumber)
+    let Some(number) = cloudlink_core::classify_clip(clip)
+        .filter(|s| s.kind == cloudlink_core::ClipKind::PhoneNumber)
         .map(|s| s.target)
     else {
         return Vec::new();

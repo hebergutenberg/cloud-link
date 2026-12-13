@@ -232,7 +232,7 @@ pub fn connected() -> bool {
         s.devices.iter().any(|d| {
             matches!(
                 d.link,
-                nectarlink_core::LinkState::Online { path: nectarlink_core::ConnectionPath::Bluetooth, .. }
+                cloudlink_core::LinkState::Online { path: cloudlink_core::ConnectionPath::Bluetooth, .. }
             )
         })
     })

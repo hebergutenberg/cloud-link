@@ -36,7 +36,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          cargo test --locked -p nectarlink-core --lib -- --ignored --exact \
+          cargo test --locked -p cloudlink-core --lib -- --ignored --exact \
             node::away_tests::away_switch_reaches_a_real_relay_while_running \
             node::away_tests::a_phone_on_the_lan_checks_only_its_home_relay 2>&1 | tee "$RUNNER_TEMP/relays.log"
           # A renamed test would match nothing and pass quietly.
@@ -55,10 +55,10 @@ jobs:
         run: rustup show active-toolchain || rustup toolchain install
       - name: Build
         id: build
-        run: cargo test --locked --release -p nectarlink-core --features perf-tests --test scale_tests --test transfer_bench --no-run
+        run: cargo test --locked --release -p cloudlink-core --features perf-tests --test scale_tests --test transfer_bench --no-run
       - name: Scale tests
-        run: cargo test --locked --release -p nectarlink-core --features perf-tests --test scale_tests -- --ignored --nocapture
+        run: cargo test --locked --release -p cloudlink-core --features perf-tests --test scale_tests -- --ignored --nocapture
       # Runs even when a scale limit failed, so the numbers are there to compare.
       - name: Transfer benchmarks
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
-        run: cargo test --locked --release -p nectarlink-core --features perf-tests --test transfer_bench -- --ignored --nocapture --test-threads 1
+        run: cargo test --locked --release -p cloudlink-core --features perf-tests --test transfer_bench -- --ignored --nocapture --test-threads 1

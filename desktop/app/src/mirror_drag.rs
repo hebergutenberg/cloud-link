@@ -33,7 +33,7 @@ use std::{
     time::{Duration, Instant, SystemTime},
 };
 
-use nectarlink_core::{
+use cloudlink_core::{
     ConnectionPath, DeviceId, Direction, Error, FeatureState, LinkState, Node, NodeEvent, PhotoItem,
     StorageEntry, Transfer, TransferState,
 };

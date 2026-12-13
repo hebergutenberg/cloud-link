@@ -1342,7 +1342,7 @@ pub fn set_hide_cursor_on_phone(on: bool) {
 /// Sets the phone beside the PC (#107): the mouse goes over to it at that
 /// side. An unknown device or side, or an empty one, turns it off.
 pub fn set_phone_beside(device: &str, side: &str) {
-    let target = device.parse::<nectarlink_core::DeviceId>().ok().zip(crate::pointer_flow::Side::parse(side));
+    let target = device.parse::<cloudlink_core::DeviceId>().ok().zip(crate::pointer_flow::Side::parse(side));
     #[cfg(windows)]
     crate::platform::pointer_hooks::configure(target);
     #[cfg(not(windows))]
@@ -1724,7 +1724,7 @@ pub fn set_obs_settings(port: u16, protected_password: Option<String>) {
 
 /// Encrypts an OBS password for storage (DPAPI on Windows, base64 for the file).
 pub fn protect_obs_password(password: &str) -> Option<String> {
-    let sealed = nectarlink_core::default_protector().protect(password.as_bytes()).ok()?;
+    let sealed = cloudlink_core::default_protector().protect(password.as_bytes()).ok()?;
     Some(data_encoding::BASE64.encode(&sealed))
 }
 
@@ -1732,7 +1732,7 @@ pub fn protect_obs_password(password: &str) -> Option<String> {
 pub fn obs_password() -> Option<String> {
     let stored = obs_settings().1?;
     let sealed = data_encoding::BASE64.decode(stored.as_bytes()).ok()?;
-    let plain = nectarlink_core::default_protector().unprotect(&sealed).ok()?;
+    let plain = cloudlink_core::default_protector().unprotect(&sealed).ok()?;
     String::from_utf8(plain).ok()
 }
 

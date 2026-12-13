@@ -173,7 +173,7 @@ mod tests {
     }
 
     // These make sound and need an audio device, so they run by hand:
-    // cargo test -p nectarlink-desktop win::sound -- --ignored --test-threads=1
+    // cargo test -p cloudlink-desktop win::sound -- --ignored --test-threads=1
     #[test]
     #[ignore = "plays a sound"]
     fn a_picked_file_plays_and_stops() {

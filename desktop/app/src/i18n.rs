@@ -195,8 +195,8 @@ pub(crate) use tr;
 
 /// A session's title in the app's language, by what it was (the core's own
 /// title is English).
-pub fn session_title(kind: nectarlink_core::SessionKind) -> String {
-    use nectarlink_core::SessionKind;
+pub fn session_title(kind: cloudlink_core::SessionKind) -> String {
+    use cloudlink_core::SessionKind;
     match kind {
         SessionKind::PhoneScreen | SessionKind::PcScreen => tr!("Timeline", "Screen mirroring"),
         SessionKind::AppWindow(n) => tr!("Timeline", "App window #%1", n),

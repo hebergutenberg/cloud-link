@@ -24,7 +24,7 @@ use std::{
     time::{Duration, Instant},
 };
 
-use nectarlink_core::{DeviceId, LinkState, NodeEvent, StorageEntry};
+use cloudlink_core::{DeviceId, LinkState, NodeEvent, StorageEntry};
 
 use crate::{
     core_host,
@@ -1390,8 +1390,8 @@ fn fetch_entry(
     Ok(entries.into_iter().find(|e| e.name.trim_matches('/') == name))
 }
 
-fn core_err_to_http(error: &nectarlink_core::Error) -> &'static str {
-    use nectarlink_core::Error;
+fn core_err_to_http(error: &cloudlink_core::Error) -> &'static str {
+    use cloudlink_core::Error;
     match error {
         Error::Offline | Error::NotPaired => "503 Service Unavailable",
         Error::Denied | Error::Declined | Error::PhoneAway => "403 Forbidden",

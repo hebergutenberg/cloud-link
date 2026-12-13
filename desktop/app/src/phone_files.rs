@@ -28,7 +28,7 @@ use std::{
     time::{Duration, Instant},
 };
 
-use nectarlink_core::{DeviceId, Error, LinkState, Node, NodeEvent, StorageEntry};
+use cloudlink_core::{DeviceId, Error, LinkState, Node, NodeEvent, StorageEntry};
 use serde_json::{Value, json};
 
 use crate::{
@@ -388,7 +388,7 @@ pub(crate) fn check_name(
     if name.is_empty() {
         return Err(NameProblem::Empty);
     }
-    if !nectarlink_core::is_valid_storage_name(name) {
+    if !cloudlink_core::is_valid_storage_name(name) {
         return Err(NameProblem::Invalid);
     }
     let lower = name.to_lowercase();
@@ -424,7 +424,7 @@ pub(crate) fn free_name(name: &str, taken: impl Fn(&str) -> bool) -> String {
 
 /// A name for a phone file on this PC: the phone allows names Windows doesn't.
 pub(crate) fn local_name(name: &str) -> String {
-    nectarlink_core::storable_name(&nectarlink_core::safe_file_name(name))
+    cloudlink_core::storable_name(&cloudlink_core::safe_file_name(name))
 }
 
 // ---- Paths typed in the path bar ----
@@ -447,7 +447,7 @@ pub(crate) fn typed_path(text: &str) -> Option<String> {
         .replace('\\', "/");
     let parts: Vec<&str> = text.split('/').filter(|p| !p.is_empty()).collect();
     let path = parts[storage_root_len(&parts)..].join("/");
-    nectarlink_core::is_valid_storage_dir_path(&path).then_some(path)
+    cloudlink_core::is_valid_storage_dir_path(&path).then_some(path)
 }
 
 /// How many of a path's `parts` are the phone's own name for its storage's
@@ -702,7 +702,7 @@ pub fn view() -> View {
     // The phone says what it allows as it connects: asked each time, as Settings does.
     let can_write = device
         .zip(core_host::node())
-        .is_some_and(|(d, node)| node.peer_offers(d, nectarlink_core::STORAGE_WRITE));
+        .is_some_and(|(d, node)| node.peer_offers(d, cloudlink_core::STORAGE_WRITE));
     state(|s| View {
         device: s.device,
         status: s.folder.status,
@@ -833,7 +833,7 @@ fn list(path: String, quiet: bool) {
 /// Shows `path` as being listed: the phone, the generation and the visit
 /// its answer is for.
 fn begin_listing(path: &str, quiet: bool) -> Option<(DeviceId, u64, u64)> {
-    if !nectarlink_core::is_valid_storage_dir_path(path) {
+    if !cloudlink_core::is_valid_storage_dir_path(path) {
         return None;
     }
     let (result, cancelled) = state(|s| {
@@ -1056,7 +1056,7 @@ pub fn on_event(event: &NodeEvent) {
             LinkState::Connecting | LinkState::Online { .. } => {}
         },
         NodeEvent::Proximity { device: d, view } if Some(*d) == device => {
-            if view.as_ref().is_some_and(|p| p.state == nectarlink_core::ProximityState::Away) {
+            if view.as_ref().is_some_and(|p| p.state == cloudlink_core::ProximityState::Away) {
                 cancel_active_thumbs();
             } else if state(|s| s.shown) {
                 retry_wanted_thumbs();
@@ -1418,7 +1418,7 @@ async fn write_file(
         let _ = file.set_modified(std::time::UNIX_EPOCH + Duration::from_millis(ms));
     }
     drop(file);
-    nectarlink_core::mark_from_elsewhere(dest);
+    cloudlink_core::mark_from_elsewhere(dest);
     Ok(())
 }
 
@@ -1700,7 +1700,7 @@ pub(crate) fn plan_upload(sources: &[PathBuf], folder: &str, existing: &[String]
         let name = free_name(name, |n| taken.contains(&n.to_lowercase()));
         taken.insert(name.to_lowercase());
         let remote = join(folder, &name);
-        if !nectarlink_core::is_valid_storage_path(&remote) {
+        if !cloudlink_core::is_valid_storage_path(&remote) {
             plan.left_out += 1;
             continue;
         }
@@ -1728,7 +1728,7 @@ fn walk_local(dir: &Path, remote: &str, depth: usize, plan: &mut UploadPlan) {
         let path = child.path();
         let name = child.file_name();
         let child_remote = name.to_str().map(|n| join(remote, n));
-        let Some(child_remote) = child_remote.filter(|r| nectarlink_core::is_valid_storage_path(r)) else {
+        let Some(child_remote) = child_remote.filter(|r| cloudlink_core::is_valid_storage_path(r)) else {
             plan.left_out += 1;
             continue;
         };
@@ -1925,7 +1925,7 @@ pub(crate) fn plan_move(paths: &[String], to: &str, existing: &[String]) -> Vec<
     let mut seen = HashSet::new();
     let mut out = Vec::new();
     for path in paths {
-        if !nectarlink_core::is_valid_storage_path(path) || !seen.insert(path.as_str()) {
+        if !cloudlink_core::is_valid_storage_path(path) || !seen.insert(path.as_str()) {
             continue;
         }
         let (parent, name) = path.rsplit_once('/').unwrap_or(("", path.as_str()));

@@ -20,7 +20,7 @@ use std::{
     sync::{Mutex, MutexGuard},
 };
 
-use nectarlink_core::{DeviceId, Error, LinkState, NodeEvent, Wallpaper, wallpaper};
+use cloudlink_core::{DeviceId, Error, LinkState, NodeEvent, Wallpaper, wallpaper};
 
 use crate::{core_host, state::Changes};
 
@@ -258,7 +258,7 @@ fn ask_online() {
 }
 
 /// Whether this PC's Photos switch for `device` is on.
-fn photos_on(node: &nectarlink_core::Node, device: DeviceId) -> bool {
+fn photos_on(node: &cloudlink_core::Node, device: DeviceId) -> bool {
     node.device_toggles(device)
         .ok()
         .and_then(|toggles| toggles.into_iter().find(|(name, _)| *name == "photos").map(|(_, on)| on))
@@ -461,7 +461,7 @@ pub fn pick_custom(path: PathBuf) {
         s.problem.clear();
     });
     changed();
-    let spawned = nectarlink_core::threads::spawn("phone-picture-custom", move || {
+    let spawned = cloudlink_core::threads::spawn("phone-picture-custom", move || {
         let made = std::fs::metadata(&path)
             .map_err(|_| "unreadable")
             .and_then(|meta| if meta.len() > MAX_PICKED_BYTES { Err("too_big") } else { Ok(()) })

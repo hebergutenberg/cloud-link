@@ -14,7 +14,7 @@
 //! The step sizes, the easing and where the zoomed view sits are worked out
 //! here, apart from the platform, and tested.
 
-use nectarlink_core::MagnifyAction;
+use cloudlink_core::MagnifyAction;
 
 /// The zoom levels a step moves between; 1.0 is off.
 #[cfg(any(windows, target_os = "linux", test))]
@@ -81,7 +81,7 @@ pub fn is_available() -> bool {
     imp::is_available()
 }
 
-/// Takes one step. `Err` with [`nectarlink_core::MAGNIFIER_UNAVAILABLE`] when
+/// Takes one step. `Err` with [`cloudlink_core::MAGNIFIER_UNAVAILABLE`] when
 /// this PC can't zoom right now, which the phone shows as not available.
 pub fn apply(action: MagnifyAction) -> Result<(), String> {
     imp::apply(action)
@@ -100,10 +100,10 @@ use crate::platform::magnifier as imp;
 
 #[cfg(target_os = "macos")]
 mod imp {
-    use nectarlink_core::MagnifyAction;
+    use cloudlink_core::MagnifyAction;
 
     pub fn apply(_action: MagnifyAction) -> Result<(), String> {
-        Err(nectarlink_core::MAGNIFIER_UNAVAILABLE.into())
+        Err(cloudlink_core::MAGNIFIER_UNAVAILABLE.into())
     }
 
     pub fn reset() {}

@@ -1,6 +1,6 @@
 # NectarLink Performance Budgets & Measurements
 
-This document records the release performance budgets, root-cause regression audits, and measured BEFORE/AFTER results across the Windows Desktop app (`nectarlink-desktop`), the Rust core engine (`nectarlink-core`), and the Android companion app (`app.nectarlink.android`).
+This document records the release performance budgets, root-cause regression audits, and measured BEFORE/AFTER results across the Windows Desktop app (`nectarlink-desktop`), the Rust core engine (`cloudlink-core`), and the Android companion app (`app.nectarlink.android`).
 
 ---
 
@@ -56,7 +56,7 @@ This document records the release performance budgets, root-cause regression aud
    - **Root Cause**: `Modifier.liquidGlassCard` previously executed 3 separate draw passes per card (`drawRoundRect(baseColor)`, `drawRoundRect(topSheen)`, `drawRoundRect(topLeftSpecular)`) plus an asymmetric bright white top border (`innerRimBrush`), and `Modifier.glassModalBlur` applied a full-screen `RenderEffect.createBlurEffect(18.dp)` to the entire `LazyColumn` when a modal opened.
    - **Fix**: Simplified `Modifier.liquidGlassCard` to a single flat fill pass + a single subtle uniform 1dp hairline border (`outlineColor`), removed the bright white top rim from `liquidGlassCard` and `FloatingDockTabPill`, and made `Modifier.glassModalBlur` a no-op.
 5. **Cold-Start Main-Thread Binder IPC & JNI/Keystore Contention (`NectarlinkApplication.kt`, `Core.kt`, `SystemMonitors.kt`, `MainActivity.kt`)**:
-   - **Root Cause**: `NectarlinkApplication.onCreate()` previously triggered `core.start()` synchronously before `MainActivity.onCreate()`, causing JNA `libnectarlink_ffi.so` loading, Android Keystore IPC, SQLite initialization, and `BroadcastReceiver` / `TelephonyCallback` registrations on `Dispatchers.Main` to contend with first-frame rendering.
+   - **Root Cause**: `NectarlinkApplication.onCreate()` previously triggered `core.start()` synchronously before `MainActivity.onCreate()`, causing JNA `libcloudlink_ffi.so` loading, Android Keystore IPC, SQLite initialization, and `BroadcastReceiver` / `TelephonyCallback` registrations on `Dispatchers.Main` to contend with first-frame rendering.
    - **Fix**: Deferred `core.start()` via `Choreographer.getInstance().postFrameCallback` (with a `120 ms` headless fallback), deferred `SystemMonitors` receiver/observer startup by `48 ms`, made `WifiManager.MulticastLock` creation lazy, deferred runtime permission prompts via `window.decorView.post`, and snapped immediately out of `ScreenRoute.Starting` without a `200 ms` crossfade.
 6. **Bloom Theme `RenderNode` Outline Clipping & `ActivityResultLauncher` Churn During Scroll (`HomeScreen.kt`, `SettingsScreen.kt`, `MainActivity.kt`)**:
    - **Root Cause**: In `HomeScreen.kt`, outer card `Surface(shape = MaterialTheme.shapes.extraLarge, ...)` wrappers allocated hardware `RenderNode` outline clips as cards entered the viewport, and `PermissionsSetupCard` registered 4 `rememberLauncherForActivityResult` `DisposableEffect`s even when collapsed. In `SettingsScreen.kt`, the 5 Bloom color seed swatches used `Surface(shape = CircleShape)` + `Modifier.border(..., CircleShape)` (5 clipped `RenderNode`s) and `Modifier.animateItem` on every section.
@@ -104,12 +104,12 @@ Measured over a 10-second steady-state window on 12 logical cores (`release` bui
 
 ---
 
-## 3. Scale Benchmark Measurements (`core/nectarlink-core/tests/scale_tests.rs`)
+## 3. Scale Benchmark Measurements (`core/cloudlink-core/tests/scale_tests.rs`)
 
 The scale benchmarks move gigabytes and hold timing limits, so they are opt-in. Measured with a release build on Windows 11 x64 on 2026-10-14:
 
 ```powershell
-cargo test -p nectarlink-core --release --features perf-tests --test scale_tests -- --ignored --nocapture
+cargo test -p cloudlink-core --release --features perf-tests --test scale_tests -- --ignored --nocapture
 ```
 
 1. **4 GiB file transfer with pause, resume and BLAKE3 (`scale_4gb_file_transfer_with_pause_resume_interruption_and_blake3`)**

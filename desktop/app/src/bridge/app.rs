@@ -15,7 +15,7 @@ use cxx_qt::{CxxQtThread, CxxQtType, Threading};
 use cxx_qt_lib::{
     QHash, QHashPair_QString_QVariant, QList, QMap, QMapPair_QString_QVariant, QString, QStringList, QVariant,
 };
-use nectarlink_core::{DeviceId, Error, FeatureState, LinkState, PhoneToggleValue, features::Upgrade};
+use cloudlink_core::{DeviceId, Error, FeatureState, LinkState, PhoneToggleValue, features::Upgrade};
 
 use crate::{
     core_host,
@@ -952,13 +952,13 @@ static LAST_TOAST_ACTION: OnceLock<Mutex<Option<ToastAction>>> = OnceLock::new()
 /// screen-lock part isn't running ("linux_setup"), or this isn't Windows or
 /// Linux ("platform").
 #[cfg(windows)]
-fn why_no_unlock(node: &nectarlink_core::Node, peer: DeviceId) -> Option<&'static str> {
-    (!node.peer_offers(peer, nectarlink_core::unlock::KEY)).then_some("phone")
+fn why_no_unlock(node: &cloudlink_core::Node, peer: DeviceId) -> Option<&'static str> {
+    (!node.peer_offers(peer, cloudlink_core::unlock::KEY)).then_some("phone")
 }
 
 #[cfg(target_os = "linux")]
-fn why_no_unlock(node: &nectarlink_core::Node, peer: DeviceId) -> Option<&'static str> {
-    if !node.peer_offers(peer, nectarlink_core::linux_unlock::KEY) {
+fn why_no_unlock(node: &cloudlink_core::Node, peer: DeviceId) -> Option<&'static str> {
+    if !node.peer_offers(peer, cloudlink_core::linux_unlock::KEY) {
         Some("phone")
     } else if !crate::platform::phone_unlock::available() {
         Some("linux_setup")
@@ -968,7 +968,7 @@ fn why_no_unlock(node: &nectarlink_core::Node, peer: DeviceId) -> Option<&'stati
 }
 
 #[cfg(not(any(windows, target_os = "linux")))]
-fn why_no_unlock(_node: &nectarlink_core::Node, _peer: DeviceId) -> Option<&'static str> {
+fn why_no_unlock(_node: &cloudlink_core::Node, _peer: DeviceId) -> Option<&'static str> {
     Some("platform")
 }
 
@@ -1001,7 +1001,7 @@ pub fn install_update_in_background() {
         object.as_mut().set_update_progress(-1.0);
         object.as_mut().set_update_status(QString::from(&tr!("App", "Downloading the update…")));
         let qt = object.qt_thread();
-        let spawned = nectarlink_core::threads::spawn("update-install", move || {
+        let spawned = cloudlink_core::threads::spawn("update-install", move || {
             let progress_qt = qt.clone();
             // A panic would leave the update busy until a restart: it's a failure.
             let result = std::panic::catch_unwind(move || {
@@ -1243,7 +1243,7 @@ pub(crate) fn show_offline_queued_toast(device: DeviceId, item_id: Option<String
                         i.peer == device
                             && matches!(
                                 i.status,
-                                nectarlink_core::QueueStatus::Waiting | nectarlink_core::QueueStatus::Sending
+                                cloudlink_core::QueueStatus::Waiting | cloudlink_core::QueueStatus::Sending
                             )
                     })
                     .map(|i| i.id.clone())
@@ -1344,7 +1344,7 @@ pub(crate) fn on_bluetooth(device: DeviceId) -> bool {
             d.id == device
                 && matches!(
                     d.link,
-                    LinkState::Online { path: nectarlink_core::ConnectionPath::Bluetooth, .. }
+                    LinkState::Online { path: cloudlink_core::ConnectionPath::Bluetooth, .. }
                 )
         })
     })
@@ -1415,7 +1415,7 @@ impl cxx_qt::Initialize for qobject::AppController {
         self.as_mut().set_layer_shell_supported(layer_shell_available());
         self.as_mut().set_notifications_paused(crate::notifications::paused());
         self.as_mut()
-            .set_whats_new_pending(nectarlink_core::whats_new::pending(&crate::core_host::host().data_dir));
+            .set_whats_new_pending(cloudlink_core::whats_new::pending(&crate::core_host::host().data_dir));
         self.as_mut().set_current_page(QString::from("home"));
         // Queued: Rust also changes the selection, from inside refresh.
         self.as_mut()
@@ -1697,7 +1697,7 @@ fn dispatch_jump_task(qt: &CxxQtThread<qobject::AppController>, action: String) 
     // A phone app's shortcut (#370): it opens in an app window, nothing else shows.
     if let Some((device, pkg)) = crate::app_shortcuts::parse_task(&action) {
         let data_dir = &core_host::host().data_dir;
-        let fallback = nectarlink_core::parse_app_key(&pkg)
+        let fallback = cloudlink_core::parse_app_key(&pkg)
             .map_or_else(|| pkg.clone(), |(raw_pkg, _)| raw_pkg.to_owned());
         let label = crate::mirror::saved_label(data_dir, &device, &pkg).unwrap_or(fallback);
         crate::mirror::start_app(device, pkg, label);
@@ -1826,7 +1826,7 @@ fn dispatch_jump_task(qt: &CxxQtThread<qobject::AppController>, action: String) 
 
 /// Formats the tray tooltip summary for a single connected phone: battery level,
 /// charging status, and optional Wi-Fi / cellular signal bars.
-pub(crate) fn format_tray_device_summary(name: &str, b: &nectarlink_core::Battery) -> String {
+pub(crate) fn format_tray_device_summary(name: &str, b: &cloudlink_core::Battery) -> String {
     let charging = if b.charging { ", charging" } else { "" };
     let mut parts = vec![format!("{name} · {}%{charging}", b.level)];
     if let Some(w) = b.wifi_bars {
@@ -2098,7 +2098,7 @@ fn waiting_in_queue(s: &crate::state::AppState) -> usize {
     s.send_queue
         .iter()
         .filter(|i| {
-            matches!(i.status, nectarlink_core::QueueStatus::Waiting | nectarlink_core::QueueStatus::Sending)
+            matches!(i.status, cloudlink_core::QueueStatus::Waiting | cloudlink_core::QueueStatus::Sending)
         })
         .count()
 }
@@ -2750,7 +2750,7 @@ impl qobject::AppController {
     }
 
     pub fn whats_new(&self) -> QString {
-        QString::from(&nectarlink_core::whats_new::json(&crate::core_host::host().data_dir))
+        QString::from(&cloudlink_core::whats_new::json(&crate::core_host::host().data_dir))
     }
 
     pub fn open_whats_new(self: Pin<&mut Self>) {
@@ -2758,7 +2758,7 @@ impl qobject::AppController {
     }
 
     pub fn mark_whats_new_seen(mut self: Pin<&mut Self>) {
-        nectarlink_core::whats_new::mark_seen(&crate::core_host::host().data_dir);
+        cloudlink_core::whats_new::mark_seen(&crate::core_host::host().data_dir);
         self.as_mut().set_whats_new_pending(false);
     }
 
@@ -3017,7 +3017,7 @@ impl qobject::AppController {
             d.id != id
                 && node
                     .device_toggles(d.id)
-                    .is_ok_and(|t| t.iter().any(|(n, v)| *n == nectarlink_core::unlock::TOGGLE && *v))
+                    .is_ok_and(|t| t.iter().any(|(n, v)| *n == cloudlink_core::unlock::TOGGLE && *v))
         });
         let device = QString::from(&id.to_string());
         let arg = match (on, unlock::is_registered()) {
@@ -3058,7 +3058,7 @@ impl qobject::AppController {
         let unlock_supported = why_no_unlock(&node, id).is_none();
         for (name, on) in node.device_toggles(id).unwrap_or_default() {
             // Clipboard receive is controlled from the phone (#453).
-            if name == "clipboard_receive" || (name == nectarlink_core::unlock::TOGGLE && !unlock_supported) {
+            if name == "clipboard_receive" || (name == cloudlink_core::unlock::TOGGLE && !unlock_supported) {
                 continue;
             }
             let mut item = QHash::<QHashPair_QString_QVariant>::default();
@@ -3099,7 +3099,7 @@ impl qobject::AppController {
                 |device, toggle| {
                     let (Some(id), Some(node)) = (ids.get(device), node.as_ref()) else { return false };
                     // As device_toggles lists them: unlock only where it can work.
-                    if toggle == nectarlink_core::unlock::TOGGLE && why_no_unlock(node, *id).is_some() {
+                    if toggle == cloudlink_core::unlock::TOGGLE && why_no_unlock(node, *id).is_some() {
                         return false;
                     }
                     let list =
@@ -3167,7 +3167,7 @@ impl qobject::AppController {
                 return;
             }
             #[cfg(windows)]
-            if name_str == nectarlink_core::unlock::TOGGLE {
+            if name_str == cloudlink_core::unlock::TOGGLE {
                 Self::unlock_toggled(qt.clone(), id, on);
             }
             if name_str == "storage" {
@@ -3281,7 +3281,7 @@ impl qobject::AppController {
         }
         self.as_mut().set_update_busy(true);
         let qt = self.qt_thread();
-        let spawned = nectarlink_core::threads::spawn("update-check", move || {
+        let spawned = cloudlink_core::threads::spawn("update-check", move || {
             let message = std::panic::catch_unwind(|| crate::updater::check_now(true))
                 .unwrap_or_else(|_| Some(tr!("App", "Couldn't check for updates. Try again.")));
             let _ = qt.queue(move |mut object| {
@@ -3401,7 +3401,7 @@ impl qobject::AppController {
     }
 
     pub fn edit_relay(&self, url: &QString, action: &QString) -> QString {
-        use nectarlink_core::relays::{RelayEdit, RelayEditError};
+        use cloudlink_core::relays::{RelayEdit, RelayEditError};
         let Some(node) = core_host::node() else {
             return QString::from("unavailable");
         };
@@ -3427,7 +3427,7 @@ impl qobject::AppController {
     pub fn network_interfaces(&self) -> QString {
         #[cfg(target_os = "linux")]
         {
-            let interfaces = nectarlink_core::direct_network::network_interfaces();
+            let interfaces = cloudlink_core::direct_network::network_interfaces();
             let json = serde_json::to_string(&interfaces).ok();
             QString::from(json.as_deref().unwrap_or("[]"))
         }
@@ -3466,7 +3466,7 @@ impl qobject::AppController {
         self.start_relay_check(node);
     }
 
-    fn start_relay_check(mut self: Pin<&mut Self>, node: nectarlink_core::Node) {
+    fn start_relay_check(mut self: Pin<&mut Self>, node: cloudlink_core::Node) {
         if let Some(task) = self.as_mut().rust_mut().relay_check_task.take() {
             task.abort();
         }
@@ -4702,7 +4702,7 @@ fn unix_ms(ts: i64) -> i64 {
 /// Whether the transfers the Shelf lists, the files incoming ones saved, are
 /// not the ones seen last time: progress and outgoing transfers don't change them.
 fn shelf_transfers_changed() -> bool {
-    use nectarlink_core::{Direction, TransferState};
+    use cloudlink_core::{Direction, TransferState};
     use std::hash::{Hash, Hasher};
     static SEEN: AtomicU64 = AtomicU64::new(0);
     let mut hasher = std::collections::hash_map::DefaultHasher::new();
@@ -4721,7 +4721,7 @@ fn shelf_transfers_changed() -> bool {
 }
 
 fn compute_shelf_items_json(current_device_idx: i32) -> String {
-    use nectarlink_core::{ClipboardItemKind, Direction, TimelineKind, TimelineQuery, TransferState};
+    use cloudlink_core::{ClipboardItemKind, Direction, TimelineKind, TimelineQuery, TransferState};
 
     let (device_opt, device_name, online) = resolve_shelf_device(current_device_idx);
     // Another PC takes what's dropped as well (#731); the Shelf names it then.
@@ -4984,7 +4984,7 @@ fn compute_shelf_items_json(current_device_idx: i32) -> String {
 }
 
 /// The LocalSend devices nearby, as Home's LocalSend card reads them.
-fn localsend_peers_json(peers: Vec<nectarlink_core::LocalSendPeer>) -> String {
+fn localsend_peers_json(peers: Vec<cloudlink_core::LocalSendPeer>) -> String {
     let entries: Vec<serde_json::Value> = peers
         .into_iter()
         .map(|p| {
@@ -5024,7 +5024,7 @@ fn compute_data_retention_json() -> String {
 /// notification history (count, on, image bytes), finished transfers, cached
 /// texts (threads, messages, attachment bytes) and photo thumbnails (files, bytes).
 fn data_retention_json(
-    counts: &nectarlink_core::DataRetentionCounts,
+    counts: &cloudlink_core::DataRetentionCounts,
     (notification_history, notification_history_enabled, notification_image_bytes): (usize, bool, u64),
     transfer_records: usize,
     (cached_sms_threads, cached_sms_messages, message_attachment_bytes): (usize, usize, u64),
@@ -5166,11 +5166,11 @@ fn watch_home(device: Option<DeviceId>) {
     }
 }
 
-pub(crate) fn update_home_sms(device: DeviceId, threads: &[nectarlink_core::SmsThread]) {
+pub(crate) fn update_home_sms(device: DeviceId, threads: &[cloudlink_core::SmsThread]) {
     // What was deleted on this PC doesn't count, nor does what is only unread (bold in the list):
     // the new texts, which the phone has a notification for, do.
     let local = crate::messages_local::read(device);
-    let unread_of = |t: &nectarlink_core::SmsThread| {
+    let unread_of = |t: &cloudlink_core::SmsThread| {
         local.counted_of(&t.id, t.date, t.fresh.map_or(t.unread, |f| f.min(t.unread)))
     };
     let changed = home_store(|s| {
@@ -5190,7 +5190,7 @@ pub(crate) fn update_home_sms(device: DeviceId, threads: &[nectarlink_core::SmsT
     }
 }
 
-pub(crate) fn update_home_calls(device: DeviceId, entries: &[nectarlink_core::CallLogEntry]) {
+pub(crate) fn update_home_calls(device: DeviceId, entries: &[cloudlink_core::CallLogEntry]) {
     let changed = home_store(|s| {
         let entry = s.devices.entry(device).or_default();
         let missed_calls = entries.iter().filter(|e| e.direction == "missed").count() as u32;
@@ -5218,8 +5218,8 @@ pub(crate) fn update_home_calls(device: DeviceId, entries: &[nectarlink_core::Ca
     }
 }
 
-pub(crate) fn on_home_event(event: &nectarlink_core::NodeEvent) {
-    use nectarlink_core::NodeEvent;
+pub(crate) fn on_home_event(event: &cloudlink_core::NodeEvent) {
+    use cloudlink_core::NodeEvent;
     let watched = home_store(|s| s.watched);
     let shelf_active = is_shelf_open();
     match event {
@@ -5591,8 +5591,8 @@ fn compute_flyout_position(
 }
 
 /// [`AppController::peer_permissions`]'s JSON.
-fn peer_permissions_json(p: &nectarlink_core::PeerPermissions) -> serde_json::Value {
-    use nectarlink_core::PowerLevel;
+fn peer_permissions_json(p: &cloudlink_core::PeerPermissions) -> serde_json::Value {
+    use cloudlink_core::PowerLevel;
     let power = match p.power {
         PowerLevel::Basic => "basic",
         PowerLevel::Assist => "assist",
@@ -5755,7 +5755,7 @@ mod tests {
 
     #[test]
     fn peer_permissions_read_as_json() {
-        use nectarlink_core::{PeerPermissions, PowerLevel, features::Permission};
+        use cloudlink_core::{PeerPermissions, PowerLevel, features::Permission};
         let p = PeerPermissions {
             power: PowerLevel::Assist,
             permissions: vec![(Permission::Contacts, false), (Permission::Phone, true)],
@@ -5786,9 +5786,9 @@ mod tests {
     fn phone_colors_come_from_the_connected_phone_when_an_old_pairing_shares_its_name() {
         let phone = |n: u8, accent: u32, online: bool| crate::state::DeviceView {
             id: DeviceId([n; 32]),
-            info: nectarlink_core::DeviceInfo {
+            info: cloudlink_core::DeviceInfo {
                 name: "Galaxy".into(),
-                kind: nectarlink_core::DeviceKind::Phone,
+                kind: cloudlink_core::DeviceKind::Phone,
                 os: "android".into(),
                 os_ver: "16".into(),
                 model: None,
@@ -5798,12 +5798,12 @@ mod tests {
             },
             paired_at: i64::from(n),
             link: if online {
-                LinkState::Online { path: nectarlink_core::ConnectionPath::Lan, rtt_ms: 4 }
+                LinkState::Online { path: cloudlink_core::ConnectionPath::Lan, rtt_ms: 4 }
             } else {
                 LinkState::Offline { last_seen: None }
             },
             battery: None,
-            power: nectarlink_core::PowerLevel::Basic,
+            power: cloudlink_core::PowerLevel::Basic,
             reconnect: true,
             proximity: None,
         };
@@ -5819,7 +5819,7 @@ mod tests {
 
     #[test]
     fn tray_summary_includes_battery_and_signal_strength() {
-        let b = nectarlink_core::Battery {
+        let b = cloudlink_core::Battery {
             level: 85,
             charging: true,
             plugged: Some("usb".into()),
@@ -5832,7 +5832,7 @@ mod tests {
         };
         assert_eq!(format_tray_device_summary("Pixel 9", &b), "Pixel 9 · 85%, charging · Wi-Fi 3/4 · 5G 4/4");
 
-        let basic = nectarlink_core::Battery {
+        let basic = cloudlink_core::Battery {
             level: 40,
             charging: false,
             plugged: None,
@@ -5988,7 +5988,7 @@ mod tests {
     #[test]
     fn localsend_peers_keep_the_shape_qml_reads() {
         let id = DeviceId([0x5C; 32]);
-        let peer = |device_model: Option<&str>| nectarlink_core::LocalSendPeer {
+        let peer = |device_model: Option<&str>| cloudlink_core::LocalSendPeer {
             id,
             alias: "Nice Mango".into(),
             device_model: device_model.map(Into::into),
@@ -6029,7 +6029,7 @@ mod tests {
     // Settings' Storage and privacy reads AppController.dataRetentionSummary.
     #[test]
     fn data_retention_keeps_the_shape_qml_reads() {
-        let counts = nectarlink_core::DataRetentionCounts {
+        let counts = cloudlink_core::DataRetentionCounts {
             clipboard_items: 4,
             clipboard_bytes: 2048,
             timeline_items: 12,
@@ -6065,7 +6065,7 @@ mod tests {
     // which are the core's types as serde writes them.
     #[test]
     fn relay_snapshot_and_probes_keep_the_shape_qml_reads() {
-        use nectarlink_core::relays::{
+        use cloudlink_core::relays::{
             HomeRelay, RelayProbe, RelayRegion, RelayRoute, RelayServer, RelaySnapshot,
         };
         let url = "https://relay.example.net/";

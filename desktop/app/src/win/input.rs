@@ -10,7 +10,7 @@ use std::{
     time::{Duration, Instant},
 };
 
-use nectarlink_core::{ButtonAction, KeyMod, MouseButton, PowerAction, SlideAction, TouchAction};
+use cloudlink_core::{ButtonAction, KeyMod, MouseButton, PowerAction, SlideAction, TouchAction};
 use windows::Win32::{
     Foundation::{LPARAM, RECT, WPARAM},
     UI::{
@@ -705,8 +705,8 @@ static SWITCHER: Mutex<Option<std::time::Instant>> = Mutex::new(None);
 const SWITCHER_IDLE: Duration = Duration::from_secs(8);
 
 /// A touchpad gesture from the phone, done as Windows' own touchpad does it.
-pub fn gesture(gesture: nectarlink_core::TouchGesture) {
-    use nectarlink_core::TouchGesture as G;
+pub fn gesture(gesture: cloudlink_core::TouchGesture) {
+    use cloudlink_core::TouchGesture as G;
     let key = |c: u8| VIRTUAL_KEY(u16::from(c));
     match gesture {
         G::Search => combo(&[VK_LWIN], key(b'S')),
@@ -746,7 +746,7 @@ pub fn gesture(gesture: nectarlink_core::TouchGesture) {
             }
             send_inputs(&inputs);
             if opening {
-                let watching = nectarlink_core::threads::spawn("switcher-idle", || {
+                let watching = cloudlink_core::threads::spawn("switcher-idle", || {
                     loop {
                         std::thread::sleep(Duration::from_millis(500));
                         let idle = SWITCHER
@@ -783,8 +783,8 @@ pub fn close_switcher() {
 /// Presses `key` with `mods` held, then lets go of all in reverse.
 /// Steps Windows' own Magnifier with its keys: Win+Plus starts it or zooms
 /// in, Win+Minus zooms out, Win+Esc closes it (`crate::magnifier`'s fallback).
-pub fn magnifier_keys(action: nectarlink_core::MagnifyAction) {
-    use nectarlink_core::MagnifyAction;
+pub fn magnifier_keys(action: cloudlink_core::MagnifyAction) {
+    use cloudlink_core::MagnifyAction;
     use windows::Win32::UI::Input::KeyboardAndMouse::{VK_OEM_MINUS, VK_OEM_PLUS};
     let key = match action {
         MagnifyAction::In => VK_OEM_PLUS,

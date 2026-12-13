@@ -17,8 +17,8 @@ use std::{
     time::Duration,
 };
 
-use nectarlink_core::{DeviceId, Error, Node, linux_unlock::Refusal};
-use nectarlink_protocol::LinuxUnlockChallenge;
+use cloudlink_core::{DeviceId, Error, Node, linux_unlock::Refusal};
+use cloudlink_protocol::LinuxUnlockChallenge;
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 use tokio::{
@@ -263,7 +263,7 @@ async fn process(node: &Node, request: Request) -> Result<Value, String> {
                 .paired_devices()
                 .map_err(|e| e.to_string())?
                 .into_iter()
-                .filter(|device| device.info.kind == nectarlink_core::DeviceKind::Phone)
+                .filter(|device| device.info.kind == cloudlink_core::DeviceKind::Phone)
                 .map(|device| json!({ "id": device.id.to_string(), "name": device.info.name }))
                 .collect();
             Ok(json!({ "devices": phones }))
@@ -286,7 +286,7 @@ async fn process(node: &Node, request: Request) -> Result<Value, String> {
 /// What `--linux-unlock-enroll` prints when the enrollment was refused: which
 /// check refused and how to fix it (#808). `refusal` is this PC's view right
 /// after: `Ok(None)` means its own checks pass, so the phone refused.
-fn enroll_denied(refusal: nectarlink_core::Result<Option<Refusal>>) -> String {
+fn enroll_denied(refusal: cloudlink_core::Result<Option<Refusal>>) -> String {
     match refusal {
         Ok(Some(Refusal::Off)) => "refused by this PC: Unlock this PC with the phone is off for this phone.\n\
              In NectarLink on this PC, open the phone's card under Settings and turn it on, then run this again."

@@ -9,7 +9,7 @@
 
 use std::path::Path;
 
-use nectarlink_core::diag::crash::{self, CrashRecord};
+use cloudlink_core::diag::crash::{self, CrashRecord};
 
 /// The crashing process's note, in the diagnostics folder.
 const NOTE_FILE: &str = "native-crash.txt";

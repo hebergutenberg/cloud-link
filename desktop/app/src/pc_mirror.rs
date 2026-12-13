@@ -17,9 +17,9 @@ mod imp {
     #[cfg(any(windows, target_os = "linux"))]
     use std::time::{Duration, Instant};
 
-    use nectarlink_core::{DeviceId, KeyMod, MirrorInput, MirrorStart, mirror_keys};
+    use cloudlink_core::{DeviceId, KeyMod, MirrorInput, MirrorStart, mirror_keys};
     #[cfg(any(windows, target_os = "linux"))]
-    use nectarlink_core::{MirrorConfig, MirrorSend, Node, PacketKind};
+    use cloudlink_core::{MirrorConfig, MirrorSend, Node, PacketKind};
     #[cfg(windows)]
     use windows::Win32::{
         Foundation::{E_FAIL, E_INVALIDARG, E_NOTIMPL, E_OUTOFMEMORY, ERROR_TIMEOUT, POINT, RECT},
@@ -98,7 +98,7 @@ mod imp {
 
     impl ActiveSession {
         #[cfg(target_os = "linux")]
-        fn displays_for(&self, peer: &DeviceId) -> &[nectarlink_core::MirrorDisplay] {
+        fn displays_for(&self, peer: &DeviceId) -> &[cloudlink_core::MirrorDisplay] {
             self.wayland
                 .as_ref()
                 .filter(|_| self.peer == *peer)
@@ -111,7 +111,7 @@ mod imp {
     #[derive(Default)]
     struct WaylandSelection {
         // None until the portal grants access; a grant can have no listable displays.
-        displays: Option<Vec<nectarlink_core::MirrorDisplay>>,
+        displays: Option<Vec<cloudlink_core::MirrorDisplay>>,
         view_only: bool,
         multiple_sources: bool,
         pending: Option<MirrorStart>,
@@ -144,7 +144,7 @@ mod imp {
     }
 
     #[cfg(target_os = "linux")]
-    fn wayland_displays(sources: &[ScreenSource]) -> Vec<nectarlink_core::MirrorDisplay> {
+    fn wayland_displays(sources: &[ScreenSource]) -> Vec<cloudlink_core::MirrorDisplay> {
         // The Android button treats the first entry as the initial picture.
         if sources.first().is_none_or(|source| source.size.is_none()) {
             return Vec::new();
@@ -153,7 +153,7 @@ mod imp {
             .iter()
             .filter_map(|source| {
                 let (width, height) = source.size?;
-                Some(nectarlink_core::MirrorDisplay {
+                Some(cloudlink_core::MirrorDisplay {
                     id: source.id,
                     width,
                     height,
@@ -161,7 +161,7 @@ mod imp {
                     preview: Vec::new(),
                 })
             })
-            .take(nectarlink_protocol::messages::mirror::MAX_DISPLAYS)
+            .take(cloudlink_protocol::messages::mirror::MAX_DISPLAYS)
             .collect()
     }
 
@@ -170,7 +170,7 @@ mod imp {
         "stream-properties=props,node.dont-fallback=true,node.dont-reconnect=true";
 
     #[cfg(target_os = "linux")]
-    pub fn displays(peer: &DeviceId) -> Vec<nectarlink_core::MirrorDisplay> {
+    pub fn displays(peer: &DeviceId) -> Vec<cloudlink_core::MirrorDisplay> {
         ACTIVE
             .lock()
             .unwrap_or_else(|e| e.into_inner())
@@ -421,7 +421,7 @@ mod imp {
         if let Some(node) = core_host::node() {
             node.set_pc_mirror_session_allowed(peer, false);
             core_host::spawn(async move {
-                node.mirror_stop(peer, nectarlink_core::MIRROR_SCREEN).await;
+                node.mirror_stop(peer, cloudlink_core::MIRROR_SCREEN).await;
             });
         }
     }
@@ -451,7 +451,7 @@ mod imp {
 
     /// Injects touch, scroll, key, or text input from a phone viewing the PC screen.
     pub fn handle_input(peer: &DeviceId, session: u32, input: MirrorInput) {
-        if session != nectarlink_core::MIRROR_SCREEN {
+        if session != cloudlink_core::MIRROR_SCREEN {
             return;
         }
         #[cfg(target_os = "linux")]
@@ -547,7 +547,7 @@ mod imp {
     /// Moves the pen tablet for the stylus of the phone viewing this PC's
     /// screen (`mirror.pen`, `Platform::mirror_pen`): only while it views the
     /// whole screen, not a player or one window.
-    pub fn handle_pen(peer: &DeviceId, samples: &[nectarlink_core::PenSample]) {
+    pub fn handle_pen(peer: &DeviceId, samples: &[cloudlink_core::PenSample]) {
         let viewing = {
             let guard = ACTIVE.lock().unwrap_or_else(|e| e.into_inner());
             let active = guard
@@ -574,22 +574,22 @@ mod imp {
         }
         // A pen that only went away (the phone saying it has one) takes
         // nothing over.
-        if samples.iter().any(nectarlink_core::PenSample::is_near) {
+        if samples.iter().any(cloudlink_core::PenSample::is_near) {
             let _ = crate::input_share::enter_remote(*peer);
         }
         crate::pen_player::follow(samples);
     }
 
-    pub fn on_event(event: &nectarlink_core::NodeEvent) {
+    pub fn on_event(event: &cloudlink_core::NodeEvent) {
         match event {
-            nectarlink_core::NodeEvent::LinkChanged {
+            cloudlink_core::NodeEvent::LinkChanged {
                 device,
-                link: nectarlink_core::LinkState::Offline { .. },
+                link: cloudlink_core::LinkState::Offline { .. },
             }
-            | nectarlink_core::NodeEvent::DeviceRemoved(device) => {
+            | cloudlink_core::NodeEvent::DeviceRemoved(device) => {
                 stop_for(device);
             }
-            nectarlink_core::NodeEvent::PcMirrorRequested { .. } => {
+            cloudlink_core::NodeEvent::PcMirrorRequested { .. } => {
                 core_host::host().hub.update(|s| s.apply(event));
                 crate::bridge::app::request_activation();
             }
@@ -2848,7 +2848,7 @@ mod imp {
         let bitmap = platform::image::Bitmap { width, height, bgra };
         platform::image::encode_png(&bitmap)
             .ok()
-            .filter(|bytes| bytes.len() <= nectarlink_protocol::messages::mirror::MAX_PREVIEW_BYTES)
+            .filter(|bytes| bytes.len() <= cloudlink_protocol::messages::mirror::MAX_PREVIEW_BYTES)
             .unwrap_or_default()
     }
 
@@ -4083,7 +4083,7 @@ mod imp {
                 while let Some(code) = queued.recv().await {
                     let sent = tokio::time::timeout(
                         NOTICE_TIMEOUT,
-                        node.mirror_notice(peer, nectarlink_core::MIRROR_SCREEN, code),
+                        node.mirror_notice(peer, cloudlink_core::MIRROR_SCREEN, code),
                     )
                     .await;
                     if !matches!(sent, Ok(Ok(()))) {
@@ -4165,7 +4165,7 @@ mod imp {
                         Some(platform::secure_desktop::Change::Gone) => {
                             tracing::info!(peer = %peer.short(), "the desktop is back; sharing it again");
                             told_locked = None;
-                            tell_viewer(nectarlink_core::MIRROR_NOTICE_PC_DESKTOP_BACK);
+                            tell_viewer(cloudlink_core::MIRROR_NOTICE_PC_DESKTOP_BACK);
                             dxgi_capture = None;
                             dxgi_retry_after = None;
                             dxgi_wait_started = None;
@@ -4181,9 +4181,9 @@ mod imp {
                         if told_locked != Some(locked) {
                             told_locked = Some(locked);
                             tell_viewer(if locked {
-                                nectarlink_core::MIRROR_NOTICE_PC_LOCKED
+                                cloudlink_core::MIRROR_NOTICE_PC_LOCKED
                             } else {
-                                nectarlink_core::MIRROR_NOTICE_PC_SECURE_SCREEN
+                                cloudlink_core::MIRROR_NOTICE_PC_SECURE_SCREEN
                             });
                         }
                     }
@@ -4385,7 +4385,7 @@ mod imp {
                             codec: codec.clone(),
                             width: dst_w,
                             height: dst_h,
-                            session: nectarlink_core::MIRROR_SCREEN,
+                            session: cloudlink_core::MIRROR_SCREEN,
                             // Which screen, so a phone that swiped on can drop it (#826).
                             #[cfg(windows)]
                             display: selected_display.map(platform::displays::Display::id),
@@ -4778,8 +4778,8 @@ mod imp {
                         let _ = node
                             .mirror_notice(
                                 peer,
-                                nectarlink_core::MIRROR_SCREEN,
-                                nectarlink_core::MIRROR_NOTICE_PC_CAPTURE_FAILED,
+                                cloudlink_core::MIRROR_SCREEN,
+                                cloudlink_core::MIRROR_NOTICE_PC_CAPTURE_FAILED,
                             )
                             .await;
                     }
@@ -4871,7 +4871,7 @@ mod imp {
                 fps: 30,
                 bitrate: 4_000_000,
                 audio: false,
-                session: nectarlink_core::MIRROR_SCREEN,
+                session: cloudlink_core::MIRROR_SCREEN,
                 app: None,
                 stay_awake: false,
                 screen_off: false,
@@ -5131,7 +5131,7 @@ mod imp {
         #[cfg(windows)]
         #[test]
         fn encoder_logs_say_which_encoder_and_gpu() {
-            use nectarlink_core::diag::{RingLayer, RingLog};
+            use cloudlink_core::diag::{RingLayer, RingLog};
             use tracing_subscriber::prelude::*;
 
             use crate::platform::fake_encoder_mft::FakeConfig;
@@ -6368,7 +6368,7 @@ mod imp {
 mod imp {
     #![allow(dead_code)]
 
-    use nectarlink_core::{DeviceId, MirrorInput, MirrorStart, NodeEvent};
+    use cloudlink_core::{DeviceId, MirrorInput, MirrorStart, NodeEvent};
 
     pub fn active_peer() -> Option<DeviceId> {
         None

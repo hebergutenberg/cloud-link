@@ -129,7 +129,7 @@ pub fn open_maps(address: &str) -> Result<(), String> {
     if trimmed.is_empty() {
         return Err("empty address".into());
     }
-    open_url(&nectarlink_core::maps_web_url(trimmed))
+    open_url(&cloudlink_core::maps_web_url(trimmed))
 }
 
 /// Percent-encodes a filesystem path for use in `file://` URIs and FreeDesktop

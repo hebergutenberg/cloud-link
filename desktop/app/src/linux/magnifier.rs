@@ -18,7 +18,7 @@ use std::{
     sync::atomic::{AtomicBool, Ordering},
 };
 
-use nectarlink_core::{MAGNIFIER_UNAVAILABLE, MagnifyAction};
+use cloudlink_core::{MAGNIFIER_UNAVAILABLE, MagnifyAction};
 
 use crate::magnifier::next_level;
 

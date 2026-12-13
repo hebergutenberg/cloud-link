@@ -22,7 +22,7 @@ use std::{
     time::{Duration, Instant, SystemTime, UNIX_EPOCH},
 };
 
-use nectarlink_core::{DeviceId, LinkState, NodeEvent, StorageEntry};
+use cloudlink_core::{DeviceId, LinkState, NodeEvent, StorageEntry};
 
 use crate::core_host;
 use crate::state::{Changes, CoreStatus};
@@ -1197,8 +1197,8 @@ fn io_errno(error: &std::io::Error) -> i32 {
 /// The errno a failed phone request reports to the file manager, so "the
 /// phone is offline" and "the phone refused" don't both read as an I/O error.
 /// Logs only the kind of failure, never a path or file name.
-fn storage_errno(error: &nectarlink_core::Error) -> i32 {
-    use nectarlink_core::Error;
+fn storage_errno(error: &cloudlink_core::Error) -> i32 {
+    use cloudlink_core::Error;
     let (errno, kind) = match error {
         Error::Offline | Error::NotPaired => (libc::ENOTCONN, "offline"),
         Error::Denied | Error::Declined | Error::PhoneAway => (libc::EACCES, "denied"),
@@ -2209,7 +2209,7 @@ mod tests {
 
     #[test]
     fn phone_failures_map_to_distinct_errnos() {
-        use nectarlink_core::Error;
+        use cloudlink_core::Error;
         assert_eq!(storage_errno(&Error::Offline), -libc::ENOTCONN);
         assert_eq!(storage_errno(&Error::Denied), -libc::EACCES);
         assert_eq!(storage_errno(&Error::NotFound), -libc::ENOENT);

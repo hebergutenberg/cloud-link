@@ -7,7 +7,7 @@
 //!
 //! The shape follows what @vladikchi's Noctalia plugin asks for (D511).
 
-use nectarlink_core::{DeviceId, FeatureState, LinkState, PhoneToggleValue};
+use cloudlink_core::{DeviceId, FeatureState, LinkState, PhoneToggleValue};
 use serde::Deserialize;
 use serde_json::{Map, Value, json};
 
@@ -219,9 +219,9 @@ fn change(device: DeviceId, kind: &str, on: bool) -> Result<(), Reply> {
             // As when the phone asks: a phone this PC's sound hasn't gone to
             // before is asked about on the PC first.
             let level = if on {
-                nectarlink_core::deck::PHONE_SPEAKER_ON
+                cloudlink_core::deck::PHONE_SPEAKER_ON
             } else {
-                nectarlink_core::deck::PHONE_SPEAKER_OFF
+                cloudlink_core::deck::PHONE_SPEAKER_OFF
             };
             crate::deck::handle_set_audio(&device, Some(level), None)
                 .map_err(|_| reply(502, "Bad Gateway", "session_failed"))
@@ -380,7 +380,7 @@ struct ToggleRequest {
 
 /// The value to send: a ringer mode for the ringer, on or off for the rest.
 fn toggle_value(request: &ToggleRequest) -> Option<PhoneToggleValue> {
-    use nectarlink_core::ringer_modes as modes;
+    use cloudlink_core::ringer_modes as modes;
     if request.id == "ringer" {
         match (request.on, request.mode.as_deref()) {
             (None, Some(mode @ (modes::RING | modes::VIBRATE | modes::SILENT))) => {
@@ -426,7 +426,7 @@ pub(super) async fn set_toggle(body: &[u8]) -> Reply {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use nectarlink_core::features::CapabilityMatrix;
+    use cloudlink_core::features::CapabilityMatrix;
 
     fn phone(id: DeviceId) -> String {
         id.to_string()

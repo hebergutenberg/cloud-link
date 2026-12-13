@@ -6,7 +6,7 @@
 
 use std::sync::Mutex;
 
-use nectarlink_core::{DeviceId, Error, NodeEvent};
+use cloudlink_core::{DeviceId, Error, NodeEvent};
 
 use crate::{
     bridge::app::{describe, show_message},

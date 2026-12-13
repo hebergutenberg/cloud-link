@@ -9,7 +9,7 @@ use std::sync::atomic::{AtomicU64, Ordering};
 
 use cxx_qt::{CxxQtType, Threading};
 use cxx_qt_lib::QString;
-use nectarlink_core::{CallCommand, DeviceId};
+use cloudlink_core::{CallCommand, DeviceId};
 
 use crate::{calls, state::Changes};
 
@@ -183,7 +183,7 @@ pub mod qobject {
 static MIC_LISTING: AtomicU64 = AtomicU64::new(0);
 
 /// The microphones as QML reads them: `[{ id, name }]`.
-fn mics_json(devices: &[nectarlink_core::AudioOutputDevice]) -> String {
+fn mics_json(devices: &[cloudlink_core::AudioOutputDevice]) -> String {
     let list: Vec<_> = devices.iter().map(|d| serde_json::json!({ "id": d.id, "name": d.name })).collect();
     serde_json::Value::from(list).to_string()
 }

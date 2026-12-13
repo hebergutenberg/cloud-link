@@ -9,7 +9,7 @@ use std::{
     process::ExitCode,
 };
 
-use nectarlink_core::LinkState;
+use cloudlink_core::LinkState;
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 

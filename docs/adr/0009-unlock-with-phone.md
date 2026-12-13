@@ -149,9 +149,9 @@ What each side holds:
 
 ### Where the pieces run
 
-- **Core (`nectarlink-core`, Rust):** the protocol, the vault (encrypting,
+- **Core (`cloudlink-core`, Rust):** the protocol, the vault (encrypting,
   decrypting, binding) and the request rules above. Pure code, fully tested.
-  The first part of this is in `core/nectarlink-core/src/unlock.rs`.
+  The first part of this is in `core/cloudlink-core/src/unlock.rs`.
 - **Phone (Kotlin):** the Keystore key, the biometric prompt with a
   `CryptoObject`, and the protocol handler.
 - **Credential provider (`desktop/credprov`, Rust):** a small COM DLL in

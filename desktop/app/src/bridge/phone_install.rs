@@ -94,7 +94,7 @@ impl qobject::PhoneInstall {
 
     pub fn open_on_phone(&self, serial: &QString) {
         let serial = String::from(serial);
-        nectarlink_core::threads::spawn("phone-install-open", move || phone_install::open_on_phone(&serial));
+        cloudlink_core::threads::spawn("phone-install-open", move || phone_install::open_on_phone(&serial));
     }
 
     pub fn dismiss(&self) {

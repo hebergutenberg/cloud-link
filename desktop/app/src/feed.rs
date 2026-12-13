@@ -8,7 +8,7 @@
 //! lists each file's SHA-256, which the updaters check before installing.
 //! The apps read it signed, from `<channel>.sig.json`, and only once its
 //! Ed25519 and ML-DSA-65 signatures hold against the keys built into the app
-//! (`nectarlink-feed-signature`): whoever changes the feed without the key
+//! (`cloudlink-feed-signature`): whoever changes the feed without the key
 //! changes nothing. The plain `<channel>.json` beside it is for 0.1.6 and
 //! older.
 //!
@@ -31,7 +31,7 @@
 
 use std::{collections::HashMap, path::PathBuf, sync::Mutex};
 
-use nectarlink_feed_signature::{self as signature, Freshness, PublicKeys, Stamp};
+use cloudlink_feed_signature::{self as signature, Freshness, PublicKeys, Stamp};
 use serde::Deserialize;
 
 use crate::{

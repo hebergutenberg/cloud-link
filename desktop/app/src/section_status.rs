@@ -10,7 +10,7 @@
 
 use std::collections::BTreeMap;
 
-use nectarlink_core::{FeatureState, features::UpgradeAction};
+use cloudlink_core::{FeatureState, features::UpgradeAction};
 use serde::Deserialize;
 
 /// A paired device, as Settings lists them.
@@ -156,7 +156,7 @@ pub fn missing_permissions(devices: &[Device], allowed: impl Fn(&str) -> Vec<boo
 #[cfg(test)]
 mod tests {
     use super::*;
-    use nectarlink_core::{
+    use cloudlink_core::{
         PowerLevel,
         features::{Effort, Permission, Role, UnsupportedReason, Upgrade},
     };

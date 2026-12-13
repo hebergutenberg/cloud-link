@@ -297,8 +297,8 @@ pub fn toggle_mic_mute() -> Result<bool, String> {
     Ok(next)
 }
 
-pub fn output_devices() -> Vec<nectarlink_core::AudioOutputDevice> {
-    vec![nectarlink_core::AudioOutputDevice {
+pub fn output_devices() -> Vec<cloudlink_core::AudioOutputDevice> {
+    vec![cloudlink_core::AudioOutputDevice {
         id: "default".into(),
         name: "Default macOS Output".into(),
         is_default: true,
@@ -491,7 +491,7 @@ fn all_devices() -> Vec<AudioObjectID> {
 /// The Mac's microphones: each one's ID is its CoreAudio UID, which stays the
 /// same across restarts and replugging, and the one the system records from by
 /// default is marked.
-pub fn input_devices() -> Vec<nectarlink_core::AudioOutputDevice> {
+pub fn input_devices() -> Vec<cloudlink_core::AudioOutputDevice> {
     let default = default_input_device();
     all_devices()
         .into_iter()
@@ -499,7 +499,7 @@ pub fn input_devices() -> Vec<nectarlink_core::AudioOutputDevice> {
         .filter_map(|device| {
             let id = device_string(device, K_AUDIO_DEVICE_PROPERTY_DEVICE_UID)?;
             let name = device_string(device, K_AUDIO_OBJECT_PROPERTY_NAME).unwrap_or_else(|| id.clone());
-            Some(nectarlink_core::AudioOutputDevice { id, name, is_default: Some(device) == default })
+            Some(cloudlink_core::AudioOutputDevice { id, name, is_default: Some(device) == default })
         })
         .collect()
 }

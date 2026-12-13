@@ -19,7 +19,7 @@ use std::{
     time::SystemTime,
 };
 
-use nectarlink_core::{DeviceId, MediaAction};
+use cloudlink_core::{DeviceId, MediaAction};
 use windows::{
     Foundation::{TimeSpan, TypedEventHandler},
     Media::{

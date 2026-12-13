@@ -14,7 +14,7 @@ use std::{
     },
 };
 
-use nectarlink_core::{DeviceId, Error, MediaAction, NodeEvent};
+use cloudlink_core::{DeviceId, Error, MediaAction, NodeEvent};
 
 use crate::{
     bridge::app::{describe, show_message},
@@ -73,7 +73,7 @@ fn cached_or_async_scheme(path: &std::path::Path) -> String {
         return String::new();
     }
     let path_owned = path.to_path_buf();
-    let spawned = nectarlink_core::threads::spawn("media-art-scheme", move || {
+    let spawned = cloudlink_core::threads::spawn("media-art-scheme", move || {
         let _ = scheme_for_path(&path_owned);
         if let Some(pending) = lock(&PENDING).as_mut() {
             pending.remove(&path_owned);
@@ -293,7 +293,7 @@ pub fn choose(device: DeviceId, player: &str) {
 /// of those that played before): one that started playing.
 fn started_playing<'a>(
     was_playing: &[String],
-    players: &'a [nectarlink_core::MediaPlayer],
+    players: &'a [cloudlink_core::MediaPlayer],
 ) -> Option<&'a str> {
     players.iter().find(|p| p.playing && !was_playing.contains(&p.id)).map(|p| p.id.as_str())
 }
@@ -314,7 +314,7 @@ pub fn command(device: DeviceId, player: String, action: MediaAction, position: 
     }
     if device == LOCAL_DEVICE {
         // This PC's sessions block for a moment, so they're driven off this thread.
-        nectarlink_core::threads::spawn("media-command", move || Live.run_local(&player, action, position));
+        cloudlink_core::threads::spawn("media-command", move || Live.run_local(&player, action, position));
         return;
     }
     send(device, player, action, position, true);
@@ -429,7 +429,7 @@ pub fn open_app(device: DeviceId, player: String, title: String) {
     if device != LOCAL_DEVICE || player.trim().is_empty() {
         return;
     }
-    nectarlink_core::threads::spawn("media-open-app", move || {
+    cloudlink_core::threads::spawn("media-open-app", move || {
         let _ = crate::platform::media_sessions::open_app(&player, &title);
     });
 }
@@ -523,7 +523,7 @@ pub fn set_volume(device: DeviceId, level: u8) {
     });
     core_host::spawn(async move {
         let _ = node
-            .set_phone_toggle(device, "volume".into(), nectarlink_core::PhoneToggleValue::Level(level))
+            .set_phone_toggle(device, "volume".into(), cloudlink_core::PhoneToggleValue::Level(level))
             .await;
     });
 }
@@ -548,7 +548,7 @@ pub fn adjust_volume_current(steps: i32) {
     // thread. One worker at a time applies the notches in order: two reading the
     // same level at once would drop a notch, or set an older level last.
     if PC_WHEEL.push(steps)
-        && nectarlink_core::threads::spawn("speaker-volume", || PC_WHEEL.drain(step_speaker_volume)).is_none()
+        && cloudlink_core::threads::spawn("speaker-volume", || PC_WHEEL.drain(step_speaker_volume)).is_none()
     {
         PC_WHEEL.no_worker();
     }
@@ -651,7 +651,7 @@ async fn send_now(device: DeviceId, player: String, action: MediaAction, positio
 }
 
 /// The hub's view of a player, with when its position was measured.
-pub fn view(device: DeviceId, mut player: nectarlink_core::MediaPlayer, art: Option<PathBuf>) -> PlayerView {
+pub fn view(device: DeviceId, mut player: cloudlink_core::MediaPlayer, art: Option<PathBuf>) -> PlayerView {
     player.art = None;
     PlayerView { device, player, art, at: std::time::SystemTime::now() }
 }
@@ -687,7 +687,7 @@ pub fn on_event(event: &NodeEvent) {
 }
 
 /// Latest local media players on this PC and when they were sampled.
-static LOCAL_PLAYERS: Mutex<Vec<(nectarlink_core::MediaPlayer, std::time::SystemTime, std::time::Instant)>> =
+static LOCAL_PLAYERS: Mutex<Vec<(cloudlink_core::MediaPlayer, std::time::SystemTime, std::time::Instant)>> =
     Mutex::new(Vec::new());
 /// Saved artwork paths by player ID for local PC media sessions.
 static LOCAL_PLAYER_ART: Mutex<Option<HashMap<String, PathBuf>>> = Mutex::new(None);
@@ -727,7 +727,7 @@ pub fn local_playback_position_secs() -> Option<u32> {
 }
 
 /// What plays on this PC changed: tell the phones and refresh Desktop UI.
-pub fn local_changed(players: Vec<nectarlink_core::MediaPlayer>) {
+pub fn local_changed(players: Vec<cloudlink_core::MediaPlayer>) {
     let now_sys = std::time::SystemTime::now();
     let now = std::time::Instant::now();
     {
@@ -762,7 +762,7 @@ pub fn local_changed(players: Vec<nectarlink_core::MediaPlayer>) {
     if CHANGES.fetch_add(1, std::sync::atomic::Ordering::Relaxed).is_multiple_of(LOCAL_ART_TIDY_EVERY) {
         let in_use: Vec<PathBuf> = per_player_art.values().cloned().collect();
         let dir = art_dir();
-        nectarlink_core::threads::spawn("media-art-prune", move || {
+        cloudlink_core::threads::spawn("media-art-prune", move || {
             let removed = prune_local_art(&dir, KEPT_LOCAL_ART, &in_use);
             if removed > 0 {
                 tracing::debug!(removed, "old artwork of this PC's players removed");
@@ -773,7 +773,7 @@ pub fn local_changed(players: Vec<nectarlink_core::MediaPlayer>) {
     *lock(&LOCAL_ART) = chosen_art;
     core_host::host().hub.changed(crate::state::Changes::MEDIA);
     crate::deck::on_local_media_changed(&players);
-    static UPDATES: OnceLock<tokio::sync::watch::Sender<Vec<nectarlink_core::MediaPlayer>>> = OnceLock::new();
+    static UPDATES: OnceLock<tokio::sync::watch::Sender<Vec<cloudlink_core::MediaPlayer>>> = OnceLock::new();
     let updates = UPDATES.get_or_init(|| {
         let (tx, mut rx) = tokio::sync::watch::channel(Vec::new());
         core_host::spawn(async move {
@@ -901,7 +901,7 @@ mod tests {
     fn player(device: DeviceId, id: &str, playing: bool, actions: &[&str]) -> PlayerView {
         PlayerView {
             device,
-            player: nectarlink_core::MediaPlayer {
+            player: cloudlink_core::MediaPlayer {
                 id: id.into(),
                 app: id.into(),
                 title: None,
@@ -1228,7 +1228,7 @@ mod tests {
 
     #[test]
     fn a_player_that_starts_playing_is_found() {
-        let now = |list: &[(&str, bool)]| -> Vec<nectarlink_core::MediaPlayer> {
+        let now = |list: &[(&str, bool)]| -> Vec<cloudlink_core::MediaPlayer> {
             list.iter().map(|(id, playing)| player(LOCAL_DEVICE, id, *playing, &[]).player).collect()
         };
         let was = vec!["youtube".to_owned()];

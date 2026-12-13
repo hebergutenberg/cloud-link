@@ -17,7 +17,7 @@ use std::{
     },
 };
 
-use nectarlink_core::DeviceId;
+use cloudlink_core::DeviceId;
 use windows::{
     Win32::{
         Foundation::{
@@ -141,7 +141,7 @@ fn has_online_phone() -> bool {
     let Some(host) = crate::core_host::try_host() else {
         return false;
     };
-    host.hub.read(|s| s.devices.iter().any(|d| matches!(d.link, nectarlink_core::LinkState::Online { .. })))
+    host.hub.read(|s| s.devices.iter().any(|d| matches!(d.link, cloudlink_core::LinkState::Online { .. })))
 }
 
 /// Updates the standalone settings and refreshes the shared worker gate.
@@ -157,8 +157,8 @@ pub(super) fn pointer_target_changed() {
 }
 
 /// Refreshes the edge-drop worker gate and pill online state when devices connect or disconnect.
-pub fn on_event(event: &nectarlink_core::NodeEvent) {
-    use nectarlink_core::NodeEvent;
+pub fn on_event(event: &cloudlink_core::NodeEvent) {
+    use cloudlink_core::NodeEvent;
     if matches!(
         event,
         NodeEvent::LinkChanged { .. } | NodeEvent::DeviceRemoved(_) | NodeEvent::DeviceAdded(_)
@@ -924,7 +924,7 @@ fn keep_sendable(paths: Vec<PathBuf>, staged: impl Fn(&Path) -> bool) -> Vec<Pat
 fn accepts_paths(mode: Mode, paths: &[PathBuf]) -> bool {
     !paths.is_empty()
         && (matches!(mode, Mode::Standalone(_))
-            || (paths.len() <= nectarlink_protocol::messages::files::MAX_FILES
+            || (paths.len() <= cloudlink_protocol::messages::files::MAX_FILES
                 && paths.iter().all(|path| path.is_absolute())))
 }
 

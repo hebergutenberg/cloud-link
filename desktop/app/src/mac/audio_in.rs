@@ -328,7 +328,7 @@ mod tests {
     }
 
     /// Needs a microphone, and permission for whatever runs the test:
-    /// `cargo test -p nectarlink-desktop -- --ignored records_a_second`.
+    /// `cargo test -p cloudlink-desktop -- --ignored records_a_second`.
     #[test]
     #[ignore = "records the microphone"]
     fn records_a_second_of_16_khz_mono() {
@@ -345,7 +345,7 @@ mod tests {
 
     /// Needs a microphone: reads the default one's own format, records two seconds and
     /// checks that what comes is sound at the format asked for, and not silence
-    /// (speak while it runs): `cargo test -p nectarlink-desktop -- --ignored reports_the_format`.
+    /// (speak while it runs): `cargo test -p cloudlink-desktop -- --ignored reports_the_format`.
     #[test]
     #[ignore = "records the microphone"]
     fn reports_the_format_and_a_level() {

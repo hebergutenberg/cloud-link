@@ -53,13 +53,13 @@ pub fn open_maps(address: &str) -> Result<(), String> {
     }
     for scheme in ["bingmaps", "ms-maps"] {
         if is_url_scheme_registered(scheme) {
-            let uri = format!("{scheme}:?where={}", nectarlink_core::clip_kind::percent_encode(trimmed));
+            let uri = format!("{scheme}:?where={}", cloudlink_core::clip_kind::percent_encode(trimmed));
             if open_url(&uri).is_ok() {
                 return Ok(());
             }
         }
     }
-    open_url(&nectarlink_core::maps_web_url(trimmed))
+    open_url(&cloudlink_core::maps_web_url(trimmed))
 }
 
 /// Returns `true` if `scheme` has an installed classic command handler or an

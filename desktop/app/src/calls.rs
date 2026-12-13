@@ -16,7 +16,7 @@ use std::{
     },
 };
 
-use nectarlink_core::{
+use cloudlink_core::{
     CallCommand, CallLogEntry, CallSims, CallState, Contact, DeviceId, Error, FeatureState, LinkState,
     NodeEvent, ringer_modes,
 };
@@ -1527,7 +1527,7 @@ mod tests {
 
     #[test]
     fn call_log_and_contacts_view_matches_numbers_and_formats_json() {
-        use nectarlink_core::ContactNumber;
+        use cloudlink_core::ContactNumber;
 
         page_state(|s| {
             *s = PageState {
@@ -1590,7 +1590,7 @@ mod tests {
 
     #[test]
     fn the_sim_is_the_picked_one_then_the_phones_default_then_the_first() {
-        use nectarlink_core::CallSim;
+        use cloudlink_core::CallSim;
         let sim = |id: &str| CallSim { id: id.into(), label: format!("SIM {id}") };
         let two = CallSims { sims: vec![sim("1"), sim("2")], default: None };
         assert_eq!(sim_from(&two, None).as_deref(), Some("1"));

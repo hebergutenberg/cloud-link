@@ -18,7 +18,7 @@ use std::{
     time::{Duration, Instant},
 };
 
-use nectarlink_core::{DeviceId, Error, NodeEvent, Transfer, TransferFailure, TransferState};
+use cloudlink_core::{DeviceId, Error, NodeEvent, Transfer, TransferFailure, TransferState};
 
 use crate::{
     bridge::app::{describe, request_activation},
@@ -262,7 +262,7 @@ fn share(files: Vec<PathBuf>, url: Option<String>, text: Option<String>) {
             let online: Vec<(DeviceId, String)> = s
                 .devices
                 .iter()
-                .filter(|d| matches!(d.link, nectarlink_core::LinkState::Online { .. }))
+                .filter(|d| matches!(d.link, cloudlink_core::LinkState::Online { .. }))
                 .map(|d| (d.id, d.info.name.clone()))
                 .collect();
             let all: Vec<(DeviceId, String)> =
@@ -297,7 +297,7 @@ fn share(files: Vec<PathBuf>, url: Option<String>, text: Option<String>) {
             let (is_online, to_pc) = core_host::host().hub.read(|s| {
                 let device = s.device(&device_id);
                 (
-                    device.is_some_and(|d| matches!(d.link, nectarlink_core::LinkState::Online { .. })),
+                    device.is_some_and(|d| matches!(d.link, cloudlink_core::LinkState::Online { .. })),
                     device.is_some_and(|d| d.is_pc()),
                 )
             });
@@ -332,7 +332,7 @@ fn share(files: Vec<PathBuf>, url: Option<String>, text: Option<String>) {
     });
 }
 
-fn task_notify(device: Option<String>, task: nectarlink_core::TaskNotify) {
+fn task_notify(device: Option<String>, task: cloudlink_core::TaskNotify) {
     core_host::spawn(async move {
         let Ok(Some(node)) = tokio::time::timeout(START_TIMEOUT, core_host::wait_for_node()).await else {
             tracing::warn!("task notification wasn't sent: the core didn't start");
@@ -344,7 +344,7 @@ fn task_notify(device: Option<String>, task: nectarlink_core::TaskNotify) {
                 let target = core_host::host().hub.read(|s| {
                     s.devices
                         .iter()
-                        .find(|d| matches!(d.link, nectarlink_core::LinkState::Online { .. }))
+                        .find(|d| matches!(d.link, cloudlink_core::LinkState::Online { .. }))
                         .or_else(|| s.devices.first())
                         .map(|d| d.id)
                 });
@@ -409,7 +409,7 @@ fn send(device: String, paths: Vec<PathBuf>) {
             );
         };
         let outgoing =
-            match tokio::task::spawn_blocking(move || nectarlink_core::outgoing_paths(&paths)).await {
+            match tokio::task::spawn_blocking(move || cloudlink_core::outgoing_paths(&paths)).await {
                 Ok(Ok(files)) if !files.is_empty() => files,
                 Ok(Ok(_)) => {
                     return failed(

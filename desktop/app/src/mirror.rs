@@ -19,7 +19,7 @@ use std::{
 };
 
 use cxx_qt_lib::{QList, QString, QStringList, QUrl};
-use nectarlink_core::{
+use cloudlink_core::{
     DeviceId, Error, LinkState, MIRROR_SCREEN, MirrorAudioConfig, MirrorConfig, MirrorSink, MirrorStart,
     NodeEvent,
 };
@@ -112,7 +112,7 @@ fn on_relay(device: &DeviceId) -> bool {
             d.id == *device
                 && matches!(
                     d.link,
-                    nectarlink_core::LinkState::Online { path: nectarlink_core::ConnectionPath::Relay, .. }
+                    cloudlink_core::LinkState::Online { path: cloudlink_core::ConnectionPath::Relay, .. }
                 )
         })
     })
@@ -261,7 +261,7 @@ pub struct App {
 impl App {
     /// Canonical key identifying this app (and profile when cloned).
     pub fn key(&self) -> String {
-        nectarlink_core::app_key(&self.pkg, self.user_id)
+        cloudlink_core::app_key(&self.pkg, self.user_id)
     }
 }
 
@@ -755,7 +755,7 @@ pub fn screenshot_file(window: Window) {
     let file_name = path.file_name().and_then(|n| n.to_str()).unwrap_or(&base_name).to_owned();
     if let Some(node) = core_host::node() {
         node.record_timeline(
-            nectarlink_core::TimelineKind::Photo,
+            cloudlink_core::TimelineKind::Photo,
             window.device,
             true,
             file_name.clone(),
@@ -919,7 +919,7 @@ pub fn stop_recording(window: Window) {
                 let size_bytes = std::fs::metadata(&path).map_or(0, |m| m.len());
                 if let Some(node) = core_host::node() {
                     node.record_timeline(
-                        nectarlink_core::TimelineKind::Recording,
+                        cloudlink_core::TimelineKind::Recording,
                         window.device,
                         true,
                         file_name.clone(),
@@ -1157,7 +1157,7 @@ const ZOOM_STEP: u32 = 10;
 
 /// `zoom` moved by `steps` of the mouse wheel, within what the phone takes.
 fn zoomed(zoom: u32, steps: i32) -> u32 {
-    let range = nectarlink_core::MirrorResize::ZOOM;
+    let range = cloudlink_core::MirrorResize::ZOOM;
     zoom.saturating_add_signed(steps.saturating_mul(ZOOM_STEP as i32)).clamp(*range.start(), *range.end())
 }
 
@@ -1368,10 +1368,10 @@ pub fn set_remote_keyboard(device: Option<DeviceId>) {
         return;
     }
     if let Some(old) = prev {
-        input(Window::screen(old), nectarlink_core::MirrorInput::Key { key: "keyboard_off".into() });
+        input(Window::screen(old), cloudlink_core::MirrorInput::Key { key: "keyboard_off".into() });
     }
     if let Some(new) = device {
-        input(Window::screen(new), nectarlink_core::MirrorInput::Key { key: "keyboard_on".into() });
+        input(Window::screen(new), cloudlink_core::MirrorInput::Key { key: "keyboard_on".into() });
     }
     core_host::host().hub.changed(Changes::MIRROR);
 }
@@ -1389,7 +1389,7 @@ pub fn toggle_remote_keyboard(device: DeviceId) {
 /// to `device` while remote keyboard mode is active.
 pub fn keyboard_press(device: DeviceId, key_name: String) {
     if keyboard_device() == Some(device) {
-        input(Window::screen(device), nectarlink_core::MirrorInput::Key { key: key_name });
+        input(Window::screen(device), cloudlink_core::MirrorInput::Key { key: key_name });
     }
 }
 
@@ -1401,13 +1401,13 @@ pub fn keyboard_text(device: DeviceId, text: String) {
     let window = Window::screen(device);
     let mut piece = String::new();
     for c in text.chars() {
-        if piece.len() + c.len_utf8() > nectarlink_core::MIRROR_MAX_TEXT_BYTES {
-            input(window, nectarlink_core::MirrorInput::Text { text: std::mem::take(&mut piece) });
+        if piece.len() + c.len_utf8() > cloudlink_core::MIRROR_MAX_TEXT_BYTES {
+            input(window, cloudlink_core::MirrorInput::Text { text: std::mem::take(&mut piece) });
         }
         piece.push(c);
     }
     if !piece.is_empty() {
-        input(window, nectarlink_core::MirrorInput::Text { text: piece });
+        input(window, cloudlink_core::MirrorInput::Text { text: piece });
     }
 }
 
@@ -1448,9 +1448,9 @@ fn start_app_with_notification(
     label: String,
     notification_key: Option<String>,
 ) {
-    let Some((raw_pkg, app_user)) = nectarlink_core::parse_app_key(&app_key) else { return };
+    let Some((raw_pkg, app_user)) = cloudlink_core::parse_app_key(&app_key) else { return };
     let pkg = raw_pkg.to_owned();
-    let key = nectarlink_core::app_key(&pkg, app_user);
+    let key = cloudlink_core::app_key(&pkg, app_user);
     let from_notification = notification_key.is_some();
     let opened = state(|s| {
         if let Some(open) = open_app_window(&mut s.windows, &device, &key, notification_key.clone()) {
@@ -1557,7 +1557,7 @@ pub fn reopen(window: Window) {
         Some(app_key)
     });
     let Some(app_key) = app_key else { return };
-    let Some((raw_pkg, app_user)) = nectarlink_core::parse_app_key(&app_key) else { return };
+    let Some((raw_pkg, app_user)) = cloudlink_core::parse_app_key(&app_key) else { return };
     let relayed = on_relay(&window.device);
     let quality = crate::settings::mirror_quality().for_device(&window.device);
     let options = with_frame_rate(app_options(quality, relayed), relayed);
@@ -1871,11 +1871,11 @@ pub fn on_event(event: &NodeEvent) {
     match event {
         NodeEvent::MirrorNotice { device, session, code } => {
             // The phone moved away (#862); its stop, with no reason, follows.
-            if code == nectarlink_core::proximity::NOTICE_PHONE_AWAY {
+            if code == cloudlink_core::proximity::NOTICE_PHONE_AWAY {
                 let window = Window { device: *device, session: *session };
                 let reason = tr!("Mirror", "Mirroring stopped because %1 moved away.", phone_name(*device));
                 state(|s| s.end_reasons.insert(window, reason));
-            } else if code == nectarlink_core::MIRROR_NOTICE_INPUT_BLOCKED {
+            } else if code == cloudlink_core::MIRROR_NOTICE_INPUT_BLOCKED {
                 let window = Window { device: *device, session: *session };
                 set_notice_for(
                     window,
@@ -1978,7 +1978,7 @@ pub fn on_event(event: &NodeEvent) {
             }
         }
         // A phone that went away takes its app list with it.
-        NodeEvent::LinkChanged { device, link: nectarlink_core::LinkState::Offline { .. } } => {
+        NodeEvent::LinkChanged { device, link: cloudlink_core::LinkState::Offline { .. } } => {
             let cleared_kb = state(|s| {
                 s.apps.remove(device);
                 s.screen_off.remove(device);
@@ -2042,7 +2042,7 @@ pub fn load_apps(device: DeviceId) {
     // Turned-off apps too where the PC may turn them on again (#762).
     let with_off = core_host::host().hub.read(|s| {
         s.matrices.get(&device).and_then(|m| m.state("mirroring.app_manage"))
-            == Some(nectarlink_core::FeatureState::Available)
+            == Some(cloudlink_core::FeatureState::Available)
     });
     core_host::spawn(async move {
         let started = Instant::now();
@@ -2056,7 +2056,7 @@ pub fn load_apps(device: DeviceId) {
                         .map(|a| {
                             let user_id = a.user_id.filter(|&u| u > 0);
                             let profile_kind = user_id.and(a.profile_kind);
-                            let key = nectarlink_core::app_key(&a.pkg, user_id);
+                            let key = cloudlink_core::app_key(&a.pkg, user_id);
                             App {
                                 icon: a.icon.and_then(|png| crate::icons::save(&data_dir, &key, &png).ok()),
                                 pkg: a.pkg,
@@ -2142,11 +2142,11 @@ fn saved_apps(data_dir: &Path, device: &DeviceId) -> Option<Vec<App>> {
     let saved: Vec<SavedApp> = serde_json::from_slice(&bytes).ok()?;
     let apps: Vec<App> = saved
         .into_iter()
-        .filter(|a| nectarlink_core::is_package_name(&a.pkg))
+        .filter(|a| cloudlink_core::is_package_name(&a.pkg))
         .filter_map(|a| {
             let user_id = match a.user_id {
                 None | Some(0) => None,
-                Some(u) if u <= nectarlink_core::MIRROR_MAX_APP_USER => Some(u),
+                Some(u) if u <= cloudlink_core::MIRROR_MAX_APP_USER => Some(u),
                 Some(_) => return None,
             };
             let profile_kind = match (user_id, a.profile_kind.as_deref()) {
@@ -2154,7 +2154,7 @@ fn saved_apps(data_dir: &Path, device: &DeviceId) -> Option<Vec<App>> {
                 (Some(_), Some("clone")) => Some("clone".to_owned()),
                 _ => None,
             };
-            let key = nectarlink_core::app_key(&a.pkg, user_id);
+            let key = cloudlink_core::app_key(&a.pkg, user_id);
             Some(App {
                 icon: crate::icons::existing(data_dir, &key),
                 pkg: a.pkg,
@@ -2202,9 +2202,9 @@ pub fn palette_apps(device: DeviceId) -> Vec<(String, String, Option<String>)> {
         let online = s
             .devices
             .iter()
-            .any(|d| d.id == device && matches!(d.link, nectarlink_core::LinkState::Online { .. }));
+            .any(|d| d.id == device && matches!(d.link, cloudlink_core::LinkState::Online { .. }));
         let avail = s.matrices.get(&device).and_then(|m| m.state("mirroring.app_windows"))
-            == Some(nectarlink_core::FeatureState::Available);
+            == Some(cloudlink_core::FeatureState::Available);
         (s.app_names.clone(), online && avail)
     });
 
@@ -2229,14 +2229,14 @@ pub fn palette_apps(device: DeviceId) -> Vec<(String, String, Option<String>)> {
         if key_trim.is_empty() || off_keys.contains(key_trim) {
             continue;
         }
-        let raw_pkg = nectarlink_core::parse_app_key(key_trim).map_or(key_trim, |(pkg, _)| pkg);
+        let raw_pkg = cloudlink_core::parse_app_key(key_trim).map_or(key_trim, |(pkg, _)| pkg);
         let matched = ready_list.iter().find(|a| a.key() == key_trim);
         let label = matched
             .map(|a| a.label.clone())
             .or_else(|| app_names.get(raw_pkg).cloned())
             .unwrap_or_else(|| raw_pkg.rsplit('.').next().unwrap_or(raw_pkg).to_owned());
         let profile_kind = matched.and_then(|a| a.profile_kind.clone()).or_else(|| {
-            nectarlink_core::parse_app_key(key_trim).and_then(|(_, u)| u.map(|_| "clone".to_owned()))
+            cloudlink_core::parse_app_key(key_trim).and_then(|(_, u)| u.map(|_| "clone".to_owned()))
         });
         if !label.trim().is_empty() && seen.insert(key_trim.to_owned()) {
             out.push((key_trim.to_owned(), label, profile_kind));
@@ -2264,13 +2264,13 @@ pub fn palette_apps(device: DeviceId) -> Vec<(String, String, Option<String>)> {
 
 /// The PC's mouse, keyboard, and gamepad on a mirrored screen or app window,
 /// sent in order.
-pub fn input(window: Window, input: nectarlink_core::MirrorInput) {
+pub fn input(window: Window, input: cloudlink_core::MirrorInput) {
     static QUEUE: std::sync::OnceLock<
-        tokio::sync::mpsc::UnboundedSender<(Window, nectarlink_core::MirrorInput)>,
+        tokio::sync::mpsc::UnboundedSender<(Window, cloudlink_core::MirrorInput)>,
     > = std::sync::OnceLock::new();
     let queue = QUEUE.get_or_init(|| {
         let (queue, mut inputs) =
-            tokio::sync::mpsc::unbounded_channel::<(Window, nectarlink_core::MirrorInput)>();
+            tokio::sync::mpsc::unbounded_channel::<(Window, cloudlink_core::MirrorInput)>();
         core_host::spawn(async move {
             while let Some((window, input)) = inputs.recv().await {
                 if let Some(node) = core_host::node()
@@ -2342,11 +2342,11 @@ pub fn drop_files(window: Window, urls: &QStringList) -> bool {
 /// (`input.assist_blocked`, HarmonyOS 5 and later, #541), from the state of
 /// its `mirroring.control`. Its whole-screen window then shows it view-only,
 /// says why, and never asks the phone to turn control on.
-pub fn input_blocked(control: Option<nectarlink_core::FeatureState>) -> bool {
+pub fn input_blocked(control: Option<cloudlink_core::FeatureState>) -> bool {
     matches!(
         control,
-        Some(nectarlink_core::FeatureState::Unsupported {
-            reason: nectarlink_core::features::UnsupportedReason::HarmonyOs
+        Some(cloudlink_core::FeatureState::Unsupported {
+            reason: cloudlink_core::features::UnsupportedReason::HarmonyOs
         })
     )
 }
@@ -2384,8 +2384,8 @@ pub fn request_control(key: &str) {
     }
     input(
         window,
-        nectarlink_core::MirrorInput::Touch {
-            action: nectarlink_core::TouchAction::Up,
+        cloudlink_core::MirrorInput::Touch {
+            action: cloudlink_core::TouchAction::Up,
             x: 0.5,
             y: 0.5,
             pointer: 0,
@@ -2422,7 +2422,7 @@ pub fn sync_clipboard_for_device(device: DeviceId) {
     let Some(node) = core_host::node() else { return };
     let can_send = core_host::host().hub.read(|s| {
         s.matrices.get(&device).and_then(|m| m.state("clipboard.pc_to_phone"))
-            == Some(nectarlink_core::FeatureState::Available)
+            == Some(cloudlink_core::FeatureState::Available)
     });
     if !can_send {
         return;
@@ -2472,7 +2472,7 @@ pub const RIGHT_THUMB_DEADZONE: i16 = 8689;
 #[allow(dead_code)]
 pub const TRIGGER_THRESHOLD: u8 = 30;
 
-/// Normalized controller snapshot forwarded via [`nectarlink_core::MirrorInput::Gamepad`].
+/// Normalized controller snapshot forwarded via [`cloudlink_core::MirrorInput::Gamepad`].
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub struct GamepadState {
     pub buttons: u16,
@@ -2485,9 +2485,9 @@ pub struct GamepadState {
 }
 
 impl GamepadState {
-    /// Converts this controller snapshot into a [`nectarlink_core::MirrorInput::Gamepad`] message.
-    pub fn to_mirror_input(self) -> nectarlink_core::MirrorInput {
-        nectarlink_core::MirrorInput::Gamepad {
+    /// Converts this controller snapshot into a [`cloudlink_core::MirrorInput::Gamepad`] message.
+    pub fn to_mirror_input(self) -> cloudlink_core::MirrorInput {
+        cloudlink_core::MirrorInput::Gamepad {
             buttons: self.buttons,
             lx: self.lx,
             ly: self.ly,
@@ -2505,7 +2505,7 @@ fn deadzone_axis(val: i16, deadzone: i16) -> i16 {
 }
 
 /// Applies stick deadzones and trigger thresholds so idle controller noise does
-/// not generate redundant [`nectarlink_core::MirrorInput::Gamepad`] frames.
+/// not generate redundant [`cloudlink_core::MirrorInput::Gamepad`] frames.
 #[allow(dead_code)]
 pub fn normalize_gamepad_state(raw: GamepadState) -> GamepadState {
     GamepadState {
@@ -3528,7 +3528,7 @@ mod adaptive {
     use std::sync::Mutex;
     use std::time::{Duration, Instant};
 
-    use nectarlink_core::DeviceId;
+    use cloudlink_core::DeviceId;
 
     use super::{MIRROR_SCREEN, Quality};
     use crate::i18n::tr;
@@ -3670,9 +3670,9 @@ mod tests {
     /// The control state of a phone that announces `caps`, as this PC works it out.
     fn control_state(
         caps: &[&str],
-        power: nectarlink_core::PowerLevel,
-    ) -> Option<nectarlink_core::FeatureState> {
-        use nectarlink_core::{
+        power: cloudlink_core::PowerLevel,
+    ) -> Option<cloudlink_core::FeatureState> {
+        use cloudlink_core::{
             ConnectionPath, DeviceId, DeviceKind, PowerLevel,
             features::{DeviceFacts, MatrixInputs, compute},
         };
@@ -3707,7 +3707,7 @@ mod tests {
     #[test]
     fn a_phone_that_cant_run_assist_is_view_only() {
         use super::input_blocked;
-        use nectarlink_core::{INPUT_ASSIST_BLOCKED, MIRROR_CAPTURE, MIRROR_INPUT, OS_HARMONY, PowerLevel};
+        use cloudlink_core::{INPUT_ASSIST_BLOCKED, MIRROR_CAPTURE, MIRROR_INPUT, OS_HARMONY, PowerLevel};
         // HarmonyOS 5 and later: no Notify phone, no wake touch.
         assert!(input_blocked(control_state(
             &[MIRROR_CAPTURE, OS_HARMONY, INPUT_ASSIST_BLOCKED],
@@ -3728,7 +3728,7 @@ mod tests {
     #[test]
     fn a_notification_for_an_open_app_window_opens_in_it() {
         use super::{Phase, Shown, Window, open_app_window};
-        use nectarlink_core::DeviceId;
+        use cloudlink_core::DeviceId;
         let device = DeviceId([5; 32]);
         let chat = Window { device, session: 4 };
         let mut windows = std::collections::HashMap::from([(
@@ -3898,7 +3898,7 @@ Error type 3
         });
         assert_eq!(
             active.to_mirror_input(),
-            nectarlink_core::MirrorInput::Gamepad {
+            cloudlink_core::MirrorInput::Gamepad {
                 buttons: 0x1001,
                 lx: 16_000,
                 ly: -24_000,
@@ -4002,7 +4002,7 @@ Error type 3
     #[test]
     fn a_phones_apps_are_kept_for_the_next_run_with_their_icons() {
         let dir = tempfile::tempdir().unwrap();
-        let phone = nectarlink_core::DeviceId([0x22; 32]);
+        let phone = cloudlink_core::DeviceId([0x22; 32]);
         assert!(saved_apps(dir.path(), &phone).is_none(), "nothing saved yet");
 
         let png = b"\x89PNG\r\n\x1a\nicon";
@@ -4049,7 +4049,7 @@ Error type 3
         assert_eq!(saved_label(dir.path(), &phone, "org.example.maps.999").as_deref(), Some("Maps"));
 
         // Another phone has its own list; a damaged file is no list.
-        assert!(saved_apps(dir.path(), &nectarlink_core::DeviceId([0x33; 32])).is_none());
+        assert!(saved_apps(dir.path(), &cloudlink_core::DeviceId([0x33; 32])).is_none());
         std::fs::write(saved_apps_path(dir.path(), &phone), b"{not json").unwrap();
         assert!(saved_apps(dir.path(), &phone).is_none());
     }
@@ -4150,7 +4150,7 @@ Error type 3
     #[test]
     fn packets_the_decoder_refuses_are_counted_until_the_next_log() {
         // A picture frozen on undecodable packets logged nothing before (#1113).
-        let window = super::Window { device: nectarlink_core::DeviceId([4; 32]), session: 3 };
+        let window = super::Window { device: cloudlink_core::DeviceId([4; 32]), session: 3 };
         let mut stats = super::Stats::new();
         stats.failed(window);
         stats.failed(window);
@@ -4176,7 +4176,7 @@ Error type 3
 
     #[test]
     fn notify_phone_ask_target_is_a_valid_perm_ask() {
-        let ask = nectarlink_protocol::messages::PermAsk { what: super::CONTROL_ASK_WHAT.into() };
+        let ask = cloudlink_protocol::messages::PermAsk { what: super::CONTROL_ASK_WHAT.into() };
         assert!(ask.is_valid());
         assert_eq!(super::CONTROL_ASK_WHAT, "power");
     }

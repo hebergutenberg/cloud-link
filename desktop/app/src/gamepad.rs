@@ -18,7 +18,7 @@ use std::{
     time::{Duration, Instant},
 };
 
-use nectarlink_core::{DeviceId, PadState};
+use cloudlink_core::{DeviceId, PadState};
 
 /// No update for this long: everything is let go (a phone that stopped
 /// sending mid-press doesn't keep a button held).
@@ -57,7 +57,7 @@ pub fn is_supported() -> bool {
 }
 
 /// Sets `peer`'s controller to `pad`, plugging it in first if needed. With
-/// `wait`, returns once that's done: `Err` is [`nectarlink_core::PAD_DRIVER_MISSING`]
+/// `wait`, returns once that's done: `Err` is [`cloudlink_core::PAD_DRIVER_MISSING`]
 /// when the driver isn't there, or why it failed.
 pub fn set(peer: DeviceId, pad: PadState, wait: bool) -> Result<(), String> {
     if !wait {
@@ -149,7 +149,7 @@ fn apply(pads: &mut HashMap<DeviceId, Slot>, peer: DeviceId, pad: PadState) -> R
 mod backend {
     //! Xbox 360 controller through ViGEmBus (BSD-3-Clause driver, signed by
     //! Microsoft; its 1.22 release is the last and has no updater).
-    use nectarlink_core::{PAD_DRIVER_MISSING, PadState};
+    use cloudlink_core::{PAD_DRIVER_MISSING, PadState};
     use vigem_client::{Client, TargetId, XButtons, XGamepad, Xbox360Wired};
 
     pub struct Pad(Xbox360Wired<Client>);
@@ -189,11 +189,11 @@ mod backend {
         /// On a PC without ViGEmBus, plugging in says the driver is missing,
         /// which the phone turns into "install ViGEmBus". Run by hand where
         /// the driver isn't installed:
-        /// `cargo test -p nectarlink-desktop without_vigembus -- --ignored`.
+        /// `cargo test -p cloudlink-desktop without_vigembus -- --ignored`.
         #[test]
         #[ignore = "depends on whether this PC has ViGEmBus"]
         fn without_vigembus_the_driver_is_missing() {
-            assert_eq!(super::Pad::plug_in().err().as_deref(), Some(nectarlink_core::PAD_DRIVER_MISSING));
+            assert_eq!(super::Pad::plug_in().err().as_deref(), Some(cloudlink_core::PAD_DRIVER_MISSING));
         }
     }
 }
@@ -205,7 +205,7 @@ mod backend {
     //! Steam and games map its buttons without asking.
     use std::ffi::{c_int, c_ulong, c_void};
 
-    use nectarlink_core::PadState;
+    use cloudlink_core::PadState;
 
     const EV_SYN: u16 = 0x00;
     const EV_KEY: u16 = 0x01;
@@ -463,7 +463,7 @@ mod backend {
         /// Plugs in a real uinput controller and reads it back the way a game
         /// would. Needs write access to `/dev/uinput` and read access to
         /// `/dev/input`, so it's run by hand (as root in WSL):
-        /// `cargo test -p nectarlink-desktop uinput_controller -- --ignored`.
+        /// `cargo test -p cloudlink-desktop uinput_controller -- --ignored`.
         #[test]
         #[ignore = "needs /dev/uinput and /dev/input access"]
         fn uinput_controller_reports_what_it_was_given() {
@@ -527,7 +527,7 @@ mod backend {
 mod backend {
     //! macOS: a virtual controller needs a system extension Apple has to
     //! allow first, so there's none yet.
-    use nectarlink_core::PadState;
+    use cloudlink_core::PadState;
 
     pub struct Pad;
 

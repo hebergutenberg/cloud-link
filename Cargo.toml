@@ -1,14 +1,14 @@
 ﻿[workspace]
 resolver = "3"
 members = [
-    "core/nectarlink-adb",
-    "core/nectarlink-protocol",
-    "core/nectarlink-feed-signature",
-    "core/nectarlink-core",
-    "core/nectarlink-cli",
-    "core/nectarlink-ffi",
-    "core/nectarlink-actions",
-    "core/nectarlink-mcp",
+    "core/cloudlink-adb",
+    "core/cloudlink-protocol",
+    "core/cloudlink-feed-signature",
+    "core/cloudlink-core",
+    "core/cloudlink-cli",
+    "core/cloudlink-ffi",
+    "core/cloudlink-actions",
+    "core/cloudlink-mcp",
     "desktop/app",
     "desktop/credprov",
     "desktop/pam-unlock",
@@ -33,13 +33,13 @@ repository = "https://github.com/hebergutenberg/cloud-link"
 name = "Cloud Link"
 
 [workspace.dependencies]
-nectarlink-adb = { path = "core/nectarlink-adb", version = "1.0.13" }
-nectarlink-protocol = { path = "core/nectarlink-protocol", version = "1.0.13" }
-nectarlink-feed-signature = { path = "core/nectarlink-feed-signature", version = "1.0.13" }
-nectarlink-core = { path = "core/nectarlink-core", version = "1.0.13" }
-nectarlink-actions = { path = "core/nectarlink-actions", version = "1.0.13" }
-nectarlink-mcp = { path = "core/nectarlink-mcp", version = "1.0.13" }
-nectarlink-vcam = { path = "desktop/vcam", version = "1.0.13" }
+cloudlink-adb = { path = "core/cloudlink-adb", version = "1.0.13" }
+cloudlink-protocol = { path = "core/cloudlink-protocol", version = "1.0.13" }
+cloudlink-feed-signature = { path = "core/cloudlink-feed-signature", version = "1.0.13" }
+cloudlink-core = { path = "core/cloudlink-core", version = "1.0.13" }
+cloudlink-actions = { path = "core/cloudlink-actions", version = "1.0.13" }
+cloudlink-mcp = { path = "core/cloudlink-mcp", version = "1.0.13" }
+cloudlink-vcam = { path = "desktop/vcam", version = "1.0.13" }
 
 anyhow = "1"
 ciborium = "0.2"

@@ -1548,9 +1548,9 @@ impl cxx_qt::Initialize for qobject::Preferences {
             .on_timeline_retention_days_changed(|p| {
                 let days = p.timeline_retention_days.max(0) as u32;
                 if let Some(node) = core_host::node() {
-                    let _ = node.set_timeline_retention(nectarlink_core::TimelineRetention {
+                    let _ = node.set_timeline_retention(cloudlink_core::TimelineRetention {
                         max_days: days,
-                        max_entries: nectarlink_core::DEFAULT_TIMELINE_MAX_ENTRIES,
+                        max_entries: cloudlink_core::DEFAULT_TIMELINE_MAX_ENTRIES,
                     });
                 }
                 p.save();
@@ -1870,7 +1870,7 @@ impl cxx_qt::Initialize for qobject::Preferences {
         super::subscribe(self.qt_thread(), crate::state::Changes::PREFS, Self::refresh_runtime_flags);
         // Asking Windows takes a moment: not on this thread.
         let qt = self.qt_thread();
-        nectarlink_core::threads::spawn("update-channel-shared", move || {
+        cloudlink_core::threads::spawn("update-channel-shared", move || {
             let shared = crate::updater::task_installs();
             let _ = qt.queue(move |p| p.set_update_channel_shared(shared));
         });

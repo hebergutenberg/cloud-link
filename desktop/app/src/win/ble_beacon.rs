@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-//! The PC's Bluetooth beacon (`nectarlink_core::beacon`): a manufacturer-data
+//! The PC's Bluetooth beacon (`cloudlink_core::beacon`): a manufacturer-data
 //! frame (`COMPANY_ID = 0xFFFF`) that a paired phone set to "Wake when PC is
 //! nearby", or judging whether it's near (#862), recognises. It's broadcast
 //! only while a paired phone needs it, and what it carries changes every 15
@@ -12,7 +12,7 @@ use std::{
     time::Duration,
 };
 
-use nectarlink_core::{PcBeacon, beacon::FRAME_LEN};
+use cloudlink_core::{PcBeacon, beacon::FRAME_LEN};
 use windows::{
     Devices::{
         Bluetooth::{
@@ -48,10 +48,10 @@ type Stop = Arc<(Mutex<Control>, Condvar)>;
 
 static WORKER: Mutex<Option<(Stop, JoinHandle<()>)>> = Mutex::new(None);
 
-/// Keeps the beacon as `node` says ([`nectarlink_core::Node::beacon_frame`]):
+/// Keeps the beacon as `node` says ([`cloudlink_core::Node::beacon_frame`]):
 /// on with the current frame while a paired phone needs it, off otherwise.
 /// Tells the node what the adapter can do.
-pub fn start(node: nectarlink_core::Node) {
+pub fn start(node: cloudlink_core::Node) {
     let reporter = node.clone();
     start_with(move || node.beacon_frame(), move |state| crate::core_host::report_beacon(&reporter, state));
 }
@@ -409,7 +409,7 @@ mod tests {
     #[test]
     fn a_publisher_windows_stopped_is_replaced_at_the_next_check() {
         let (mut beacon, radio) = fake();
-        let frame = nectarlink_core::beacon::frame(&[3; 32], 1);
+        let frame = cloudlink_core::beacon::frame(&[3; 32], 1);
         beacon.show(Some(frame));
         *radio.status.lock().unwrap() = Status::Started;
         beacon.show(Some(frame));
@@ -442,7 +442,7 @@ mod tests {
         // Nobody asked for it yet.
         assert_eq!(beacon.health(Adapter::On), PcBeacon::Ready);
 
-        let frame = nectarlink_core::beacon::frame(&[3; 32], 1);
+        let frame = cloudlink_core::beacon::frame(&[3; 32], 1);
         beacon.show(Some(frame));
         *radio.status.lock().unwrap() = Status::Started;
         assert_eq!(beacon.health(Adapter::On), PcBeacon::Broadcasting);
@@ -459,7 +459,7 @@ mod tests {
     #[test]
     fn a_stopped_publisher_with_no_frame_wanted_is_just_dropped() {
         let (mut beacon, radio) = fake();
-        let frame = nectarlink_core::beacon::frame(&[3; 32], 1);
+        let frame = cloudlink_core::beacon::frame(&[3; 32], 1);
         beacon.show(Some(frame));
         *radio.status.lock().unwrap() = Status::Ended("aborted".into());
         beacon.show(None);
@@ -470,8 +470,8 @@ mod tests {
     #[test]
     fn a_new_frame_stops_the_old_publisher() {
         let (mut beacon, radio) = fake();
-        beacon.show(Some(nectarlink_core::beacon::frame(&[3; 32], 1)));
-        beacon.show(Some(nectarlink_core::beacon::frame(&[3; 32], 2)));
+        beacon.show(Some(cloudlink_core::beacon::frame(&[3; 32], 1)));
+        beacon.show(Some(cloudlink_core::beacon::frame(&[3; 32], 2)));
         assert_eq!(radio.published.load(Ordering::SeqCst), 2);
         assert_eq!(radio.stopped.load(Ordering::SeqCst), 1);
         beacon.show(None);
@@ -486,7 +486,7 @@ mod tests {
             counter.fetch_add(1, Ordering::SeqCst);
             Err("no adapter".into())
         }));
-        let frame = nectarlink_core::beacon::frame(&[3; 32], 1);
+        let frame = cloudlink_core::beacon::frame(&[3; 32], 1);
         beacon.show(Some(frame));
         beacon.show(Some(frame));
         assert_eq!(tries.load(Ordering::SeqCst), 2);
@@ -496,7 +496,7 @@ mod tests {
     #[test]
     fn a_frame_never_panics_with_or_without_a_radio() {
         let mut beacon = Beacon::<Publisher>::default();
-        let frame = nectarlink_core::beacon::frame(&[3; 32], 1);
+        let frame = cloudlink_core::beacon::frame(&[3; 32], 1);
         beacon.show(Some(frame));
         assert_eq!(beacon.frame, Some(frame));
         beacon.show(None);

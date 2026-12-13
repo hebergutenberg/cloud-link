@@ -16,7 +16,7 @@
 
 use std::collections::VecDeque;
 
-use nectarlink_core::{PointerAt, PointerEdge, PointerMove, PointerScreen};
+use cloudlink_core::{PointerAt, PointerEdge, PointerMove, PointerScreen};
 
 /// Which side of the PC the phone sits on.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -554,7 +554,7 @@ pub mod vk {
 /// What the key `code`, pressed with Ctrl and/or Alt held, does on the phone.
 /// Ctrl and Alt together are AltGr on many layouts, so they still type.
 pub fn key_action(code: u16, ctrl: bool, alt: bool) -> KeyAction {
-    use nectarlink_core::mirror_keys as keys;
+    use cloudlink_core::mirror_keys as keys;
     if vk::is_modifier(code) {
         return KeyAction::Ignore;
     }
@@ -599,7 +599,7 @@ pub fn phone_key_action(code: u16, ctrl: bool, alt: bool, shift: bool, enter_sen
         return if ctrl || shift {
             KeyAction::NewLine
         } else {
-            KeyAction::Key(nectarlink_core::mirror_keys::SEND)
+            KeyAction::Key(cloudlink_core::mirror_keys::SEND)
         };
     }
     key_action(code, ctrl, alt)
@@ -616,8 +616,8 @@ pub struct Held {
 
 impl Held {
     /// As `remote.input` names them.
-    pub fn mods(self) -> Vec<nectarlink_core::KeyMod> {
-        use nectarlink_core::KeyMod;
+    pub fn mods(self) -> Vec<cloudlink_core::KeyMod> {
+        use cloudlink_core::KeyMod;
         [
             (self.ctrl, KeyMod::Ctrl),
             (self.alt, KeyMod::Alt),
@@ -647,7 +647,7 @@ pub enum PcKey {
 
 /// What `code` does on another PC with `held` down.
 pub fn pc_key(code: u16, held: Held) -> PcKey {
-    use nectarlink_core::remote_keys as keys;
+    use cloudlink_core::remote_keys as keys;
     if vk::is_modifier(code) || code == vk::LWIN || code == vk::RWIN {
         return PcKey::Ignore;
     }
@@ -724,7 +724,7 @@ mod tests {
 
     #[test]
     fn keys_for_another_pc() {
-        use nectarlink_core::{KeyMod, remote_keys};
+        use cloudlink_core::{KeyMod, remote_keys};
         let none = Held::default();
         let ctrl = Held { ctrl: true, ..none };
         let shift = Held { shift: true, ..none };
@@ -771,7 +771,7 @@ mod tests {
 
     #[test]
     fn keys_do_on_the_phone_what_they_do_in_a_mirror_window() {
-        use nectarlink_core::mirror_keys as keys;
+        use cloudlink_core::mirror_keys as keys;
         assert_eq!(key_action(vk::RETURN, false, false), KeyAction::Key(keys::ENTER));
         assert_eq!(key_action(vk::ESCAPE, false, false), KeyAction::Key(keys::BACK));
         assert_eq!(key_action(vk::LWIN, false, false), KeyAction::Key(keys::HOME));
@@ -787,7 +787,7 @@ mod tests {
 
     #[test]
     fn enter_sends_presses_send_and_a_modifier_makes_a_new_line() {
-        use nectarlink_core::mirror_keys as keys;
+        use cloudlink_core::mirror_keys as keys;
         let on = |code, ctrl, alt, shift| phone_key_action(code, ctrl, alt, shift, true);
         assert_eq!(on(vk::RETURN, false, false, false), KeyAction::Key(keys::SEND));
         assert_eq!(on(vk::RETURN, false, false, true), KeyAction::NewLine, "Shift+Enter");

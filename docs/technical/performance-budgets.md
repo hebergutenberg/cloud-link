@@ -19,12 +19,12 @@ NectarLink treats startup latency, idle resource consumption, UI frame pacing, a
 | Phone-to-PC screen mirror glass-to-glass latency | `< 45 ms` | **`22 ms - 31 ms`** (`60 fps` 1080p H.264) | High-speed camera timestamp delta over LAN/USB |
 | PC-to-phone audio streaming latency | `< 40 ms` | **`22 ms - 36 ms`** (`48 kHz` stereo) | WASAPI loopback capture → `NLPA` QUIC datagrams → Android `AudioTrack` |
 
-### Scale Benchmarks (`nectarlink-core`)
+### Scale Benchmarks (`cloudlink-core`)
 
 The scale benchmarks move gigabytes of data and hold timing limits, so they are opt-in rather than part of every CI run. Measured with a release build on Windows 11 x64 (DPAPI key protection) on 2026-10-14:
 
 ```powershell
-cargo test -p nectarlink-core --release --features perf-tests --test scale_tests -- --ignored --nocapture
+cargo test -p cloudlink-core --release --features perf-tests --test scale_tests -- --ignored --nocapture
 ```
 
 | Benchmark (`tests/scale_tests.rs`) | Limit in the test | Measured |
@@ -51,7 +51,7 @@ The budgets above are enforced through architectural choices across the Rust cor
 
 ### 1. Asynchronous Runtime Bootstrap (`desktop/app/src/main.rs`)
 
-The Qt `QGuiApplication` and QML engine initialize on the main thread while `nectarlink_core::Node::start` (SQLite migration, DPAPI unsealing, `iroh` QUIC socket binding, mDNS discovery, and ADB watcher startup) runs concurrently on the background Tokio runtime. The first QML frame paints in `~310 ms` before network sockets finish binding, and the `NodeBridge` attaches via an asynchronous channel once ready.
+The Qt `QGuiApplication` and QML engine initialize on the main thread while `cloudlink_core::Node::start` (SQLite migration, DPAPI unsealing, `iroh` QUIC socket binding, mDNS discovery, and ADB watcher startup) runs concurrently on the background Tokio runtime. The first QML frame paints in `~310 ms` before network sockets finish binding, and the `NodeBridge` attaches via an asynchronous channel once ready.
 
 ### 2. Lazy QML Loading (`Loader` Pattern in `App.qml`)
 
@@ -68,8 +68,8 @@ When the user closes the window to the system tray (`trim_working_set` in `deskt
 
 To keep tray idle CPU at **`0.00%`**:
 
-- **Send Queue Coordinator (`core/nectarlink-core/src/node.rs`)**: Uses `tokio::sync::Notify` (`queue_notify`) plus calculated `tokio::time::sleep_until` deadlines (`Store::next_queue_wake_ms`); when no items are waiting, the task parks indefinitely on `std::future::pending()`.
-- **ADB USB Watcher (`core/nectarlink-adb` & `core/nectarlink-core/src/usb.rs`)**: Maintains a single long-lived TCP connection to `127.0.0.1:5037` using the event-driven `host:track-devices` stream instead of spawning `adb.exe` on a timer.
+- **Send Queue Coordinator (`core/cloudlink-core/src/node.rs`)**: Uses `tokio::sync::Notify` (`queue_notify`) plus calculated `tokio::time::sleep_until` deadlines (`Store::next_queue_wake_ms`); when no items are waiting, the task parks indefinitely on `std::future::pending()`.
+- **ADB USB Watcher (`core/cloudlink-adb` & `core/cloudlink-core/src/usb.rs`)**: Maintains a single long-lived TCP connection to `127.0.0.1:5037` using the event-driven `host:track-devices` stream instead of spawning `adb.exe` on a timer.
 - **QML Animations**: Indeterminate spinners and pulse animations in QML bind `running` to item visibility and active window state so Qt's scene graph ticks `0` frames per second when minimized or on another tab.
 
 ### 5. Off-UI-Thread Android Service Startup (`MainActivity.kt` & `ConnectionService.kt`)

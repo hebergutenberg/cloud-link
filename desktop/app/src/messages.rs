@@ -15,7 +15,7 @@ use std::{
     },
 };
 
-use nectarlink_core::{
+use cloudlink_core::{
     CallSims, ChatMessageRecord, ChatThreadRecord, DeviceId, Error, LinkState, NodeEvent, SmsAttachment,
     SmsMessage, SmsPart, SmsThread,
 };
@@ -32,7 +32,7 @@ const THREADS: u32 = 60;
 const UNREAD_LOOKBACK: u32 = 20;
 const PAGE: u32 = 100;
 
-/// Maximum MMS image attachment size (`nectarlink_protocol::messages::sms::MAX_ATTACHMENT_BYTES`).
+/// Maximum MMS image attachment size (`cloudlink_protocol::messages::sms::MAX_ATTACHMENT_BYTES`).
 pub const MAX_ATTACHMENT_BYTES: usize = 900 * 1024;
 
 /// What the Messages page can show.
@@ -338,7 +338,7 @@ fn ask_phone_mark_read(device: DeviceId, threads: Vec<(String, i64)>) {
         for (i, (thread, _)) in to_ask.iter().enumerate() {
             if let Err(e) = node.sms_mark_read(device, thread.clone()).await {
                 tracing::info!(device = %device.short(), error = %e, "the phone didn't mark a conversation read");
-                if !matches!(e, nectarlink_core::Error::Unsupported) {
+                if !matches!(e, cloudlink_core::Error::Unsupported) {
                     forget_marked(device, &to_ask[i..]);
                 }
                 break;
@@ -573,9 +573,9 @@ pub fn view() -> View {
     let device = state(|s| s.device);
     let node = core_host::node();
     let offers = |cap: &str| device.zip(node.as_ref()).is_some_and(|(d, n)| n.peer_offers(d, cap));
-    let can_group = offers(nectarlink_core::SMS_GROUP);
-    let phone_can_delete = offers(nectarlink_core::SMS_DELETE);
-    let unread_syncs = MARK_READ_ON_PHONE.load(Ordering::Relaxed) && offers(nectarlink_core::SMS_MARK_UNREAD);
+    let can_group = offers(cloudlink_core::SMS_GROUP);
+    let phone_can_delete = offers(cloudlink_core::SMS_DELETE);
+    let unread_syncs = MARK_READ_ON_PHONE.load(Ordering::Relaxed) && offers(cloudlink_core::SMS_MARK_UNREAD);
     state(|s| {
         let app_filter = shown_filter(&s.app_filter, &hidden);
         // What was deleted or marked unread here (not on the phone).
@@ -844,7 +844,7 @@ fn sender_of(thread: &SmsThread, address: &str) -> String {
 /// A one-time code in a text ("243928 is your OTP"): 4 to 8 digits (or
 /// common alphanumeric formats like "G-123456") near an OTP keyword.
 pub fn one_time_code(body: &str) -> Option<String> {
-    nectarlink_core::otp::one_time_code(body)
+    cloudlink_core::otp::one_time_code(body)
 }
 
 fn message_json(m: &SmsMessage, pictures: &HashMap<String, PathBuf>, sender: Option<String>) -> Value {
@@ -1059,7 +1059,7 @@ fn mark_read(device: DeviceId, scope: ReadScope<'_>) {
         (done, seen)
     });
     if let Some(seen) = seen {
-        nectarlink_core::threads::spawn("messages-save-seen", move || save_seen(device, &seen));
+        cloudlink_core::threads::spawn("messages-save-seen", move || save_seen(device, &seen));
     }
     if !done.clear_local.is_empty() {
         messages_local::update(device, |l| {
@@ -1127,7 +1127,7 @@ fn mark_unread_on_phone(device: DeviceId, targets: Vec<(String, Option<String>)>
     if !MARK_READ_ON_PHONE.load(Ordering::Relaxed) {
         return;
     }
-    let Some(node) = core_host::node().filter(|n| n.peer_offers(device, nectarlink_core::SMS_MARK_UNREAD))
+    let Some(node) = core_host::node().filter(|n| n.peer_offers(device, cloudlink_core::SMS_MARK_UNREAD))
     else {
         tracing::info!(device = %device.short(), "the phone can't mark texts unread: only marked here");
         return;
@@ -1281,7 +1281,7 @@ fn delete_on_phone(device: DeviceId, requests: Vec<PhoneDelete>) {
                 PhoneDelete::Conversation { thread, shown } => (thread, vec![Vec::new()], Some(shown.max(1))),
                 PhoneDelete::Messages { thread, ids } => (
                     thread,
-                    ids.chunks(nectarlink_core::SMS_MAX_DELETE).map(<[String]>::to_vec).collect(),
+                    ids.chunks(cloudlink_core::SMS_MAX_DELETE).map(<[String]>::to_vec).collect(),
                     None,
                 ),
             };
@@ -1391,7 +1391,7 @@ pub fn open_device(device: DeviceId) {
 /// `device`'s chat conversations from the store, newest first, minus what was
 /// deleted here. A deleted one that comes back (the app repeats its recent
 /// messages in the next notification) counts as unread only what is newer.
-pub(crate) fn chat_threads_of(node: &nectarlink_core::Node, device: DeviceId) -> Vec<ChatThreadRecord> {
+pub(crate) fn chat_threads_of(node: &cloudlink_core::Node, device: DeviceId) -> Vec<ChatThreadRecord> {
     let mut threads = node.chat_threads(device);
     let local = messages_local::read(device);
     if threads.iter().any(|t| local.cleared_at(&t.thread_id).is_some()) {
@@ -1428,7 +1428,7 @@ fn unread_after(unread: u32, at: i64, received: impl IntoIterator<Item = i64>) -
 /// texts received after the deletion, not those the phone still has unread
 /// from before.
 pub(crate) async fn drop_cleared_unread(
-    node: &nectarlink_core::Node,
+    node: &cloudlink_core::Node,
     device: DeviceId,
     threads: &mut [SmsThread],
 ) {
@@ -1656,7 +1656,7 @@ pub fn open_thread(thread: String) {
         (s.device, date.and_then(|date| note_seen(s, &thread, date)))
     });
     if let Some((device, seen)) = seen {
-        nectarlink_core::threads::spawn("messages-save-seen", move || save_seen(device, &seen));
+        cloudlink_core::threads::spawn("messages-save-seen", move || save_seen(device, &seen));
     }
     // Opened: no longer marked unread.
     if let Some(device) = device {
@@ -2658,7 +2658,7 @@ pub fn open_from_notification(device: DeviceId, n: TextNotification) -> bool {
     open_device(device);
     match n.conversation.as_deref().map(str::trim).filter(|t| !t.is_empty()) {
         // Texts that came as a chat (RCS) have one from their first notification.
-        Some(title) => open_thread(nectarlink_core::chat_thread_id(&n.app, title)),
+        Some(title) => open_thread(cloudlink_core::chat_thread_id(&n.app, title)),
         None => {
             *NOTIFICATION.lock().unwrap_or_else(|e| e.into_inner()) =
                 Some(OpenFor { title: n.title, text: n.text, when: n.when, thread: None });
@@ -2676,7 +2676,7 @@ fn messages_available(device: DeviceId) -> bool {
 
 fn sms_available(s: &AppState, device: DeviceId) -> bool {
     s.matrices.get(&device).and_then(|m| m.state("messages.sms"))
-        == Some(nectarlink_core::FeatureState::Available)
+        == Some(cloudlink_core::FeatureState::Available)
 }
 
 /// Opens the waiting notification's conversation, if the phone's list has it
@@ -2770,7 +2770,7 @@ pub fn close_thread() {
         note_seen(s, &thread, date)
     });
     if let Some((device, seen)) = seen {
-        nectarlink_core::threads::spawn("messages-save-seen", move || save_seen(device, &seen));
+        cloudlink_core::threads::spawn("messages-save-seen", move || save_seen(device, &seen));
     }
     state(|s| {
         s.thread = None;
@@ -2991,7 +2991,7 @@ mod tests {
 
     #[test]
     fn a_text_goes_out_on_the_sim_picked_then_the_conversations_then_the_default() {
-        let sim = |id: &str| nectarlink_core::CallSim { id: id.into(), label: format!("SIM {id}") };
+        let sim = |id: &str| cloudlink_core::CallSim { id: id.into(), label: format!("SIM {id}") };
         let message = |sim: Option<&str>| super::SmsMessage {
             id: "m".into(),
             thread: "t".into(),

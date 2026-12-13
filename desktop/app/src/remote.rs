@@ -7,7 +7,7 @@ use std::{
     time::Duration,
 };
 
-use nectarlink_core::{DeviceId, LinkState, NodeEvent, RemoteInput};
+use cloudlink_core::{DeviceId, LinkState, NodeEvent, RemoteInput};
 
 use crate::{core_host, platform, state::Changes};
 
@@ -86,7 +86,7 @@ pub fn handle_input(peer: &DeviceId, input: RemoteInput) {
 /// A phone's step for this PC's screen magnifier (`crate::magnifier`).
 /// Waits like other input while Windows' secure desktop is up; `Err` (sent
 /// back as `unsupported`) when this PC can't zoom right now.
-pub fn magnify(peer: &DeviceId, action: nectarlink_core::MagnifyAction) -> Result<(), String> {
+pub fn magnify(peer: &DeviceId, action: cloudlink_core::MagnifyAction) -> Result<(), String> {
     #[cfg(windows)]
     if !platform::input::desktop_ready() {
         return Ok(());

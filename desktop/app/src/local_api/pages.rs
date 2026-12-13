@@ -14,7 +14,7 @@ use std::{
     time::{Duration, Instant},
 };
 
-use nectarlink_core::{
+use cloudlink_core::{
     CallCommand, CallLogEntry, ChatThreadRecord, DeviceId, Error, FeatureState, Node, PhoneApp, PhotoAlbum,
     SmsMessage, SmsThread,
 };
@@ -233,8 +233,8 @@ async fn cached<T: Clone>(
     device: DeviceId,
     force: bool,
     keep_for: Duration,
-    fetch: impl Future<Output = nectarlink_core::Result<Vec<T>>>,
-) -> nectarlink_core::Result<Vec<T>> {
+    fetch: impl Future<Output = cloudlink_core::Result<Vec<T>>>,
+) -> cloudlink_core::Result<Vec<T>> {
     let mut entries = cache.get_or_init(Default::default).lock().await;
     if !force && let Some(entry) = entries.iter().find(|e| e.device == device && e.at.elapsed() < keep_for) {
         return Ok(entry.items.clone());
@@ -429,7 +429,7 @@ fn call_row(entry: CallLogEntry) -> Value {
 
 /// The call ringing or going on for `device`, if any, and whether it rings.
 /// Only this phone's: another phone ringing never hides its call.
-fn current_call(device: DeviceId) -> Option<(nectarlink_core::CallState, bool)> {
+fn current_call(device: DeviceId) -> Option<(cloudlink_core::CallState, bool)> {
     crate::calls::all().into_iter().find(|(d, ..)| *d == device).map(|(_, call, ringing)| (call, ringing))
 }
 
@@ -634,7 +634,7 @@ async fn apps(q: Query, node: &Node) -> Reply {
         .into_iter()
         .map(|a| {
             json!({
-                "id": nectarlink_core::app_key(&a.pkg, a.user_id),
+                "id": cloudlink_core::app_key(&a.pkg, a.user_id),
                 "title": a.label,
                 "subtitle": a.pkg,
                 "profile": a.profile_kind,
@@ -791,7 +791,7 @@ async fn run(a: Action) -> Result<Value, Reply> {
 async fn open_app(device: DeviceId, node: &Node, key: String) -> Result<Value, Reply> {
     gate(device, APPS)?;
     let find =
-        |apps: Vec<PhoneApp>| apps.into_iter().find(|a| nectarlink_core::app_key(&a.pkg, a.user_id) == key);
+        |apps: Vec<PhoneApp>| apps.into_iter().find(|a| cloudlink_core::app_key(&a.pkg, a.user_id) == key);
     let app = match peek(&PHONE_APPS, device, APPS_FOR).and_then(find) {
         Some(app) => app,
         // Installed since the list was read, perhaps: ask again.
@@ -961,10 +961,10 @@ mod tests {
 
     #[test]
     fn a_denied_feature_says_what_would_unlock_it() {
-        use nectarlink_core::features::{Effort, Upgrade, UpgradeAction};
+        use cloudlink_core::features::{Effort, Upgrade, UpgradeAction};
         let locked = FeatureState::Locked {
             upgrade: Upgrade {
-                action: UpgradeAction::RaisePower(nectarlink_core::PowerLevel::Elevated),
+                action: UpgradeAction::RaisePower(cloudlink_core::PowerLevel::Elevated),
                 effort: Effort::Minutes(2),
             },
         };

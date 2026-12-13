@@ -18,7 +18,7 @@ use std::{
     sync::Mutex,
 };
 
-use nectarlink_core::{DeviceId, Error, LinkState, Node, NodeEvent, PhotoItem, StorageEntry};
+use cloudlink_core::{DeviceId, Error, LinkState, Node, NodeEvent, PhotoItem, StorageEntry};
 use serde_json::{Value, json};
 
 use crate::{

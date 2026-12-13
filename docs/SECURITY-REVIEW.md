@@ -1,7 +1,7 @@
 # NectarLink Security Review
 
 **First reviewed:** 2026-10-10. **Checked against the code and corrected:** 2026-11-05, for 0.1.5.
-**Scope:** every network, local IPC, elevated privilege, shared-memory and filesystem surface in `nectarlink-protocol`, `nectarlink-core`, `nectarlink-adb`, `nectarlink-desktop`, `nectarlink-vcam` and the Android app.
+**Scope:** every network, local IPC, elevated privilege, shared-memory and filesystem surface in `cloudlink-protocol`, `cloudlink-core`, `cloudlink-adb`, `nectarlink-desktop`, `cloudlink-vcam` and the Android app.
 
 This is a review by the project, not an independent audit. It says what the code does and names what isn't protected. For the design, see [`docs/technical/security-model.md`](technical/security-model.md). To report a problem, see [`SECURITY.md`](../SECURITY.md).
 
@@ -26,7 +26,7 @@ This is a review by the project, not an independent audit. It says what the code
 
 ## Surface 1: QUIC sessions, pairing and USB transport
 
-**Code:** `core/nectarlink-core/src/{pairing,session,usb,node,store}.rs`, `core/nectarlink-adb/src/lib.rs`, `core/nectarlink-protocol/src/{pairing,frame}.rs`
+**Code:** `core/cloudlink-core/src/{pairing,session,usb,node,store}.rs`, `core/cloudlink-adb/src/lib.rs`, `core/cloudlink-protocol/src/{pairing,frame}.rs`
 
 **Threats:** a man in the middle on a shared network, silent pairing over USB, oversized or malformed frames, a paired device using a feature you turned off.
 
@@ -47,7 +47,7 @@ This is a review by the project, not an independent audit. It says what the code
 
 ## Surface 2: LocalSend server
 
-**Code:** `core/nectarlink-core/src/localsend.rs`, `core/nectarlink-core/src/transfer.rs`
+**Code:** `core/cloudlink-core/src/localsend.rs`, `core/cloudlink-core/src/transfer.rs`
 
 **Threats:** any host on the LAN can reach TCP 53317 when LocalSend is on. It can send huge headers or bodies, hostile file names, or try to upload into someone else's session.
 
@@ -96,7 +96,7 @@ Anything running as your user can read `api-token.json`, so this API doesn't sep
 
 ## Surface 5: Elevated helper
 
-**Code:** `android/app/src/main/kotlin/app/nectarlink/android/elevated/{InputServer,Elevated,ShizukuShell}.kt`, `core/nectarlink-core/src/elevated_usb.rs`, `docs/protocol/elevated-usb.md`
+**Code:** `android/app/src/main/kotlin/app/nectarlink/android/elevated/{InputServer,Elevated,ShizukuShell}.kt`, `core/cloudlink-core/src/elevated_usb.rs`, `docs/protocol/elevated-usb.md`
 
 **What it is:** `InputServer`, from NectarLink's own APK, run through `app_process` as Android's `shell` user (UID 2000), started over Wireless Debugging, USB `adb` or Shizuku.
 
@@ -132,7 +132,7 @@ Anything running as your user can read `api-token.json`, so this API doesn't sep
 
 ## Surface 7: Phone storage and PC folders
 
-**Code:** `core/nectarlink-core/src/storage.rs`, `core/nectarlink-protocol/src/messages.rs`, `android/.../storage/PhoneStorage.kt`, `desktop/app/src/storage.rs`, `desktop/app/src/linux/storage.rs`, `desktop/app/src/pc_storage.rs`
+**Code:** `core/cloudlink-core/src/storage.rs`, `core/cloudlink-protocol/src/messages.rs`, `android/.../storage/PhoneStorage.kt`, `desktop/app/src/storage.rs`, `desktop/app/src/linux/storage.rs`, `desktop/app/src/pc_storage.rs`
 
 **Threats:** paths escaping the shared root, or files reaching the PC under names that misbehave.
 
@@ -150,7 +150,7 @@ Anything running as your user can read `api-token.json`, so this API doesn't sep
 
 ## Surface 8: PC capabilities a phone can reach
 
-**Code:** `core/nectarlink-core/src/{features,mirror,remote,storage}.rs`, `desktop/app/src/{core_host,pc_mirror,pc_audio_stream,pc_notifications,pc_storage,input_share}.rs`, `desktop/app/qml/MainWindow.qml`
+**Code:** `core/cloudlink-core/src/{features,mirror,remote,storage}.rs`, `desktop/app/src/{core_host,pc_mirror,pc_audio_stream,pc_notifications,pc_storage,input_share}.rs`, `desktop/app/qml/MainWindow.qml`
 
 **Threats:** a paired phone, possibly in someone else's hands, silently watching or controlling the PC.
 

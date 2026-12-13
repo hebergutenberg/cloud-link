@@ -269,7 +269,7 @@ pub fn run_elevated_for_code(arg: &'static str, on_done: impl FnOnce(Option<u32>
     // Shared with the thread, so a thread that never starts still answers.
     let on_done = std::sync::Arc::new(std::sync::Mutex::new(Some(on_done)));
     let worker = on_done.clone();
-    let started = nectarlink_core::threads::spawn("run-elevated", move || {
+    let started = cloudlink_core::threads::spawn("run-elevated", move || {
         let code = elevated_exit_code(arg);
         if let Some(done) = take(&*worker) {
             done(code);

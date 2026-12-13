@@ -6,7 +6,7 @@
 //! quits at once, otherwise one sheet lists what would stop. This gathers that
 //! list; `QuitFlow.qml` words it and decides.
 
-use nectarlink_core::{DeviceId, Direction, Transfer, TransferState};
+use cloudlink_core::{DeviceId, Direction, Transfer, TransferState};
 use serde::Serialize;
 
 use crate::core_host;

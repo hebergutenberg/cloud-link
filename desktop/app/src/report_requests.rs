@@ -5,7 +5,7 @@
 //! minute passing sends nothing. A log this PC asked a phone for arrives
 //! here too, for the report being made.
 
-use nectarlink_core::{DeviceId, NodeEvent, diag::send};
+use cloudlink_core::{DeviceId, NodeEvent, diag::send};
 
 use crate::{core_host, i18n::tr, platform::toast};
 

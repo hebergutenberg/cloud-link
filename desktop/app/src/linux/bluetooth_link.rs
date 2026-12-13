@@ -22,7 +22,7 @@ use std::{
     time::{Duration, Instant},
 };
 
-use nectarlink_core::{DeviceId, Node};
+use cloudlink_core::{DeviceId, Node};
 use zbus::zvariant::{OwnedObjectPath, OwnedValue};
 
 use crate::bluetooth_link::{self as pace, Facts, LinkStatus, Pacer};
@@ -199,7 +199,7 @@ fn register(conn: &zbus::blocking::Connection) -> bool {
         "/org/bluez",
         Some("org.bluez.ProfileManager1"),
         "RegisterProfile",
-        &(path, nectarlink_core::bluetooth::SERVICE_UUID, options),
+        &(path, cloudlink_core::bluetooth::SERVICE_UUID, options),
     );
     if let Err(e) = &result {
         tracing::info!(error = %e, "BlueZ didn't take the Bluetooth link profile");
@@ -213,7 +213,7 @@ fn connect_profile(conn: &zbus::blocking::Connection, device: &OwnedObjectPath) 
         device.as_str(),
         Some("org.bluez.Device1"),
         "ConnectProfile",
-        &(nectarlink_core::bluetooth::SERVICE_UUID,),
+        &(cloudlink_core::bluetooth::SERVICE_UUID,),
     )
     .map(drop)
 }

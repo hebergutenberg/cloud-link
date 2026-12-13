@@ -17,7 +17,7 @@ use windows::{
     core::HSTRING,
 };
 
-use nectarlink_core::DeviceId;
+use cloudlink_core::DeviceId;
 
 use crate::i18n::tr;
 

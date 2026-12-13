@@ -125,7 +125,7 @@ impl qobject::Keymap {
 
     pub fn open(self: Pin<&mut Self>, key: &QString, app: &QString) {
         let app = String::from(app);
-        let app = nectarlink_core::is_package_name(&app).then_some(app);
+        let app = cloudlink_core::is_package_name(&app).then_some(app);
         keymap::open(&String::from(key), app);
         self.changed();
     }
