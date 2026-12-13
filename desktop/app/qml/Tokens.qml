@@ -6,8 +6,8 @@ import QtQuick
 QtObject {
     readonly property var data: ({
       "brand": {
-        "markDark": "#FFB95F",
-        "markLight": "#8A5100"
+        "markDark": "#38BDF8",
+        "markLight": "#0284C7"
       },
       "call": {
         "accept": "#1E8E3E",
@@ -121,7 +121,7 @@ QtObject {
       },
       "themes": {
         "bloom": {
-          "defaultSeed": "honey",
+          "defaultSeed": "ocean",
           "description": "Default. Minimal Material You: neutral surfaces, color only where it carries meaning.",
           "dynamicColor": true,
           "fonts": {

@@ -209,6 +209,16 @@ fn fonts_qrc() -> PathBuf {
         let alias = font.rsplit('/').next().unwrap_or(font);
         qrc.push_str(&format!("    <file alias=\"{alias}\">{path}</file>\n"));
     }
+    qrc.push_str("  </qresource>\n");
+    let setup_bg = dir.join("brand/setup-bg.png").canonicalize().expect("missing assets/brand/setup-bg.png");
+    let brand_icon = dir.join("brand/icon-512.png").canonicalize().expect("missing assets/brand/icon-512.png");
+    println!("cargo::rerun-if-changed={}", setup_bg.display());
+    println!("cargo::rerun-if-changed={}", brand_icon.display());
+    let setup_bg_path = setup_bg.display().to_string().trim_start_matches(r"\\?\").replace('\\', "/");
+    let brand_icon_path = brand_icon.display().to_string().trim_start_matches(r"\\?\").replace('\\', "/");
+    qrc.push_str("  <qresource prefix=\"/brand\">\n");
+    qrc.push_str(&format!("    <file alias=\"setup-bg.png\">{setup_bg_path}</file>\n"));
+    qrc.push_str(&format!("    <file alias=\"icon-512.png\">{brand_icon_path}</file>\n"));
     qrc.push_str("  </qresource>\n</RCC>\n");
     let out = PathBuf::from(std::env::var_os("OUT_DIR").expect("OUT_DIR")).join("fonts.qrc");
     write_if_changed(&out, qrc);

@@ -94,10 +94,10 @@ FocusScope {
     ]
 
     readonly property var stepTitles: [
-        qsTr("Welcome to Cloud Link"),
-        qsTr("Your data stays on your devices"),
-        qsTr("Install Cloud Link on your phone"),
-        qsTr("Pair your phone and PC"),
+        qsTr("Bem-vindo ao Cloud Link"),
+        qsTr("Seus dados ficam nos seus dispositivos"),
+        qsTr("Instale o Cloud Link no seu celular"),
+        qsTr("Pareie seu celular e seu PC"),
         qsTr("Choose what to share"),
         qsTr("Optional setup"),
         qsTr("You are set")
@@ -367,8 +367,46 @@ FocusScope {
                     border.width: 1
                     border.color: Theme.outlineVariant
 
+                    Image {
+                        anchors.fill: parent
+                        source: "qrc:/brand/setup-bg.png"
+                        fillMode: Image.PreserveAspectCrop
+                        smooth: true
+                    }
+                    Row {
+                        anchors.centerIn: parent
+                        spacing: 16
+                        Image {
+                            width: 68
+                            height: 68
+                            source: "qrc:/brand/icon-512.png"
+                            sourceSize: Qt.size(136, 136)
+                            smooth: true
+                            mipmap: true
+                            anchors.verticalCenter: parent.verticalCenter
+                        }
+                        Column {
+                            anchors.verticalCenter: parent.verticalCenter
+                            spacing: 4
+                            Text {
+                                text: "Cloud Link"
+                                color: "#F4F4F5"
+                                font.family: "Figtree"
+                                font.pixelSize: 22
+                                font.weight: Font.DemiBold
+                            }
+                            Text {
+                                text: "LAN · Criptografia ponta a ponta · Heber Freitas (PriceDEV)"
+                                color: "#A1A1AA"
+                                font.family: "Figtree"
+                                font.pixelSize: 12
+                            }
+                        }
+                    }
+
                     Canvas {
                         id: honeycombCanvas
+                        visible: false
                         anchors.fill: parent
                         implicitWidth: 640
                         implicitHeight: 148

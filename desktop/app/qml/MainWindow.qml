@@ -855,20 +855,18 @@ NativeWindow {
         color: "transparent"
         property string hoveredNav: ""
 
-        Rectangle {
+        Item {
             id: mark
             anchors.horizontalCenter: parent.horizontalCenter
             // Centered on the top bar, level with the page title and the window buttons.
             y: (Theme.topBarHeight - height) / 2
             width: 38; height: 38
-            radius: Theme.radiusSm
-            color: Theme.graphite ? Theme.surfaceContent : Theme.primary
-            PathIcon {
-                anchors.centerIn: parent
-                size: 22
-                path: Icons.mark
-                largePath: Icons.markLarge
-                color: Theme.graphite ? Theme.surface : Theme.primaryContent
+            Image {
+                anchors.fill: parent
+                source: "qrc:/brand/icon-512.png"
+                sourceSize: Qt.size(76, 76)
+                smooth: true
+                mipmap: true
             }
         }
         Column {

@@ -21,21 +21,16 @@ NativeWindow {
     readonly property bool animate: !Setup.reduceMotion
     readonly property string phase: Setup.phase
 
-    readonly property color bg: dark ? "#121214" : "#FFF8F3"
-    readonly property color ink: dark ? "#EDE6DD" : "#1F1B16"
-    readonly property color muted: dark ? "#A39A90" : "#6B5E52"
-    readonly property color honey: dark ? "#FFB95F" : "#8A5100"
-    readonly property color onHoney: dark ? "#2C1600" : "#FFFFFF"
-    readonly property color track: dark ? Qt.rgba(1, 1, 1, 0.08) : Qt.rgba(0.12, 0.10, 0.08, 0.08)
-    readonly property color danger: dark ? "#F0A39C" : "#9E2B25"
-    readonly property color panel: dark ? "#1C1B1D" : "#FFFFFF"
-    // Removing: the comb goes grey and dim.
-    readonly property color comb: removing
-        ? (dark ? Qt.rgba(1, 1, 1, 0.09) : Qt.rgba(0.30, 0.26, 0.22, 0.06))
-        : (dark ? Qt.rgba(1.0, 0.73, 0.37, 0.22) : Qt.rgba(0.54, 0.32, 0.0, 0.085))
-    readonly property color combGlow: removing
-        ? (dark ? Qt.rgba(0.55, 0.52, 0.48, 0.55) : Qt.rgba(0.72, 0.68, 0.62, 0.55))
-        : (dark ? Qt.rgba(1.0, 0.62, 0.18, 0.75) : Qt.rgba(1.0, 0.72, 0.37, 0.80))
+    readonly property color bg: dark ? "#09090B" : "#F8FAFC"
+    readonly property color ink: dark ? "#F4F4F5" : "#0F172A"
+    readonly property color muted: dark ? "#A1A1AA" : "#475569"
+    readonly property color honey: dark ? "#38BDF8" : "#0284C7"
+    readonly property color onHoney: dark ? "#09090B" : "#FFFFFF"
+    readonly property color track: dark ? Qt.rgba(1, 1, 1, 0.10) : Qt.rgba(0.06, 0.09, 0.16, 0.08)
+    readonly property color danger: dark ? "#F87171" : "#DC2626"
+    readonly property color panel: dark ? "#111113" : "#FFFFFF"
+    readonly property color comb: dark ? Qt.rgba(0.22, 0.74, 0.97, 0.16) : Qt.rgba(0.01, 0.52, 0.78, 0.10)
+    readonly property color combGlow: dark ? Qt.rgba(0.22, 0.74, 0.97, 0.45) : Qt.rgba(0.01, 0.52, 0.78, 0.35)
 
     // Not Theme's: Theme reads the app's settings and data, which setup and
     // the uninstaller (which deletes them) must leave alone.
@@ -96,13 +91,12 @@ NativeWindow {
         Keys.onReturnPressed: if (!disclosure.open && window.phase !== "working") window.primary()
         Keys.onEnterPressed: if (!disclosure.open && window.phase !== "working") window.primary()
 
-        HiveBackdrop {
+        Image {
             anchors.fill: parent
-            animate: window.animate
-            lineColor: window.comb
-            glowColor: window.combGlow
-            strength: window.removing ? 0.7 : 1
-            origin: Qt.point(width / 2, window.phase === "done" && !window.removing ? 40 : 112)
+            source: "qrc:/brand/setup-bg.png"
+            fillMode: Image.PreserveAspectCrop
+            smooth: true
+            opacity: window.dark ? 1.0 : 0.14
         }
 
         // There is no title bar, so the window moves from anywhere that
@@ -184,7 +178,7 @@ NativeWindow {
                 anchors.centerIn: parent
                 width: 96
                 height: 96
-                visible: !window.removing
+                opacity: window.removing ? 0.55 : 1.0
                 source: Setup.iconUrl
                 sourceSize: Qt.size(192, 192)
                 smooth: true
@@ -192,14 +186,6 @@ NativeWindow {
                 scale: 1 + emblem.breath * 0.04
                 Accessible.role: Accessible.Graphic
                 Accessible.name: qsTr("Cloud Link")
-            }
-            SadBee {
-                anchors.centerIn: parent
-                width: 150
-                height: 128
-                visible: window.removing
-                animate: window.animate
-                dark: window.dark
             }
         }
 
@@ -235,7 +221,7 @@ NativeWindow {
                 font.family: "Figtree"
                 font.pixelSize: 12
                 font.weight: Font.Medium
-                color: window.inkMuted
+                color: window.muted
                 text: "Criado por Heber Freitas · PriceDEV"
             }
             Item { width: 1; height: 10 }
