@@ -49,7 +49,7 @@ NativeWindow {
     minimumHeight: height
     maximumHeight: height
     visible: true
-    title: removing ? qsTr("Uninstall Cloud Link") : qsTr("Cloud Link Setup")
+    title: removing ? qsTr("Desinstalar o Cloud Link") : qsTr("Instalador do Cloud Link")
     color: bg
     backdrop: false
     darkFrame: dark
@@ -65,7 +65,7 @@ NativeWindow {
 
     FolderDialog {
         id: dirPicker
-        title: qsTr("Install Cloud Link in")
+        title: qsTr("Instalar o Cloud Link em")
         onAccepted: Setup.chooseDir(selectedFolder.toString())
     }
 
@@ -117,7 +117,7 @@ NativeWindow {
             visible: window.phase !== "working"
             Component.onCompleted: window.addCaptionHole(closeButton)
             Accessible.role: Accessible.Button
-            Accessible.name: qsTr("Close")
+            Accessible.name: qsTr("Fechar")
             Rectangle {
                 anchors.fill: parent
                 color: "#C42B1C"
@@ -206,12 +206,12 @@ NativeWindow {
                 font.weight: Font.DemiBold
                 color: window.ink
                 text: window.phase === "failed"
-                    ? (window.removing ? qsTr("Couldn't uninstall Cloud Link") : qsTr("Setup couldn't finish"))
+                    ? (window.removing ? qsTr("Não foi possível desinstalar o Cloud Link") : qsTr("Não foi possível concluir a instalação"))
                     : window.phase === "working"
-                    ? (window.action === "remove" ? qsTr("Uninstalling Cloud Link")
-                       : window.action === "update" ? qsTr("Updating Cloud Link")
-                       : qsTr("Installing Cloud Link"))
-                    : window.removing ? qsTr("Uninstall Cloud Link?")
+                    ? (window.action === "remove" ? qsTr("Desinstalando o Cloud Link")
+                       : window.action === "update" ? qsTr("Atualizando o Cloud Link")
+                       : qsTr("Instalando o Cloud Link"))
+                    : window.removing ? qsTr("Desinstalar o Cloud Link?")
                     : "Cloud Link"
             }
             Item { width: 1; height: 4 }
@@ -236,14 +236,14 @@ NativeWindow {
                 text: window.phase === "failed" ? Setup.message
                     : window.phase === "working" ? Setup.step
                     : window.removing
-                    ? qsTr("Sorry to see you go. This uninstalls Cloud Link and deletes its settings and pairings on this PC. Files you received stay in %1.").arg(Setup.receivedFolder)
+                    ? qsTr("Isso desinstala o Cloud Link e remove as configurações e pareamentos neste PC. Os arquivos recebidos continuam em %1.").arg(Setup.receivedFolder)
                     : Setup.kind === "update"
-                    ? qsTr("Update from %1 to %2. Your settings and pairings stay as they are.").arg(Setup.installedVersion).arg(Setup.version)
+                    ? qsTr("Atualizar de %1 para %2. Suas configurações e pareamentos serão mantidos.").arg(Setup.installedVersion).arg(Setup.version)
                     : Setup.kind === "reinstall"
-                    ? qsTr("Version %1 is already installed. Install it again to repair it.").arg(Setup.version)
+                    ? qsTr("A versão %1 já está instalada. Instale novamente para reparar.").arg(Setup.version)
                     : Setup.kind === "older"
-                    ? qsTr("This PC has a newer version (%1). Installing %2 replaces it.").arg(Setup.installedVersion).arg(Setup.version)
-                    : qsTr("Your Android phone and your PC, working as one.")
+                    ? qsTr("Este PC tem uma versão mais recente (%1). Instalar a %2 irá substituí-la.").arg(Setup.installedVersion).arg(Setup.version)
+                    : qsTr("Seu celular Android e seu PC trabalhando como um só.")
             }
 
             // Progress.
@@ -285,11 +285,11 @@ NativeWindow {
                 anchors.horizontalCenter: parent.horizontalCenter
                 spacing: 12
                 SetupButton {
-                    text: window.phase === "failed" ? qsTr("Try again")
-                        : window.action === "remove" ? qsTr("Uninstall")
-                        : window.action === "update" ? qsTr("Update")
-                        : window.action === "reinstall" ? qsTr("Reinstall")
-                        : qsTr("Install")
+                    text: window.phase === "failed" ? qsTr("Tentar novamente")
+                        : window.action === "remove" ? qsTr("Desinstalar")
+                        : window.action === "update" ? qsTr("Atualizar")
+                        : window.action === "reinstall" ? qsTr("Reinstalar")
+                        : qsTr("Instalar")
                     fill: window.removing ? window.ink : window.honey
                     ink: window.removing ? window.bg : window.onHoney
                     focusColor: window.honey
@@ -298,7 +298,7 @@ NativeWindow {
                 SetupButton {
                     visible: window.removing || window.phase === "failed"
                     filled: false
-                    text: window.removing && window.phase !== "failed" ? qsTr("Keep Cloud Link") : qsTr("Close")
+                    text: window.removing && window.phase !== "failed" ? qsTr("Manter o Cloud Link") : qsTr("Fechar")
                     ink: window.ink
                     focusColor: window.honey
                     onClicked: window.close()
@@ -356,7 +356,7 @@ NativeWindow {
                         font.family: "Figtree"
                         font.pixelSize: 13
                         color: window.ink
-                        text: qsTr("Add a desktop shortcut")
+                        text: qsTr("Adicionar atalho na área de trabalho")
                     }
                 }
                 Rectangle {
@@ -389,7 +389,7 @@ NativeWindow {
                     font.family: "Figtree"
                     font.pixelSize: 13
                     color: window.muted
-                    text: qsTr("Installs in %1").arg(Setup.installDir)
+                    text: qsTr("Será instalado em %1").arg(Setup.installDir)
                 }
                 Text {
                     id: changeDir
@@ -398,10 +398,10 @@ NativeWindow {
                     font.pixelSize: 13
                     font.underline: changeArea.containsMouse || activeFocus
                     color: window.honey
-                    text: qsTr("Change")
+                    text: qsTr("Alterar")
                     activeFocusOnTab: visible
                     Accessible.role: Accessible.Link
-                    Accessible.name: qsTr("Change the install folder")
+                    Accessible.name: qsTr("Alterar a pasta de instalação")
                     Accessible.onPressAction: dirPicker.open()
                     Keys.onSpacePressed: dirPicker.open()
                     Keys.onReturnPressed: dirPicker.open()
@@ -436,7 +436,7 @@ NativeWindow {
                 font.pixelSize: 13
                 font.underline: detailsArea.containsMouse
                 color: window.muted
-                text: qsTr("What this installs")
+                text: qsTr("O que será instalado")
                 Accessible.role: Accessible.Link
                 Accessible.name: text
                 Accessible.onPressAction: disclosure.open = true
@@ -469,7 +469,7 @@ NativeWindow {
                 font.pixelSize: 28
                 font.weight: Font.DemiBold
                 color: window.ink
-                text: window.removing ? qsTr("Cloud Link is uninstalled") : qsTr("Cloud Link is ready")
+                text: window.removing ? qsTr("O Cloud Link foi desinstalado") : qsTr("O Cloud Link está pronto")
             }
             Item { width: 1; height: 8 }
             Text {
@@ -481,8 +481,8 @@ NativeWindow {
                 font.pixelSize: 15
                 color: window.muted
                 text: window.removing
-                    ? qsTr("Your received files are still in %1. Thanks for giving it a try.").arg(Setup.receivedFolder)
-                    : qsTr("Next, get the Android app. Scan this code with your phone's camera to open its download page.")
+                    ? qsTr("Seus arquivos recebidos continuam salvos em %1.").arg(Setup.receivedFolder)
+                    : qsTr("Agora instale o app Android. Aponte a câmera do celular para o QR Code abaixo para baixar.")
             }
 
             Item { width: 1; height: window.removing ? 0 : 20 }
@@ -503,7 +503,7 @@ NativeWindow {
                     sourceSize: Qt.size(248, 248)
                     smooth: false
                     Accessible.role: Accessible.Graphic
-                    Accessible.name: qsTr("QR code for the Android app download page")
+                    Accessible.name: qsTr("QR Code da página de download do app Android")
                 }
             }
             Item { width: 1; height: window.removing ? 0 : 12 }
@@ -516,7 +516,7 @@ NativeWindow {
                 color: window.honey
                 text: "github.com/hebergutenberg/cloud-link/releases/latest"
                 Accessible.role: Accessible.Link
-                Accessible.name: qsTr("Open the Android app download page")
+                Accessible.name: qsTr("Abrir página de download do app Android")
                 Accessible.onPressAction: Setup.openAndroidPage()
                 MouseArea {
                     anchors.fill: parent
@@ -531,7 +531,7 @@ NativeWindow {
                 anchors.horizontalCenter: parent.horizontalCenter
                 spacing: 12
                 SetupButton {
-                    text: window.removing ? qsTr("Close") : qsTr("Open Cloud Link")
+                    text: window.removing ? qsTr("Fechar") : qsTr("Abrir o Cloud Link")
                     fill: window.removing ? window.ink : window.honey
                     ink: window.removing ? window.bg : window.onHoney
                     focusColor: window.honey
@@ -540,7 +540,7 @@ NativeWindow {
                 SetupButton {
                     visible: !window.removing
                     filled: false
-                    text: qsTr("Close")
+                    text: qsTr("Fechar")
                     ink: window.ink
                     focusColor: window.honey
                     onClicked: window.close()
@@ -581,7 +581,7 @@ NativeWindow {
                         font.pixelSize: 18
                         font.weight: Font.DemiBold
                         color: window.ink
-                        text: qsTr("What this installs")
+                        text: qsTr("O que será instalado")
                     }
                     Text {
                         width: parent.width
@@ -591,19 +591,19 @@ NativeWindow {
                         font.pixelSize: 14
                         color: window.muted
                         textFormat: Text.StyledText
-                        text: qsTr("Cloud Link goes into Program Files, or the folder you choose, for everyone on this PC. Setup also:")
-                            + "<br>&#8226; " + qsTr("allows it through Windows Firewall on private networks, so your phone can connect")
-                            + "<br>&#8226; " + qsTr("adds a task that installs updates without an administrator prompt, where only administrators can change the folder")
-                            + "<br>&#8226; " + qsTr("adds a Start menu shortcut, and a desktop one if you leave that ticked, and starts it with Windows (turn this off in Settings)")
-                            + "<br>&#8226; " + qsTr("adds it to the Windows Share sheet")
-                            + "<br><br>" + qsTr("It checks GitHub for updates once a day, which you can turn off in Settings. Otherwise your phone and PC only talk to each other.")
+                        text: qsTr("O Cloud Link será instalado em Arquivos de Programas (ou na pasta escolhida) para todos neste PC. O instalador também:")
+                            + "<br>&#8226; " + qsTr("libera o acesso no Firewall do Windows em redes privadas para o celular conectar")
+                            + "<br>&#8226; " + qsTr("adiciona uma tarefa para instalar atualizações automaticamente sem pedir permissão")
+                            + "<br>&#8226; " + qsTr("adiciona atalho no Menu Iniciar e na área de trabalho (se marcado) e inicia com o Windows")
+                            + "<br>&#8226; " + qsTr("adiciona o Cloud Link ao menu Compartilhar do Windows")
+                            + "<br><br>" + qsTr("Verifica atualizações no GitHub uma vez por dia (pode desativar em Configurações). Fora isso, seu celular e PC falam apenas entre si.")
                     }
                     Text {
                         font.family: "Figtree"
                         font.pixelSize: 14
                         font.underline: true
                         color: window.honey
-                        text: qsTr("Privacy details")
+                        text: qsTr("Detalhes de privacidade")
                         Accessible.role: Accessible.Link
                         Accessible.name: text
                         MouseArea {
