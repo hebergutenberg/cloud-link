@@ -21,7 +21,7 @@ members = [
 exclude = ["third_party"]
 
 [workspace.package]
-version = "1.0.12"
+version = "1.0.13"
 edition = "2024"
 rust-version = "1.97"
 authors = ["Heber Freitas - PriceDEV"]
@@ -33,13 +33,13 @@ repository = "https://github.com/hebergutenberg/cloud-link"
 name = "Cloud Link"
 
 [workspace.dependencies]
-nectarlink-adb = { path = "core/nectarlink-adb", version = "1.0.12" }
-nectarlink-protocol = { path = "core/nectarlink-protocol", version = "1.0.12" }
-nectarlink-feed-signature = { path = "core/nectarlink-feed-signature", version = "1.0.12" }
-nectarlink-core = { path = "core/nectarlink-core", version = "1.0.12" }
-nectarlink-actions = { path = "core/nectarlink-actions", version = "1.0.12" }
-nectarlink-mcp = { path = "core/nectarlink-mcp", version = "1.0.12" }
-nectarlink-vcam = { path = "desktop/vcam", version = "1.0.12" }
+nectarlink-adb = { path = "core/nectarlink-adb", version = "1.0.13" }
+nectarlink-protocol = { path = "core/nectarlink-protocol", version = "1.0.13" }
+nectarlink-feed-signature = { path = "core/nectarlink-feed-signature", version = "1.0.13" }
+nectarlink-core = { path = "core/nectarlink-core", version = "1.0.13" }
+nectarlink-actions = { path = "core/nectarlink-actions", version = "1.0.13" }
+nectarlink-mcp = { path = "core/nectarlink-mcp", version = "1.0.13" }
+nectarlink-vcam = { path = "desktop/vcam", version = "1.0.13" }
 
 anyhow = "1"
 ciborium = "0.2"

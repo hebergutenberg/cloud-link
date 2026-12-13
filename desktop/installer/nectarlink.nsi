@@ -51,7 +51,7 @@ SetCompressorDictSize 32
 !define APP "Nectarlink"
 !define DISPLAY "Cloud Link"
 !define EXE "nectarlink-desktop.exe"
-!define SETUP_EXE "Nectarlink Setup.exe"
+!define SETUP_EXE "Cloud Link Setup.exe"
 !define UNINSTALL_KEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\${APP}"
 ; Not NectarLink or Nectarlink: Windows names the rules it makes from its
 ; "allow access" prompt NectarLink, after the app, and netsh may match names

@@ -39,7 +39,7 @@ const APP_EXE: &str = if cfg!(windows) { "nectarlink-desktop.exe" } else { "nect
 #[cfg(windows)]
 const UNINSTALL_KEY: &str = r"Software\Microsoft\Windows\CurrentVersion\Uninstall\Nectarlink";
 #[cfg(windows)]
-const SETUP_COPY_NAME: &str = "Nectarlink Uninstall.exe";
+const SETUP_COPY_NAME: &str = "Cloud Link Uninstall.exe";
 
 #[cfg(windows)]
 const CREATE_NO_WINDOW: u32 = 0x0800_0000;
@@ -192,15 +192,15 @@ impl Step {
     /// What the window says while this step runs. Call on the Qt thread.
     pub fn label(self) -> String {
         match self {
-            Step::Closing => tr!("Setup", "Closing NectarLink"),
-            Step::Files => tr!("Setup", "Copying files"),
+            Step::Closing => tr!("Setup", "Fechando o Cloud Link"),
+            Step::Files => tr!("Setup", "Copiando arquivos"),
             #[cfg(not(target_os = "linux"))]
-            Step::Firewall => tr!("Setup", "Allowing through Windows Firewall"),
+            Step::Firewall => tr!("Setup", "Liberando no Firewall do Windows"),
             #[cfg(target_os = "linux")]
-            Step::Firewall => tr!("Setup", "Setting up the firewall"),
-            Step::Updates => tr!("Setup", "Setting up updates"),
-            Step::Shortcuts => tr!("Setup", "Adding shortcuts"),
-            Step::Cleanup => tr!("Setup", "Removing files"),
+            Step::Firewall => tr!("Setup", "Configurando o firewall"),
+            Step::Updates => tr!("Setup", "Configurando atualizações"),
+            Step::Shortcuts => tr!("Setup", "Adicionando atalhos"),
+            Step::Cleanup => tr!("Setup", "Removendo arquivos"),
         }
     }
 
@@ -376,7 +376,7 @@ pub fn remove(installed: &Path, mut on_event: impl FnMut(Event)) -> Outcome {
     if !uninstaller.is_file() {
         return Outcome::Failed(tr!(
             "Setup",
-            "The uninstaller is missing. Reinstall NectarLink, then uninstall it."
+            "O desinstalador não foi encontrado. Reinstale o Cloud Link e tente desinstalar novamente."
         ));
     }
     let progress = progress_file("remove");
