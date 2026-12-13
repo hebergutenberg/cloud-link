@@ -80,9 +80,9 @@ cat > "${STAGE_DIR}/rpmbuild/SPECS/nectarlink.spec" <<EOF
 Name:           nectarlink
 Version:        ${PKG_VERSION}
 Release:        1
-Summary:        Connect your Android phone and Linux PC over LAN
+Summary:        Conecte seu celular Android e seu PC Linux pela rede local
 License:        GPL-3.0-or-later
-URL:            https://github.com/thtbee/nectarlink
+URL:            https://github.com/hebergutenberg/cloud-link
 BuildArch:      ${RPM_ARCH}
 AutoReqProv:    no
 ${REQUIRES}

@@ -69,11 +69,11 @@ awk -v version="${VERSION}" -v arch="${ARCH}" '
     { print }
     /^\[Desktop Entry\]$/ { in_entry = 1; next }
     in_entry && /^StartupWMClass=/ {
-        print "X-AppImage-Name=NectarLink"
+        print "X-AppImage-Name=Cloud Link"
         print "X-AppImage-Version=" version
         print "X-AppImage-Arch=" arch
-        print "X-AppImage-Homepage=https://github.com/thtbee/nectarlink"
-        print "X-AppImage-UpdateURL=https://github.com/thtbee/nectarlink"
+        print "X-AppImage-Homepage=https://github.com/hebergutenberg/cloud-link"
+        print "X-AppImage-UpdateURL=https://github.com/hebergutenberg/cloud-link"
         in_entry = 0
     }
 ' "${SCRIPT_DIR}/nectarlink.desktop" > "${STAGE_DIR}/nectarlink.desktop"
@@ -161,7 +161,7 @@ fi
 # Nightlies get none: GitHub's newest pre-release is usually the canary, so
 # "latest-pre" would move a Nightly onto canaries. The app's own updater
 # keeps Nightlies current.
-REPOSITORY="${GITHUB_REPOSITORY:-thtbee/nectarlink}"
+REPOSITORY="${GITHUB_REPOSITORY:-hebergutenberg/cloud-link}"
 case "${VERSION}" in
     *+canary*) update_tag="canary" ;;
     *-*) update_tag="" ;;
