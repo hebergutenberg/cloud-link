@@ -1,6 +1,6 @@
-# Two PCs Together
+﻿# Two PCs Together
 
-NectarLink isn't only for a phone and a PC. Two PCs, Windows, Mac or Linux in any mix, pair with each other the same way and work together with no phone involved.
+Cloud Link isn't only for a phone and a PC. Two PCs, Windows, Mac or Linux in any mix, pair with each other the same way and work together with no phone involved.
 
 ## Pairing two PCs
 

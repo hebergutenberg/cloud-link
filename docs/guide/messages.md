@@ -1,4 +1,4 @@
-# Messages
+﻿# Messages
 
 The **Messages** page on your PC brings together your phone's SMS and MMS text threads alongside **Unified Conversations** from RCS, WhatsApp, Telegram, Signal, and other messaging apps. You can read threads, search contacts, send texts and image attachments, and copy verification codes from one inbox.
 
@@ -22,12 +22,12 @@ The **Messages** page on your PC brings together your phone's SMS and MMS text t
 1. Click **Messages** in the left navigation bar on your PC.
 2. The left pane lists your conversations ordered by most recent activity:
    - **SMS and MMS threads** are synced directly from your phone's system telephony database, including group MMS conversations and inline picture attachments.
-   - **Unified Conversations** capture incoming messages from chat apps that use Android's `MessagingStyle` notification format (such as Google Messages RCS, WhatsApp, Telegram, Signal, Discord, and Slack). Each thread badge shows which app it belongs to. NectarLink automatically deduplicates SMS notifications against the system SMS provider so texts never appear twice. You can hide third-party chat apps from Messages in **Settings › Messages › Show chat apps in Messages** (keeping SMS, RCS from your phone's SMS app, and all notifications).
+   - **Unified Conversations** capture incoming messages from chat apps that use Android's `MessagingStyle` notification format (such as Google Messages RCS, WhatsApp, Telegram, Signal, Discord, and Slack). Each thread badge shows which app it belongs to. Cloud Link automatically deduplicates SMS notifications against the system SMS provider so texts never appear twice. You can hide third-party chat apps from Messages in **Settings › Messages › Show chat apps in Messages** (keeping SMS, RCS from your phone's SMS app, and all notifications).
 3. When chat apps are present, chips at the top of the list filter conversations by app. The search box filters threads by contact name, phone number, app, or message text. Chinese names match their pinyin too (`zs` or `zhangsan` for 张三).
 
 ### Sending Texts and Replying to Chat Apps
 
-1. Select any conversation in the list to open its message history on the right. It always opens at the latest message, and so does a message you send. If you scroll up, it keeps your place as new messages arrive. Clicking the notification for a text opens its conversation here (on the right phone) with that message ringed for a moment. Copy a message's text with the copy button that shows beside it when you point at it. What you've read on the PC stops showing as unread there (and stops counting in the badge on **Messages** in the left rail, which counts texts that came in and aren't read on the PC yet), though the phone keeps its own count unless NectarLink is its default SMS app.
+1. Select any conversation in the list to open its message history on the right. It always opens at the latest message, and so does a message you send. If you scroll up, it keeps your place as new messages arrive. Clicking the notification for a text opens its conversation here (on the right phone) with that message ringed for a moment. Copy a message's text with the copy button that shows beside it when you point at it. What you've read on the PC stops showing as unread there (and stops counting in the badge on **Messages** in the left rail, which counts texts that came in and aren't read on the PC yet), though the phone keeps its own count unless Cloud Link is its default SMS app.
 2. Click the message composer at the bottom, type your message, and press **Enter** to send (or `Shift+Enter` to insert a new line).
    - In an **SMS/MMS thread**, your phone sends the text through your cellular carrier (automatically splitting long messages into multi-part SMS when needed) and writes the sent message to your phone's SMS database.
    - In a **Unified Conversation** (such as WhatsApp or Signal), your phone sends the reply through that app's active `RemoteInput` notification channel.
@@ -65,20 +65,20 @@ Right-click a conversation (or press and hold on a touch screen) for what you ca
 
 **Select** (the check button above the list, and at the top of an open conversation) lets you choose several: **Ctrl+click** (**Cmd+click** on a Mac) toggles one, **Shift+click** selects everything from the last one you clicked, and once something is selected a plain click toggles too. **Ctrl+A** (**Cmd+A**) selects all, and **Esc** lets go. A toolbar shows how many are selected and offers what applies: for conversations **Mark as unread**, **Archive** (or **Unarchive** when all of them are archived; neither for a mix) and **Delete**; for messages **Copy text**, **Mark as unread** and **Delete**. Right-click on one that is part of the selection to act on the whole selection.
 
-**On the phone too, with `Elevated`.** Android lets only the default messaging app change the phone's messages, but with the `Elevated` helper running NectarLink can do these there as well:
+**On the phone too, with `Elevated`.** Android lets only the default messaging app change the phone's messages, but with the `Elevated` helper running Cloud Link can do these there as well:
 
 - **Mark as unread** marks the conversation's latest received text unread on the phone, or each received message you chose. Only with **Sync read state with the phone** on (it's off by default); with it off, it stays on this PC. Some messaging apps keep their own read state and don't follow, AOSP Messaging for one.
 - **Delete** asks every time: **Delete here and on the phone** (it can't be undone) or **Remove from this PC only**. **Cancel** deletes nothing. A conversation is deleted on the phone only up to the newest text the PC showed, so a text that just arrived stays. Conversations from chat apps aren't in the phone's messages, so they're only removed from the PC.
-- If the phone couldn't delete, NectarLink says **Couldn't delete on the phone** and why, and still removes it from this PC.
+- If the phone couldn't delete, Cloud Link says **Couldn't delete on the phone** and why, and still removes it from this PC.
 
 In the conversation list, the **badge** counts new texts, the ones the phone has a notification for. A conversation that is only unread, left so on the phone or marked here, is shown **bold** with no badge.
 
-What NectarLink keeps on this PC:
+What Cloud Link keeps on this PC:
 
 - A conversation you delete from the PC is hidden up to its latest message. **A text that arrives later brings it back**, with only the messages that are newer, in the list even if it was archived. A message you delete stays hidden when the list is read again.
 - Deleted conversations don't count in the badge on **Messages** or on Home, and neither does one you marked unread: it's only shown bold, like on the phone. Archived conversations do count.
 - A conversation from a chat app (a **Unified Conversation**) is also removed from the PC's own copy of it, when deleted. If the app sends the same messages again in a later notification, they stay hidden.
-- Marks are kept per phone, in `messages-local.json` in NectarLink's data folder, and are dropped when you unpair the phone. **Clear** next to **Cached messages** doesn't remove them. While another program holds the file, NectarLink leaves it as it is and saves once it can read it again. A damaged file is moved aside to `messages-local.json.bad`.
+- Marks are kept per phone, in `messages-local.json` in Cloud Link's data folder, and are dropped when you unpair the phone. **Clear** next to **Cached messages** doesn't remove them. While another program holds the file, Cloud Link leaves it as it is and saves once it can read it again. A damaged file is moved aside to `messages-local.json.bad`.
 
 ### Looking at a Picture
 
@@ -87,25 +87,25 @@ Click a picture in a conversation to see it whole. **Copy image** puts it on the
 ### Starting a New Conversation
 
 1. Click the **New message** button at the top of the conversation list.
-2. Type a contact's name or phone number in the **To:** field. NectarLink searches your phone's synced contacts as you type, showing matching names, phone numbers, and contact avatars. A number matches however it's written: `06 12`, `0612` and `+33 6 12` all find `+33 6 12 34 56 78`. The Mac's Contacts (see **Also use the Mac's Contacts** below) are in the same list.
+2. Type a contact's name or phone number in the **To:** field. Cloud Link searches your phone's synced contacts as you type, showing matching names, phone numbers, and contact avatars. A number matches however it's written: `06 12`, `0612` and `+33 6 12` all find `+33 6 12 34 56 78`. The Mac's Contacts (see **Also use the Mac's Contacts** below) are in the same list.
 3. Click a contact (or finish typing a phone number), write your message in the composer, and press **Enter**.
 
-To text several people, add each one in **To:**: pick them from the suggestions, or type a number and press **Enter** or a comma. Remove one with the button on its chip, or with **Backspace**. Two or more people get one group text (MMS), up to 20, so everyone sees the replies. Replies in a group conversation go to the whole group the same way. Group texts need NectarLink 0.1.7 or later on the phone; with an older one, **To:** takes one person and group conversations can't be answered from the PC.
+To text several people, add each one in **To:**: pick them from the suggestions, or type a number and press **Enter** or a comma. Remove one with the button on its chip, or with **Backspace**. Two or more people get one group text (MMS), up to 20, so everyone sees the replies. Replies in a group conversation go to the whole group the same way. Group texts need Cloud Link 0.1.7 or later on the phone; with an older one, **To:** takes one person and group conversations can't be answered from the PC.
 
 ### Texting from a Link (Linux)
 
-On Linux, NectarLink can be the app that opens text links. Click an `sms:` link on a web page or in another app and **Messages** opens with a new text to that number, or with your conversation with it if you have one. Text the link carries (`sms:+15105550101?body=See%20you`) is in the box; nothing goes out until you send it, and something you'd already typed there stays as it is. A link to several numbers starts a group text. `smsto:` links work the same way.
+On Linux, Cloud Link can be the app that opens text links. Click an `sms:` link on a web page or in another app and **Messages** opens with a new text to that number, or with your conversation with it if you have one. Text the link carries (`sms:+15105550101?body=See%20you`) is in the box; nothing goes out until you send it, and something you'd already typed there stays as it is. A link to several numbers starts a group text. `smsto:` links work the same way.
 
-To make NectarLink the app for text links:
+To make Cloud Link the app for text links:
 
-- **GNOME**: open **Settings › Apps › Default Apps** and pick **NectarLink** for SMS.
-- **Any desktop**: run `xdg-mime default nectarlink.desktop x-scheme-handler/sms` (and the same with `x-scheme-handler/smsto`).
+- **GNOME**: open **Settings › Apps › Default Apps** and pick **Cloud Link** for SMS.
+- **Any desktop**: run `xdg-mime default Cloud Link.desktop x-scheme-handler/sms` (and the same with `x-scheme-handler/smsto`).
 
-The text starts on the phone you have open in NectarLink when that phone can text from the PC, or else on one that can, a connected one first. If none can, NectarLink opens and says so. A link NectarLink can't read whole, such as one with letters or extra settings in the number, is ignored.
+The text starts on the phone you have open in Cloud Link when that phone can text from the PC, or else on one that can, a connected one first. If none can, Cloud Link opens and says so. A link Cloud Link can't read whole, such as one with letters or extra settings in the number, is ignored.
 
 ### One-Time Codes
 
-When an SMS or chat message contains a verification code, NectarLink displays a **Copy code** button right inside the message bubble (and copies it automatically if **Copy one-time codes** is turned on in **Settings › Clipboard**). A code copied automatically comes off the clipboard after 45 seconds unless anything was copied since (**Clear copied codes**). On Windows, the **Type latest code** shortcut types the newest code into the field you're in instead (see [Notifications](notifications.md)).
+When an SMS or chat message contains a verification code, Cloud Link displays a **Copy code** button right inside the message bubble (and copies it automatically if **Copy one-time codes** is turned on in **Settings › Clipboard**). A code copied automatically comes off the clipboard after 45 seconds unless anything was copied since (**Clear copied codes**). On Windows, the **Type latest code** shortcut types the newest code into the field you're in instead (see [Notifications](notifications.md)).
 
 ## What the Options Do
 
@@ -123,12 +123,12 @@ When an SMS or chat message contains a verification code, NectarLink displays a 
 - **Where data travels**: SMS threads, MMS attachments, contact records, and Unified Conversation messages are transmitted directly between your phone and PC over your end-to-end encrypted QUIC connection.
 - **Where data stays**:
   - On your **phone**, SMS and MMS messages live in Android's system telephony provider (`content://sms` and `content://mms`). Temporary staging files used when building or receiving MMS attachments are stored in the app's private cache and deleted automatically within 5 minutes.
-  - On your **PC**, Unified Conversations (`MessagingStyle` chat threads) are cached in your local SQLite database (`%LOCALAPPDATA%\Nectarlink\nectarlink.db` in `chat_threads` and `chat_messages`) and MMS image attachments are stored in `%LOCALAPPDATA%\Nectarlink\cache\images\` for up to **90 days** so conversations open without delay. Clicking **Clear** next to **Cached messages** in **Settings › Storage and privacy** removes all locally cached messages and attachments on the PC without deleting any texts on your phone.
+  - On your **PC**, Unified Conversations (`MessagingStyle` chat threads) are cached in your local SQLite database (`%LOCALAPPDATA%\Cloud Link\Cloud Link.db` in `chat_threads` and `chat_messages`) and MMS image attachments are stored in `%LOCALAPPDATA%\Cloud Link\cache\images\` for up to **90 days** so conversations open without delay. Clicking **Clear** next to **Cached messages** in **Settings › Storage and privacy** removes all locally cached messages and attachments on the PC without deleting any texts on your phone.
 
 ## Limits
 
 - **Archive is only on this PC, and so are delete and mark unread** unless the phone does them too (see above). What is only on the PC hides what the phone lists rather than removes it: if you unpair and pair again, everything is back.
-- **Changing the phone's messages needs `Elevated`, and not every phone allows it.** NectarLink reads the change back, so a phone that ignores it shows **Couldn't delete on the phone** rather than saying it's done.
+- **Changing the phone's messages needs `Elevated`, and not every phone allows it.** Cloud Link reads the change back, so a phone that ignores it shows **Couldn't delete on the phone** rather than saying it's done.
 - **Chat App Reply Window (`RemoteInput`)**: Unified Conversations from third-party apps (such as WhatsApp, Signal, or Telegram) rely on the `RemoteInput` action attached to that app's notification on Android. You can reply to a chat app conversation as long as its notification (or session action) remains active on the phone, and you cannot start a brand-new WhatsApp or Signal thread with someone who has not messaged you first.
 - **RCS Messages in Google Messages**: Android does not expose a public third-party API for reading or sending RCS messages directly through the database. RCS messages that arrive while connected appear as Unified Conversations via `MessagingStyle` notifications (supporting inline text replies), whereas messages you initiate from the **New message** composer are sent as standard SMS or MMS.
 - **Names come from your phone's contacts.** A number is matched however it's written (with or without the country code), work-profile contacts count where your phone lets them show, and a sender that is a name (such as a bank's) shows that name. Short codes and numbers that aren't saved as contacts show as numbers, even where your messaging app shows a business name it gets from elsewhere.

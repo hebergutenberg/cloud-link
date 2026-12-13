@@ -1,9 +1,9 @@
-# Clipboard
+﻿# Clipboard
 
-NectarLink shares your clipboard between your PC and your Android phone. Copy plain text, rich HTML text, an image, or a file on one device and paste it on the other, with smart action chips for links and addresses, an optional encrypted 50-item clipboard history, and automatic filtering for passwords and one-time verification codes.
+Cloud Link shares your clipboard between your PC and your Android phone. Copy plain text, rich HTML text, an image, or a file on one device and paste it on the other, with smart action chips for links and addresses, an optional encrypted 50-item clipboard history, and automatic filtering for passwords and one-time verification codes.
 
 <p align="center">
-  <img src="images/clipboard-autopaste.png" alt="Clipboard sync and smart context chips in NectarLink" width="760">
+  <img src="images/clipboard-autopaste.png" alt="Clipboard sync and smart context chips in Cloud Link" width="760">
 </p>
 
 ## What You Need
@@ -20,38 +20,38 @@ NectarLink shares your clipboard between your PC and your Android phone. Copy pl
 ### Copying on Your PC to Paste on Your Phone
 
 1. On your PC, copy any plain text, formatted HTML text, or image (`Ctrl+C`, right-click **Copy**, or `Win+Shift+S` screen snip).
-2. With **Sync clipboard** turned on in **Settings › Clipboard** (the default), NectarLink sends the copied content to your connected phone, and to other PCs paired with this one, automatically in the background.
+2. With **Sync clipboard** turned on in **Settings › Clipboard** (the default), Cloud Link sends the copied content to your connected phone, and to other PCs paired with this one, automatically in the background.
 3. On your phone, tap **Paste** in any text field or image editor.
 4. You can also send your current PC clipboard manually at any time by clicking **Send clipboard** on the PC Home screen or running **Send clipboard to phone** in the `Command Palette` (`Ctrl+Alt+Space`).
 
 ### Copying on Your Phone to Paste on Your PC
 
-Android 10 and newer block background apps from reading the system clipboard unless they run with shell privileges. NectarLink gives you two ways to send your phone's clipboard to your PC:
+Android 10 and newer block background apps from reading the system clipboard unless they run with shell privileges. Cloud Link gives you two ways to send your phone's clipboard to your PC:
 
-- **Automatic in the background (with `Elevated`)**: Once you enable `Elevated` (via Wireless Debugging in **Settings › Power and permissions** or **Settings › Clipboard › Background sync**), NectarLink's local shell helper listens for clipboard changes and sends copied text to your PC automatically as soon as you tap **Copy** in any app. Copied images go with the one-tap send below.
+- **Automatic in the background (with `Elevated`)**: Once you enable `Elevated` (via Wireless Debugging in **Settings › Power and permissions** or **Settings › Clipboard › Background sync**), Cloud Link's local shell helper listens for clipboard changes and sends copied text to your PC automatically as soon as you tap **Copy** in any app. Copied images go with the one-tap send below.
 - **One-tap manual send (at `Standard` or `Assist`)**: Without `Elevated`, you can send what you copied on your phone using any of these quick surfaces:
-  1. **Quick Settings tile**: Pull down your phone's notification shade and tap the **Send clipboard** tile. On Android 10 and newer it reads **Not connected** under its name while no PC is, and long-pressing it opens NectarLink.
+  1. **Quick Settings tile**: Pull down your phone's notification shade and tap the **Send clipboard** tile. On Android 10 and newer it reads **Not connected** under its name while no PC is, and long-pressing it opens Cloud Link.
   2. **Android share sheet**: Select text or an image in any app, tap **Share**, and choose **Send to PC** (or tap your PC's Direct Share icon).
-  3. **Home screen widget**: Tap **Send clipboard** on the NectarLink **Quick actions** widget on your Android home screen.
-  4. **Inside the NectarLink app**: Tap **Send clipboard** on the Android Home screen (or in the persistent connection notification).
-  5. **Text selection menu**: Select text in any app and tap **Send to PC** in the menu that pops up over it (on some phones it's under **⋮** or **More**). NectarLink asks once, as it does for shared text, then the text goes to your connected PCs' clipboards without copying it first, and you stay in the app. A link is offered to open on your PC instead. If none is connected, it waits and goes when your PC connects.
+  3. **Home screen widget**: Tap **Send clipboard** on the Cloud Link **Quick actions** widget on your Android home screen.
+  4. **Inside the Cloud Link app**: Tap **Send clipboard** on the Android Home screen (or in the persistent connection notification).
+  5. **Text selection menu**: Select text in any app and tap **Send to PC** in the menu that pops up over it (on some phones it's under **⋮** or **More**). Cloud Link asks once, as it does for shared text, then the text goes to your connected PCs' clipboards without copying it first, and you stay in the app. A link is offered to open on your PC instead. If none is connected, it waits and goes when your PC connects.
 
 ### Copying and Pasting Files (`Ctrl+C` / `Ctrl+V`)
 
-NectarLink bridges Windows file clipboard drops (`CF_HDROP`) with file transfers:
+Cloud Link bridges Windows file clipboard drops (`CF_HDROP`) with file transfers:
 
-- **PC to phone**: If you copy one or more files in Windows File Explorer (`Ctrl+C`) and click **Send clipboard** in NectarLink, those files are transferred straight to your phone.
-- **Phone to PC**: When **Copy received files** is enabled in **Settings › Files** (the default), small files and photos you send from your phone to your PC are saved to the folder chosen in **Settings › Files › Save received files in** (`Downloads\Nectarlink` by default) and automatically placed onto your Windows clipboard as file drops so you can press `Ctrl+V` straight into an email, chat window, document, or folder.
+- **PC to phone**: If you copy one or more files in Windows File Explorer (`Ctrl+C`) and click **Send clipboard** in Cloud Link, those files are transferred straight to your phone.
+- **Phone to PC**: When **Copy received files** is enabled in **Settings › Files** (the default), small files and photos you send from your phone to your PC are saved to the folder chosen in **Settings › Files › Save received files in** (`Downloads\Cloud Link` by default) and automatically placed onto your Windows clipboard as file drops so you can press `Ctrl+V` straight into an email, chat window, document, or folder.
 
 ### Smart Context Chips
 
-When a text clip arrives from a paired device and matches a recognizable pattern, NectarLink displays a context chip on the confirmation banner so you can act on it with one click or tap:
+When a text clip arrives from a paired device and matches a recognizable pattern, Cloud Link displays a context chip on the confirmation banner so you can act on it with one click or tap:
 
 | Detected Content | Context Chip Action |
 | :--- | :--- |
 | **Web URL (`https://...`)** | **Open**: Opens the link in your default web browser. |
 | **Street Address or Coordinates** | **Open in Maps**: Opens the address in your default maps app. |
-| **Phone Number** | **Call**: Opens the number in the NectarLink dialer (on PC) or phone dialer (on Android). |
+| **Phone Number** | **Call**: Opens the number in the Cloud Link dialer (on PC) or phone dialer (on Android). |
 | **Parcel Tracking Number** (UPS, FedEx, USPS, DHL) | **Track**: Opens the carrier tracking page for that package. |
 | **Email Address** | **Email**: Starts a new email to that address in your default mail client. |
 
@@ -78,7 +78,7 @@ Desktop and Android keep optional encrypted local **Clipboard history** for text
 - **Incognito mode** (the Shelf's header or `Settings › Clipboard`, default: **Off**): Stops this PC saving new clips to its history, and to `Timeline`, until you turn it off, even a clip that waited in the queue and goes after you turn it off. Clipboard sync carries on, and the Shelf shows a line while it's on. It's for this PC: your phone keeps its own history of the clips it gets.
 - **Maximum saved clips** and **Keep clipboard history for** (`Settings › Clipboard`, default: **50** and **1 week**): How many recent clips the PC keeps (pinned clips don't count) and how long an unpinned clip stays, from an hour to forever. When a tighter limit would delete saved clips, the app asks first and says how many.
 - **Apps kept out of clipboard history** (`Settings › Clipboard`, default: empty): Lets you list Windows apps whose copies stay out of clipboard history. Each listed app can be set to **Excluded** (never saved to clipboard history and never sent to other devices) or **History only** (never saved to clipboard history on either device, while the latest copy still syncs). A newly added app starts as **Excluded**. Pick from apps currently running with windows or browse for a `.exe` file. Windows only, because Linux, macOS, and Android 10+ do not reliably report which app made a copy.
-- **Make copied photos smaller for apps that only take PNG** (`Settings › Clipboard`, Linux only, default: **Off**): When copying a photo on Linux, NectarLink offers the original JPEG first and a PNG alongside it. Turning this on shrinks only the `image/png` copy to at most 2048 px on its longest side so apps that only request PNG (including some XWayland apps) don't stall on huge uncompressed PNG transfers. Apps that take JPEG still get the original photo.
+- **Make copied photos smaller for apps that only take PNG** (`Settings › Clipboard`, Linux only, default: **Off**): When copying a photo on Linux, Cloud Link offers the original JPEG first and a PNG alongside it. Turning this on shrinks only the `image/png` copy to at most 2048 px on its longest side so apps that only request PNG (including some XWayland apps) don't stall on huge uncompressed PNG transfers. Apps that take JPEG still get the original photo.
 - **Clipboard history** (`Settings › Storage and privacy`, default: **On**): Stores synced clips (50 recent clips for 7 days by default, and up to 128 MB of images) in an encrypted local file, with a one-click **Clear** button.
 
 ### On Android

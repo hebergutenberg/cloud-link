@@ -1,6 +1,6 @@
-# Input and Control
+﻿# Input and Control
 
-NectarLink lets you control your PC from your phone and control your phone from your PC. Use your phone as a multi-touch trackpad, gyroscope air mouse, remote keyboard, voice dictation mic, presentation clicker with a laser pointer, `Deck` macro pad, or bedside `Desk clock` display. Going the other way, type on your phone from your PC keyboard without screen mirroring, toggle phone system settings from PC Home, or lock, sleep, and wake your PC remotely.
+Cloud Link lets you control your PC from your phone and control your phone from your PC. Use your phone as a multi-touch trackpad, gyroscope air mouse, remote keyboard, voice dictation mic, presentation clicker with a laser pointer, `Deck` macro pad, or bedside `Desk clock` display. Going the other way, type on your phone from your PC keyboard without screen mirroring, toggle phone system settings from PC Home, or lock, sleep, and wake your PC remotely.
 
 <p align="center">
   <img src="images/type-on-phone.png" alt="Typing on the phone from the PC keyboard and controlling phone settings on Home" width="760">
@@ -36,25 +36,25 @@ Tap **Control PC** on the Android Home screen. The first time you open it, click
 - **Switch virtual desktops**: Swipe four fingers left or right.
 - **Search**: Tap with three fingers. **Notifications**: Tap with four fingers.
 
-  These work as on a Windows laptop's touchpad, and on Linux with the desktop's own keys. They need the PC on the newest NectarLink; macOS doesn't take them yet.
+  These work as on a Windows laptop's touchpad, and on Linux with the desktop's own keys. They need the PC on the newest Cloud Link; macOS doesn't take them yet.
 - **Click and drag**: Double-tap and hold with one finger, then drag.
 - **Zoom the PC's screen**: The small pill at the pad's top corner zooms the whole PC monitor with its magnifier, for when you're too far away to read it. Tap the magnifying glass with a plus to zoom in a step (1.5x, 2x, 3x, 4x, 6x, 8x), the one with a minus to zoom out, and the struck-through one to go back to normal size. While it's zoomed, the view follows the pointer, so move a finger on the pad to look around. This is the PC's own screen, not the zoom inside a mirror window; **Zoom** with two fingers above still zooms the app under the pointer.
-  - **Windows**: the whole screen zooms smoothly around the pointer. If Windows doesn't let NectarLink do that, it steps Windows' own Magnifier instead (as `Win`+`Plus`, `Win`+`Minus` and `Win`+`Esc` do).
+  - **Windows**: the whole screen zooms smoothly around the pointer. If Windows doesn't let Cloud Link do that, it steps Windows' own Magnifier instead (as `Win`+`Plus`, `Win`+`Minus` and `Win`+`Esc` do).
   - **Linux**: on GNOME it turns on Accessibility › Zoom and sets how far it zooms; on KDE Plasma it uses the desktop's Zoom effect, which has to be on (it is by default). Other desktops don't show the pill.
   - **macOS** doesn't take input from the phone yet, so there's no pill.
 
-  The pill only shows when the PC can zoom. If it answers that it can't right now (KDE with its Zoom effect off, for example), the pill says **Zoom isn't available on this PC**. It works under the same **Remote input** permission as the rest of the touchpad, and zooming goes back to normal when NectarLink on the PC quits.
+  The pill only shows when the PC can zoom. If it answers that it can't right now (KDE with its Zoom effect off, for example), the pill says **Zoom isn't available on this PC**. It works under the same **Remote input** permission as the rest of the touchpad, and zooming goes back to normal when Cloud Link on the PC quits.
 
 #### Air Mouse Mode
 
-- Hold your thumb on the center pad and tilt your phone in the air, or turn **Keep aiming** on below the pad so you can move the pointer and click **Left** and **Right** with one hand without holding the pad. NectarLink reads your phone's gyroscope with hand-tremor filtering to move the PC cursor accurately where you point, and turns **Keep aiming** off automatically when you leave the app or lock the phone.
+- Hold your thumb on the center pad and tilt your phone in the air, or turn **Keep aiming** on below the pad so you can move the pointer and click **Left** and **Right** with one hand without holding the pad. Cloud Link reads your phone's gyroscope with hand-tremor filtering to move the PC cursor accurately where you point, and turns **Keep aiming** off automatically when you leave the app or lock the phone.
 - Tap the pad while holding to left-click, and release the pad to park the cursor. Tap with two fingers to right-click.
-- Drag two fingers on the pad to scroll, up and down or sideways, or drag the scroll wheel strip beside the pad. The cursor holds still while you scroll. (If your phone does not have a gyroscope sensor, NectarLink lets you know and suggests Touchpad mode.)
+- Drag two fingers on the pad to scroll, up and down or sideways, or drag the scroll wheel strip beside the pad. The cursor holds still while you scroll. (If your phone does not have a gyroscope sensor, Cloud Link lets you know and suggests Touchpad mode.)
 
 #### Keyboard and Voice Dictation
 
 - **Remote Keyboard**: Tap **Keyboard** to open your phone's soft keyboard and type straight into the focused window on your PC. Above the keyboard sits a scrollable bar of PC modifier and special keys: **`Ctrl`**, **`Alt`**, **`Shift`**, **`Win`**, **`Esc`**, **`Tab`**, **Arrow keys**, **`Home`**, **`End`**, **`PgUp`**, **`PgDn`**, **`Del`**, **`Copy`**, and **`Paste`**. Tap a modifier key (`Ctrl`, `Alt`, `Shift`, `Win`) to latch it for the next keystroke.
-- **Voice Dictation**: Tap or hold **Dictate** and speak. NectarLink uses your phone's speech recognizer (on-device recognition where available) to stream live partial transcripts and type the finished sentence directly into the active text field on your PC.
+- **Voice Dictation**: Tap or hold **Dictate** and speak. Cloud Link uses your phone's speech recognizer (on-device recognition where available) to stream live partial transcripts and type the finished sentence directly into the active text field on your PC.
 
 #### Presentation Remote and Laser Pointer
 
@@ -62,7 +62,7 @@ Switch to **Presentation** mode when giving a talk or slideshow:
 
 - Tap **Next slide** or **Previous** to step through slides. While the Presentation screen is open on your phone, your phone's physical **Volume Up** and **Volume Down** buttons also advance or go back a slide without looking at the screen.
 - Tap **Start show** (`F5`), **End show** (`Esc`), or **Black screen** (`B`) to control PowerPoint, Google Slides, Keynote Web, or PDF presenters.
-- **Hold for laser pointer**: Press and hold the laser button to project a bright, accent-colored laser dot overlay onto your PC monitor that follows how you tilt your phone (via gyroscope) or drag your finger. On Linux with Wayland the dot needs NectarLink running on X11 for now (see [Known Limitations](known-limitations.md#on-linux)).
+- **Hold for laser pointer**: Press and hold the laser button to project a bright, accent-colored laser dot overlay onto your PC monitor that follows how you tilt your phone (via gyroscope) or drag your finger. On Linux with Wayland the dot needs Cloud Link running on X11 for now (see [Known Limitations](known-limitations.md#on-linux)).
 
 #### Screen Mode
 
@@ -99,7 +99,7 @@ When your phone is sitting on a stand next to your monitor and you just want to 
 
 To send a message with Enter, turn on **Enter sends messages** in PC **Settings › Screen**. Enter then presses the app's Send button, even in apps whose own Enter makes a new line, and **Shift+Enter** or **Ctrl+Enter** makes a new line. It works the same in mirroring and app windows and with the mouse over the screen edge, and needs `Assist` on the phone. Without `Assist`, Enter stays Enter. `Assist` finds the Send button by its name in the app, so in an app where it can't find one, Enter types a new line as before.
 
-With `Assist` running on the phone (including with **Assist only while a PC uses the phone**), NectarLink hides the phone's on-screen keyboard while you type from the PC (through **Type on phone**, screen mirroring, or the mouse over the screen edge) so more of the screen stays visible. The keyboard comes back as soon as you stop typing, close mirroring, leave the phone's screen, disconnect, or after 30 seconds without keys from the PC. Turn off **Hide the phone's keyboard while typing from your PC** in Android **Settings › Power and permissions** if you prefer to keep it showing.
+With `Assist` running on the phone (including with **Assist only while a PC uses the phone**), Cloud Link hides the phone's on-screen keyboard while you type from the PC (through **Type on phone**, screen mirroring, or the mouse over the screen edge) so more of the screen stays visible. The keyboard comes back as soon as you stop typing, close mirroring, leave the phone's screen, disconnect, or after 30 seconds without keys from the PC. Turn off **Hide the phone's keyboard while typing from your PC** in Android **Settings › Power and permissions** if you prefer to keep it showing.
 
 #### Your PC's mouse on the phone, over the screen edge (Windows)
 
@@ -112,7 +112,7 @@ With the phone on a stand beside your monitor, the PC's mouse can go over the ed
 
 While it's on the phone, Android's pointer acceleration is off on Android 16 and newer (it's given back after), and on Android 15 the phone evens it out itself, so the PC can follow the pointer. Android 14 and older speed the pointer up with fast moves, and Android 13 and older can't tell the PC where it is, so there the mouse comes back only once the pointer can't be anywhere but the edge facing the PC: if it doesn't come back at once, push a little more.
 
-While the mouse is on the phone, the PC's cursor is out of sight, so only the phone's pointer shows. It's held still in the middle of the screen it left, so Windows never stops a move at the edge, and when you return it shows again at the edge you came back from, at the same height. To keep it showing in the middle instead, turn off **Hide the PC pointer while it's on the phone** on the phone's card in **Settings › Control**. Only NectarLink's own small window under the held cursor hides it, so it shows again whatever happens: the mouse coming back, the phone disconnecting, the lock screen or Ctrl+Alt+Del, or NectarLink closing or crashing.
+While the mouse is on the phone, the PC's cursor is out of sight, so only the phone's pointer shows. It's held still in the middle of the screen it left, so Windows never stops a move at the edge, and when you return it shows again at the edge you came back from, at the same height. To keep it showing in the middle instead, turn off **Hide the PC pointer while it's on the phone** on the phone's card in **Settings › Control**. Only Cloud Link's own small window under the held cursor hides it, so it shows again whatever happens: the mouse coming back, the phone disconnecting, the lock screen or Ctrl+Alt+Del, or Cloud Link closing or crashing.
 
 While a mouse button is held, or the move comes from a pen or touch screen, the mouse stays on the PC, so dragging a window or a selection to that edge doesn't take it over.
 
@@ -145,7 +145,7 @@ The pointer crosses the tablet's screen about as fast as it crosses a PC's. Both
    - Live tiles update in real time to show whether PC media is **Playing** or **Paused**, the current speaker volume percentage, and whether your PC microphone is **Muted** or **Live**.
 2. **Customizing `Deck` on your PC**: Click **Deck** in the left navigation bar on your PC.
    - Drag and drop tiles to reorder them, add new pages, and customize each tile's label, icon, and color.
-   - Give a tile your own picture: in its editor, click **Choose…** next to **Picture** and pick an image (PNG, JPEG, BMP, GIF or WebP, up to 20 MB). NectarLink crops it to a square and makes it small, and the phone shows it instead of the icon. **Remove** brings the icon back.
+   - Give a tile your own picture: in its editor, click **Choose…** next to **Picture** and pick an image (PNG, JPEG, BMP, GIF or WebP, up to 20 MB). Cloud Link crops it to a square and makes it small, and the phone shows it instead of the icon. **Remove** brings the icon back.
    - Choose from built-in tile types: **Play / Pause**, **Previous**, **Next**, **Volume up / down / mute**, **Microphone mute**, **Lock PC**, **Show desktop**, **Switch window**, **Screenshot**, **Zoom in**, **Zoom out** and **Magnifier off** (the PC's screen magnifier, as on the touchpad; not on Mac), **Keyboard shortcut** (any custom hotkey combo), **Open web link**, **Type text snippet**, **Launch application** (`.exe` or `.lnk`), **Run shell command**, **Restart PC** or **Shut down PC**.
    - **Macro (several actions)** runs up to 16 of those actions in a row, with a wait of up to 10 seconds after each (30 in all). Add steps, set what each one does, and move them up or down. A step that fails is skipped and the rest still run.
    - **On / off (two actions in turn)** runs one action to turn something on and another to turn it off, in turn with each press, like turning monitors off and on or an idle inhibitor. The tile on the phone stays lit while it's on, and the PC remembers which are on after a restart. Each side is one of the plain actions above; a side with a shell command needs **Run Deck shell commands** too.
@@ -174,7 +174,7 @@ With two or more players, the list button on the card shows them all under the o
 
 For a calmer card that keeps the app's colors instead of the artwork's, turn on **Plain Now playing** in **Settings › Sound and media**.
 
-To have one thing play at a time, turn on **Play one at a time** in **Settings › Sound and media**: pressing Play in NectarLink then pauses whatever else plays on the PC and your phones.
+To have one thing play at a time, turn on **Play one at a time** in **Settings › Sound and media**: pressing Play in Cloud Link then pauses whatever else plays on the PC and your phones.
 
 ### 4. Phone Controls on PC Home
 
@@ -202,7 +202,7 @@ Put your phone on a stand or charger and tap **Desk clock** on your PC's card on
 
 #### Charging limits
 
-Older phones can't stop charging at 80% by themselves, and Android doesn't let an app stop charging (that takes root or the phone maker's own tools). NectarLink reminds you instead. Turn on **Battery limit alerts** in **Settings › Battery and background** or in Desk clock's **Customize**. They're off until you do.
+Older phones can't stop charging at 80% by themselves, and Android doesn't let an app stop charging (that takes root or the phone maker's own tools). Cloud Link reminds you instead. Turn on **Battery limit alerts** in **Settings › Battery and background** or in Desk clock's **Customize**. They're off until you do.
 
 - **Unplug alert** (70 to 95%, 80% by default): once the phone reaches it on a charger, **Unplug your phone** with **Snooze 15 min** and **Dismiss**. It comes once, not again while the phone holds there, and again only after you unplug or it drops 5% below. Snooze reminds you once more after 15 minutes if it's still plugged in.
 - **Plug in alert** (10 to 30%, 20% by default): once the phone gets down to it off the charger, **Plug in your phone**. It comes again after you charge or it climbs 10% past it.
@@ -210,7 +210,7 @@ Older phones can't stop charging at 80% by themselves, and Android doesn't let a
 - **Also alert on your PC** (on by default): the phone sends its limits, and your PCs alert at the same levels instead of their own, with a toast and a pill on the phone's card on Home.
 - With Desk clock open, the alert shows there as a pill under the time instead of a notification: **Unplug** in your theme's color, **Plug in** in amber, and 10% or less in red. Tap it to put it away.
 
-The alerts come while NectarLink runs on the phone. To turn off their sound only, use Android's notification settings for NectarLink (**Battery limits**).
+The alerts come while Cloud Link runs on the phone. To turn off their sound only, use Android's notification settings for Cloud Link (**Battery limits**).
 
 ### 6. Lock, Sleep, Find My Device, and Wake-on-LAN
 
@@ -219,7 +219,7 @@ The alerts come while NectarLink runs on the phone. To turn off their sound only
 - **Screen off**: Turns the PC's screens off and leaves everything running and unlocked; move the mouse or press a key to turn them back on. Pick it in **System & power › Choose what it shows** on the phone. It's on Windows (except PCs that sleep the Modern Standby way, where turning the screen off sleeps the PC), on a Mac, and on Linux with X11, GNOME, KDE Plasma (Wayland) or niri.
 - **Wake PC (Wake-on-LAN)**: When your PC is asleep or powered off, tap **Wake** on your phone (or on the **PC at a glance** home-screen widget).
   - On the local network, your phone sends Wake-on-LAN UDP packets to every MAC and broadcast address stored for your PC during prior connections.
-  - If you have another NectarLink device online on your home LAN while you are on mobile data (**Connect over mobile data**), NectarLink can also relay the wake request through your online home device.
+  - If you have another Cloud Link device online on your home LAN while you are on mobile data (**Connect over mobile data**), Cloud Link can also relay the wake request through your online home device.
   - Check **Settings › Lock, unlock and wake › Wake from your phone** on your PC to verify whether your Windows network adapter has Wake on LAN enabled in Device Manager.
 
 #### Unlock the PC with the phone (Windows)
@@ -227,16 +227,16 @@ The alerts come while NectarLink runs on the phone. To turn off their sound only
 When the PC is locked, pick **Unlock with phone** on the lock screen and touch the fingerprint sensor on your phone. Off by default.
 
 1. On the phone, in **Settings**, turn on **Unlock this PC with your fingerprint** under that PC. It needs Android 11 or newer with a fingerprint (or another strong biometric) set up.
-2. On the PC, in **Settings › Lock, unlock and wake**, turn on **Unlock this PC with the phone** for that phone. Windows asks for an administrator once: this adds NectarLink's sign-in option to the lock screen. It needs NectarLink in its default folder, Program Files, the only place Windows loads a sign-in option from that no one else can change. Installed somewhere else, the switch stays off and says so; reinstall NectarLink without changing **Installs in** (your settings and pairings stay).
+2. On the PC, in **Settings › Lock, unlock and wake**, turn on **Unlock this PC with the phone** for that phone. Windows asks for an administrator once: this adds Cloud Link's sign-in option to the lock screen. It needs Cloud Link in its default folder, Program Files, the only place Windows loads a sign-in option from that no one else can change. Installed somewhere else, the switch stays off and says so; reinstall Cloud Link without changing **Installs in** (your settings and pairings stay).
 3. Type your Windows password there once and press **Set up**. The phone asks you to confirm with your fingerprint.
 
-You can also start from the phone while the PC is locked: tap **Unlock PC** on the PC's card on the phone's Home, or **Power** on the **PC at a glance** widget and then **Unlock PC**. The PC brings up the same fingerprint prompt, without picking NectarLink on the lock screen first.
+You can also start from the phone while the PC is locked: tap **Unlock PC** on the PC's card on the phone's Home, or **Power** on the **PC at a glance** widget and then **Unlock PC**. The PC brings up the same fingerprint prompt, without picking Cloud Link on the lock screen first.
 
 Each unlock asks for your fingerprint on the phone, which names the PC, and the account too once the phone is unlocked. It works while you're signed in and the PC is locked, not for the first sign-in after a restart, and only with the phone connected directly (the same network or USB), never through a relay. Your normal password and PIN keep working.
 
-If **Unlock PC** doesn't bring up the prompt, the phone says why: unlocking is off on one side, the phone isn't on the PC's network, the PC isn't locked, the PC needs your password once (after a restart, or when nobody has signed in with it since NectarLink started), the account on the PC isn't set up for this phone, or an unlock is already on its way. If it says the PC isn't ready, restart NectarLink on the PC. A PC still on 0.1.6 only says to lock it and use the same network.
+If **Unlock PC** doesn't bring up the prompt, the phone says why: unlocking is off on one side, the phone isn't on the PC's network, the PC isn't locked, the PC needs your password once (after a restart, or when nobody has signed in with it since Cloud Link started), the account on the PC isn't set up for this phone, or an unlock is already on its way. If it says the PC isn't ready, restart Cloud Link on the PC. A PC still on 0.1.6 only says to lock it and use the same network.
 
-The lock screen's **Unlock with phone** only asks the NectarLink installed in Program Files, running as the account that is signed in. If it says NectarLink isn't running for this account, start NectarLink and lock the PC again. If it says NectarLink is running under another account, quit it and start it normally from your own account, not with **Run as administrator**. If it says something other than the installed NectarLink answered, use your password and restart NectarLink. Each time it can't reach NectarLink, the tile writes which check failed to the Windows Application event log (source "NectarLink Unlock"), without names or passwords.
+The lock screen's **Unlock with phone** only asks the Cloud Link installed in Program Files, running as the account that is signed in. If it says Cloud Link isn't running for this account, start Cloud Link and lock the PC again. If it says Cloud Link is running under another account, quit it and start it normally from your own account, not with **Run as administrator**. If it says something other than the installed Cloud Link answered, use your password and restart Cloud Link. Each time it can't reach Cloud Link, the tile writes which check failed to the Windows Application event log (source "Cloud Link Unlock"), without names or passwords.
 
 How it's kept: the PC stores your password encrypted, and the key to it lives only on the phone, inside its secure hardware, where it needs your fingerprint for every use. A new fingerprint on the phone, turning the switch off on either side, or unpairing ends it; change your Windows password and you set it up again. Five failed tries in 15 minutes pause it for 15 minutes: **Cancel** on the phone, too many wrong fingers, or a prompt nobody answered. A prompt the phone closed by itself doesn't count. Microsoft accounts that have no password (Windows Hello PIN only) can't use it.
 

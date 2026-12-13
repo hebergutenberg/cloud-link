@@ -1,6 +1,6 @@
-# Notifications
+﻿# Notifications
 
-NectarLink mirrors your phone's notifications to your PC in real time. You can read alerts, reply inline to messages, trigger notification action buttons, track live delivery or timer progress, copy one-time verification codes with one click, and dismiss notifications on both devices at once.
+Cloud Link mirrors your phone's notifications to your PC in real time. You can read alerts, reply inline to messages, trigger notification action buttons, track live delivery or timer progress, copy one-time verification codes with one click, and dismiss notifications on both devices at once.
 
 <p align="center">
   <img src="images/notifications-grouped.png" alt="Phone notifications grouped by app on the PC Home screen" width="760">
@@ -21,7 +21,7 @@ NectarLink mirrors your phone's notifications to your PC in real time. You can r
 
 1. Open **Notifications** in the left navigation rail (right after **Home**), or click **See all** on the **Notifications** card on **Home**. Active notifications from your paired phones appear newest first, displaying each app's icon, title, body text, timestamp, and any attached photo or big picture. The rail icon shows a badge with the number of notifications that came since you last looked: opening **Notifications**, or opening a notification here or from its pop-up, counts as looking, and it stays that way after a restart. To count everything still on the phone instead, set **Badge counts** to **Everything on the phone** in **Settings › Notifications**.
 2. When you have more than one phone paired, each item shows its phone's name, and filter chips at the top let you view all phones together or pick one phone. Use the search box (`Ctrl+F`) to filter by app, title, text, or phone name.
-3. When an app posts multiple notifications, NectarLink groups them under a collapsible app header showing the count. Click **+N more** or **Show less** to expand or collapse that app's alerts, or click **Clear N** to dismiss all notifications from that app at once.
+3. When an app posts multiple notifications, Cloud Link groups them under a collapsible app header showing the count. Click **+N more** or **Show less** to expand or collapse that app's alerts, or click **Clear N** to dismiss all notifications from that app at once.
 4. Click the `x` button on any notification (or focus it with Tab or the Up and Down arrow keys and press `Delete`) to clear it. Click the copy icon to copy a notification's text, or click **Clear all** at the top of the page to clear every notification (or every notification from the phone you filtered to). It asks first, and it stays hidden while you search. Dismissals synchronize both ways: clearing a notification on your PC removes it from your phone's notification shade, and swiping it away on your phone removes it from your PC. After you dismiss a notification, group, or feed on the PC, a brief **Undo** bar lets you restore it locally if you clicked by mistake.
 5. Click a notification card on your PC while `Elevated` is active (on Android 11+) to open that phone app directly on your PC in its own `app window`. On Android 12 or newer, the window opens on the notification's own conversation or screen, as tapping it on the phone would, and a notification that a tap would clear is cleared from the phone. If that app's window is already open, the notification opens in it and the window comes to the front. When the app can't open it in the window (the notification is gone from the phone, or Android doesn't allow it), the window shows the app's start screen.
 
@@ -29,7 +29,7 @@ NectarLink mirrors your phone's notifications to your PC in real time. You can r
 
 1. When a notification supports direct reply (such as a chat message or email), click **Reply** on the notification card in the app or type directly into the Windows notification popup.
 2. Type your response and press **Enter** or click **Send**. Your phone sends the reply through the original app's `RemoteInput` handler immediately.
-3. Action buttons attached to the notification on your phone (such as **Mark as read**, **Archive**, **Remind me**, or **Snooze**) appear as buttons on both the Windows popup and the card in NectarLink. Click any action button to run it on the phone.
+3. Action buttons attached to the notification on your phone (such as **Mark as read**, **Archive**, **Remind me**, or **Snooze**) appear as buttons on both the Windows popup and the card in Cloud Link. Click any action button to run it on the phone.
 
 ### Live Updates, Progress Bars, and Timers
 
@@ -45,8 +45,8 @@ On a Mac, phone notifications are Mac notifications, with the phone app's icon o
 
 - Hover a notification for the phone's action buttons and **Reply** (macOS may put them under **Options**). Clearing one in Notification Center clears it on the phone too.
 - Progress, like a download or a delivery, updates the same notification in Notification Center without popping up again.
-- macOS asks once, the first time NectarLink shows one. If you choose **Don't Allow**, NectarLink shows none (they're still in the feed), and Home and **Notifications** say so, with **Turn on** to open **System Settings › Notifications**.
-- Until you've answered, and when NectarLink isn't run as an app (built from source and started from a terminal), notifications are plain ones without buttons.
+- macOS asks once, the first time Cloud Link shows one. If you choose **Don't Allow**, Cloud Link shows none (they're still in the feed), and Home and **Notifications** say so, with **Turn on** to open **System Settings › Notifications**.
+- Until you've answered, and when Cloud Link isn't run as an app (built from source and started from a terminal), notifications are plain ones without buttons.
 - With `Nectar Island`'s **Alerts** on as a floating pill, a new notification shows in the pill instead of as a notification; in the menu bar, notifications stay notifications.
 
 ### One-Time Verification Codes (OTPs)
@@ -57,8 +57,8 @@ When an incoming notification or SMS contains a 4-to-8-digit one-time verificati
   <img src="images/notifications-otp.png" alt="One-time verification code detected with a Copy code button" width="760">
 </p>
 
-1. NectarLink extracts the verification code locally on your device and adds a prominent **Copy code (`123456`)** button to both the Windows notification popup and the notification card on Home.
-2. If you turn on **Copy one-time codes** in **Settings › Clipboard**, NectarLink copies the verification code to your PC clipboard automatically as soon as it arrives and shows a brief confirmation banner so you can press `Ctrl+V` straight into your browser. After 45 seconds the code comes off the clipboard again, unless anything was copied meanwhile, the same code included; turn off **Clear copied codes** to keep it there.
+1. Cloud Link extracts the verification code locally on your device and adds a prominent **Copy code (`123456`)** button to both the Windows notification popup and the notification card on Home.
+2. If you turn on **Copy one-time codes** in **Settings › Clipboard**, Cloud Link copies the verification code to your PC clipboard automatically as soon as it arrives and shows a brief confirmation banner so you can press `Ctrl+V` straight into your browser. After 45 seconds the code comes off the clipboard again, unless anything was copied meanwhile, the same code included; turn off **Clear copied codes** to keep it there.
    - On Windows, the **Type latest code** shortcut (**Settings › Shortcuts and rules**, off by default) types the newest code from the last 2 minutes straight into the field you're in, without using the clipboard at all.
 3. One-time verification codes are never written to your clipboard history or `Timeline`, and copying an OTP on your PC never loops it back to the phone.
 
@@ -67,14 +67,14 @@ When an incoming notification or SMS contains a 4-to-8-digit one-time verificati
 If you accidentally swipe away an alert on your phone or want to check a notification from earlier in the day:
 
 1. In the **Notifications** card on PC Home, switch the filter from **Active** to **History**.
-2. NectarLink displays dismissed notifications from the last day by default (up to 300 items; longer if you choose, see below), complete with search filtering by app name or text.
+2. Cloud Link displays dismissed notifications from the last day by default (up to 300 items; longer if you choose, see below), complete with search filtering by app name or text.
 3. You can clear the history at any time, turn it off, or choose how long it stays (1 day to 30 days) in **Settings › Storage and privacy**.
 
 ### Forwarding PC Notifications to Your Phone (Optional)
 
 To get alerts from your PC on your phone, open **Settings › Notifications** on the PC and turn on **Forward PC notifications**. It's **off by default**. What it sends depends on the PC:
 
-- **Linux**: other apps' desktop notifications, such as calendar reminders or chat messages, read from the session's notification service. NectarLink's own notifications and passing ones (like volume changes) are left out.
+- **Linux**: other apps' desktop notifications, such as calendar reminders or chat messages, read from the session's notification service. Cloud Link's own notifications and passing ones (like volume changes) are left out.
 - **Windows and macOS**: only your automations' alerts. When a rule in **Settings › Shortcuts and rules** runs, the phone shows what ran and why for about 10 seconds. Other apps' notifications aren't read on these systems yet.
 
 They arrive on connected phones in the **PC notifications** channel.
@@ -83,7 +83,7 @@ They arrive on connected phones in the **PC notifications** channel.
 
 Your phone can keep its notifications from a PC while you're away from it, so they don't pop up on a screen nobody is watching. It's set on the phone, for each PC:
 
-1. In NectarLink on the phone, open **Settings** and tap the PC under **Your devices**.
+1. In Cloud Link on the phone, open **Settings** and tap the PC under **Your devices**.
 2. Under **When you're away from <PC>**, turn on **Hide notifications while I'm away**.
 3. Pick **How near**:
    - **In the same room**: the phone listens for the PC's Bluetooth signal. Needs Android 12 or newer, the **Nearby devices** permission, and a PC that can send the signal (Windows, Linux with BlueZ, or a Mac).
@@ -98,16 +98,16 @@ On the PC, **Settings › Notifications › Don't receive while your phone is aw
 
 All notification settings live in **Settings › Notifications** (and **Settings › Clipboard** / **Settings › Storage and privacy**) on the PC:
 
-- **Follow phone Do not disturb** (`Settings › Notifications`, default: **Off**): When turned on, your PC silences popup toasts whenever your phone is in Do Not Disturb mode. Notifications still arrive quietly in the NectarLink feed so you can read them when you want. Incoming calls (phone calls and calls in apps like Telegram) follow your phone the same way: a call your phone's Do Not Disturb lets through, such as a starred contact or a repeat caller if you allow those, still pops up on the PC, and the rest only show on Home and in your missed calls.
+- **Follow phone Do not disturb** (`Settings › Notifications`, default: **Off**): When turned on, your PC silences popup toasts whenever your phone is in Do Not Disturb mode. Notifications still arrive quietly in the Cloud Link feed so you can read them when you want. Incoming calls (phone calls and calls in apps like Telegram) follow your phone the same way: a call your phone's Do Not Disturb lets through, such as a starred contact or a repeat caller if you allow those, still pops up on the PC, and the rest only show on Home and in your missed calls.
 - **Badge counts** (`Settings › Notifications`, default: **New since you looked**): What the badge on **Notifications** in the left rail counts. **New since you looked** counts what came since you last opened **Notifications** or a notification; **Everything on the phone** counts every notification still on the phone that you can clear.
-- **Keep pop-ups paused after a restart** (`Settings › Notifications`, default: **Off**): **Pause pop-ups** on Home normally lasts until NectarLink quits. With this on, it stays paused through restarts until you press **Resume pop-ups**.
+- **Keep pop-ups paused after a restart** (`Settings › Notifications`, default: **Off**): **Pause pop-ups** on Home normally lasts until Cloud Link quits. With this on, it stays paused through restarts until you press **Resume pop-ups**.
 - **Media during notification sounds** (`Settings › Notifications`, default: **Nothing**): When a notification makes a sound on your phone, music or video playing on the PC pauses (**Pause**) or its volume goes down to a quarter (**Lower the volume**), and comes back a moment after the last sound. The phone only says so for notifications that really made a sound: not silent ones, not ones Do Not Disturb holds back, and not while the ringer is on vibrate or silent. During a call, **Media during calls** decides instead. The PC only does it for notifications it would pop up, so an app set to **No pop-ups**, paused pop-ups and **Quiet while this PC is locked** leave the media alone. Needs Android 10 or later on the phone.
 - **Notification profile on Home**: From the Phone Controls card on PC Home, you can switch your phone's notification profile between **All**, **Priority only** (Do Not Disturb), and **Silent**.
 - **Forward PC notifications** (`Settings › Notifications`, default: **Off**): Sends the PC's alerts to connected phones. On Linux that's other apps' notifications; on Windows and macOS only your automations' alerts (see above).
 - **Quiet hours** (`Settings › Notifications`): Opens Windows **System › Notifications** settings so you can configure automatic Focus / Do Not Disturb schedules on Windows 11.
 - **Per-app notification rules** (`Settings › Notifications`): Every phone app that has sent at least one notification appears in an alphabetical list with its icon and a three-way selector:
-  - **Show** (default): Shows a Windows popup toast and lists the alert in the NectarLink feed.
-  - **No pop-ups**: Suppresses Windows popup toasts for that app while keeping its notifications visible inside the NectarLink feed.
+  - **Show** (default): Shows a Windows popup toast and lists the alert in the Cloud Link feed.
+  - **No pop-ups**: Suppresses Windows popup toasts for that app while keeping its notifications visible inside the Cloud Link feed.
   - **Hide**: Completely blocks notifications from that app on your PC. The phone keeps them to itself: they aren't sent to this PC at all, nor are that app's chats.
   - Each app shows its icon from the last notification it sent, kept on the PC between runs, or its first letter until one arrives.
   - To take an app off the list (one you uninstalled, say), right-click it, or press and hold on a touch screen, and choose **Remove from list**. From the keyboard, Tab to the app and press the Menu key or `Shift+F10`. Its rule goes with it. If it sends a notification again, it comes back as a new entry set to **Show**.
@@ -120,11 +120,11 @@ All notification settings live in **Settings › Notifications** (and **Settings
 ## Data and Privacy
 
 - **Where data travels**: Notification payloads, app icons, and inline images travel directly between your phone and PC over your end-to-end encrypted QUIC session.
-- **Where data stays**: Active notifications are held in memory while current (up to 200 active notifications). If **Notification history** is enabled on the PC, dismissed notifications are stored locally in `%LOCALAPPDATA%\Nectarlink\notification-history.json` (and per-app rules in `notification-rules.json`) and cached inline images are kept in `%LOCALAPPDATA%\Nectarlink\cache\images\` for as long as you chose to keep history (a day by default; images a day longer), then automatically purged. No notification history is duplicated on the phone.
+- **Where data stays**: Active notifications are held in memory while current (up to 200 active notifications). If **Notification history** is enabled on the PC, dismissed notifications are stored locally in `%LOCALAPPDATA%\Cloud Link\notification-history.json` (and per-app rules in `notification-rules.json`) and cached inline images are kept in `%LOCALAPPDATA%\Cloud Link\cache\images\` for as long as you chose to keep history (a day by default; images a day longer), then automatically purged. No notification history is duplicated on the phone.
 - **OTP protection**: Notifications containing one-time verification codes are excluded from clipboard history and `Timeline` storage. Neither the Android app nor the `Elevated` shell helper ever logs notification text to `logcat` or disk logs.
 
 ## Limits
 
-- **Android 15+ Enhanced Confirmation Mode (`RECEIVE_SENSITIVE_NOTIFICATIONS`)**: Starting in Android 15, the operating system redacts the text of notifications that appear to contain two-factor authentication codes from untrusted notification listeners. To receive sensitive notification text and OTPs on Android 15 and newer, enable the `Elevated` power level once; NectarLink's shell helper automatically grants `RECEIVE_SENSITIVE_NOTIFICATIONS` to NectarLink.
-- **OEM Background Restrictions**: If your phone manufacturer puts NectarLink to sleep in the background, notifications may be delayed until you wake the phone screen. Follow the per-OEM steps in [Troubleshooting](troubleshooting.md) to set NectarLink's battery usage to **Unrestricted**.
+- **Android 15+ Enhanced Confirmation Mode (`RECEIVE_SENSITIVE_NOTIFICATIONS`)**: Starting in Android 15, the operating system redacts the text of notifications that appear to contain two-factor authentication codes from untrusted notification listeners. To receive sensitive notification text and OTPs on Android 15 and newer, enable the `Elevated` power level once; Cloud Link's shell helper automatically grants `RECEIVE_SENSITIVE_NOTIFICATIONS` to Cloud Link.
+- **OEM Background Restrictions**: If your phone manufacturer puts Cloud Link to sleep in the background, notifications may be delayed until you wake the phone screen. Follow the per-OEM steps in [Troubleshooting](troubleshooting.md) to set Cloud Link's battery usage to **Unrestricted**.
 - **Chat App History**: Notification mirroring captures alerts that arrive while your phone and PC are connected (or recently active in the phone's shade). Full historical message databases for third-party encrypted chat apps (such as Signal or WhatsApp) are sandboxed by Android and cannot be read retroactively.

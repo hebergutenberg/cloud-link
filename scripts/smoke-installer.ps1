@@ -20,7 +20,7 @@ if (-not $Setup) {
     if ($match) { $Setup = $match.FullName }
 }
 if (-not $Setup -or -not (Test-Path $Setup)) { throw "no setup installer found to test under target\package" }
-$dir = Join-Path $env:ProgramFiles 'Nectarlink'
+$dir = Join-Path $env:ProgramFiles 'Cloud Link'
 $exe = Join-Path $dir 'nectarlink-desktop.exe'
 $uninstallKey = 'HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\Nectarlink'
 $shortcut = Join-Path $env:ProgramData 'Microsoft\Windows\Start Menu\Programs\Cloud Link.lnk'
@@ -153,7 +153,7 @@ Check "the update task is gone" ($null -eq (UpdateTask))
 # passes it: /D last and unquoted. Its parent doesn't exist, so setup
 # creates both and locks them like Program Files.
 $top = 'C:\nl smoke'
-$custom = Join-Path $top 'Apps\Nectarlink'
+$custom = Join-Path $top 'Apps\Cloud Link'
 $customExe = Join-Path $custom 'nectarlink-desktop.exe'
 $reg = 'HKLM:\Software\Nectarlink'
 function Test-Locked($path) {
@@ -192,7 +192,7 @@ while ((Test-Path $custom) -and (Get-Date) -lt $deadline) { Start-Sleep 1 }
 Check "it uninstalls from there" (-not (Test-Path $custom))
 
 # A folder that already has files in it is refused.
-$busy = Join-Path $top 'Busy\Nectarlink'
+$busy = Join-Path $top 'Busy\Cloud Link'
 New-Item -ItemType Directory -Force $busy | Out-Null
 Set-Content (Join-Path $busy 'someone-elses.txt') 'x'
 $run = Start-Process $Setup -ArgumentList "/S /ADMINONLY=1 /D=$busy" -Wait -PassThru

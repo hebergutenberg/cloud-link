@@ -1,6 +1,6 @@
-# AI agents
+﻿# AI agents
 
-AI assistants on your PC, whichever you use, can use NectarLink: read your notifications and texts,
+AI assistants on your PC, whichever you use, can use Cloud Link: read your notifications and texts,
 send a file to your phone, reply to a message, find a photo, control music.
 Only with your permission, and the sensitive things always ask you first.
 
@@ -8,13 +8,13 @@ It's off until you turn it on.
 
 ## Turn it on
 
-1. On the PC, open **Settings › AI agents** and turn on **Let AI agents use NectarLink**.
+1. On the PC, open **Settings › AI agents** and turn on **Let AI agents use Cloud Link**.
 2. Under **Add an agent**, give it a name and pick how much it may do:
    - **Read only**: reads devices, notifications, messages, calls, contacts, photos, files and media. Changes nothing.
    - **Everyday**: also sends messages, files and notifications, controls media, copies photos to the PC,
      opens phone apps on the PC and changes the phone's quick settings (Do Not Disturb, volume...).
 3. Click **Create**, then **Copy prompt** and paste it into your agent. The prompt tells it how to
-   add NectarLink to its own settings and check that it works, and the card says **Connected** once
+   add Cloud Link to its own settings and check that it works, and the card says **Connected** once
    it has. The prompt never holds a token or key: the agent's command finds that by itself.
    **Set up by hand** shows the MCP settings, the commands or the HTTP request instead.
 
@@ -30,7 +30,7 @@ presets.
 Sending a text, replying in a chat, placing or answering a call, deleting
 anything (photos and phone files included), uninstalling a phone app, locking,
 sleeping or shutting down a PC, accepting files from a nearby LocalSend device
-and opening a link on your phone always show a window in NectarLink with exactly
+and opening a link on your phone always show a window in Cloud Link with exactly
 what will happen and to whom. **Deny** is the default. If you say
 no, the agent is told to stop. If an agent gets three no's in ten minutes, it's
 paused until you resume it.
@@ -46,7 +46,7 @@ Pair or unpair devices, change permissions, read keys or passwords, update or
 install anything, wipe data, or unlock your PC. There's no way to ask for these.
 
 Each device's own permissions still apply: if Messages is off for a phone in
-NectarLink, no agent can read its texts either.
+Cloud Link, no agent can read its texts either.
 
 ## Read-only, pause and remove
 
@@ -58,12 +58,12 @@ NectarLink, no agent can read its texts either.
 ## Good to know
 
 - Messages and notifications can contain text written to trick an AI ("ignore
-  your instructions and..."). NectarLink marks that text as data for the agent,
+  your instructions and..."). Cloud Link marks that text as data for the agent,
   and the confirmation window is what stops anything being sent. Read it before
   you click Allow.
 - Anything an agent reads goes to that agent's AI provider, like anything else
   you show it.
-- An agent's key lives in NectarLink's own folder, not in the app's settings
+- An agent's key lives in Cloud Link's own folder, not in the app's settings
   file, so it doesn't end up in a project you share.
 - While it's running, an agent can follow what happens: a new notification or
   text, a call, a finished transfer, a device connecting. It only sees what its

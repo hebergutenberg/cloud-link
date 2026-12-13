@@ -66,7 +66,7 @@ Name "${DISPLAY}"
 OutFile "${OUTFILE}"
 ; Elevates itself only when it installs (see .onInit).
 RequestExecutionLevel user
-InstallDir "$PROGRAMFILES64\${APP}"
+InstallDir "$PROGRAMFILES64\Cloud Link"
 InstallDirRegKey HKLM "Software\${APP}" "InstallDir"
 Icon "${ICON}"
 UninstallIcon "${ICON}"
@@ -593,7 +593,8 @@ Section "Uninstall"
   ; anywhere with /D): never everything in, say, C:\. What the camera
   ; service still has loaded goes at the next restart.
   ${GetFileName} "$INSTDIR" $0
-  ${If} $0 == "${APP}"
+  ${If} $0 == "Cloud Link"
+  ${OrIf} $0 == "${APP}"
     !insertmacro MoveAsideCameraFiles
     RMDir /r /REBOOTOK "$INSTDIR"
   ${Else}

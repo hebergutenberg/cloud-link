@@ -1,6 +1,6 @@
-# Cameras and Audio
+﻿# Cameras and Audio
 
-NectarLink lets your PC use your phone's cameras and audio hardware in five ways: streaming your phone's camera as a Windows webcam (`NectarLink Webcam`), snapping photos or scanning documents straight into your PC clipboard (**Continuity Camera**), playing your PC's system audio through your phone (**Phone as speaker**), using your phone's microphone on the PC (**Phone as microphone**), and recording voice notes on your phone that land automatically on your PC (**Voice recorder**).
+Cloud Link lets your PC use your phone's cameras and audio hardware in five ways: streaming your phone's camera as a Windows webcam (`Cloud Link Webcam`), snapping photos or scanning documents straight into your PC clipboard (**Continuity Camera**), playing your PC's system audio through your phone (**Phone as speaker**), using your phone's microphone on the PC (**Phone as microphone**), and recording voice notes on your phone that land automatically on your PC (**Voice recorder**).
 
 <p align="center">
   <img src="images/webcam-live.png" alt="Camera and Audio settings on Windows showing a live webcam preview from the phone" width="760">
@@ -24,15 +24,15 @@ Your phone's main camera sensor offers much better optics and low-light quality 
 
 #### One-Time Virtual Camera Add-On Setup
 
-You can preview your phone's camera inside NectarLink's **Settings › Camera** immediately. To make **NectarLink Webcam** appear as a camera in other apps, set up the add-on:
+You can preview your phone's camera inside Cloud Link's **Settings › Camera** immediately. To make **Cloud Link Webcam** appear as a camera in other apps, set up the add-on:
 
 1. On your PC, open **Settings › Camera**.
 2. Next to **Virtual camera add-on**, click **Set up** and approve the Windows User Account Control (UAC) administrator prompt.
 3. The add-on status changes to **Ready** when the camera registers. Click **Remove** to unregister it.
 
-On Windows 11 the camera is a Media Foundation virtual camera and offers up to 4K. Windows 10 has no virtual cameras, so there NectarLink Webcam is a DirectShow camera at 720p or 1080p: it shows in apps that list cameras through DirectShow, and only in 64-bit apps. 32-bit apps don't see it, and an app that only looks for Media Foundation cameras won't either.
+On Windows 11 the camera is a Media Foundation virtual camera and offers up to 4K. Windows 10 has no virtual cameras, so there Cloud Link Webcam is a DirectShow camera at 720p or 1080p: it shows in apps that list cameras through DirectShow, and only in 64-bit apps. 32-bit apps don't see it, and an app that only looks for Media Foundation cameras won't either.
 
-On a Mac, the add-on is the **NectarLink Webcam** camera extension inside NectarLink.app. Install NectarLink in the Applications folder, click **Set up**, then turn on **NectarLink Webcam** in **System Settings › General › Login Items & Extensions › Camera Extensions** (**Open System Settings** takes you there). macOS only installs a camera extension from an app signed with an Apple Developer ID. The Mac preview isn't signed yet, so until it is, the row says so and **Set up** stays greyed out.
+On a Mac, the add-on is the **Cloud Link Webcam** camera extension inside Cloud Link.app. Install Cloud Link in the Applications folder, click **Set up**, then turn on **Cloud Link Webcam** in **System Settings › General › Login Items & Extensions › Camera Extensions** (**Open System Settings** takes you there). macOS only installs a camera extension from an app signed with an Apple Developer ID. The Mac preview isn't signed yet, so until it is, the row says so and **Set up** stays greyed out.
 
 #### Starting and Controlling the Webcam Stream
 
@@ -40,7 +40,7 @@ On a Mac, the add-on is the **NectarLink Webcam** camera extension inside Nectar
    - **From your phone**: Tap **Webcam** on the Android Home screen and tap **Start webcam**.
    - **From your PC**: Open **Settings › Camera** (or click the webcam control on Home) and click **Start webcam**. For your privacy, **starting the webcam from the PC posts a confirmation request on your phone** (`<PC> wants to use your camera`) so your phone's camera never opens without your consent on the phone. To skip the tap for a PC you trust, turn on **Start the camera and microphone without asking** on that PC's page in the phone's **Settings › Your devices** (`Elevated`; off by default). Its webcam and microphone requests then start right away, even with the phone locked, and the **Stop** notification and Android's camera dot still show.
 2. While streaming, you can adjust the webcam from either your phone or your PC:
-   - **Source** (`Settings › Camera` on PC): Choose what feeds **NectarLink Webcam**:
+   - **Source** (`Settings › Camera` on PC): Choose what feeds **Cloud Link Webcam**:
      - **Camera**: Your phone's back or front camera (default).
      - **Phone screen**: Your phone's screen, as screen mirroring shows it (shown when **Webcam** and **Screen mirroring** are both on for that phone). If a mirror window is already open for that phone, the webcam uses it without asking on the phone again, and stopping the webcam leaves the window open. Otherwise the phone asks you to share its screen, as it does for mirroring. Opening a mirror window later moves the webcam onto that window.
      - **Video file**: Loops a local video file from your PC (Windows).
@@ -50,11 +50,11 @@ On a Mac, the add-on is the **NectarLink Webcam** camera extension inside Nectar
    - **Zoom** (**Camera** source only): Tap `1x` or `2x` presets or drag the continuous zoom slider on your phone.
    - **Flashlight (Torch)** (**Camera** source only): Toggle the rear LED flash on or off for fill lighting.
    - **Mirror image**: Horizontally flip the video feed in PC **Settings › Camera**.
-3. Open your video conferencing app and select **NectarLink Webcam** as your camera.
+3. Open your video conferencing app and select **Cloud Link Webcam** as your camera.
 
 #### The Camera in Its Own Window
 
-To see the camera bigger than the preview on Home, click **Open in a window** (the small window icon) on the **Phone as webcam** tile or on the webcam card on Home. The window shows the same picture apps get from **NectarLink Webcam**, so a video call keeps its camera while the window is open.
+To see the camera bigger than the preview on Home, click **Open in a window** (the small window icon) on the **Phone as webcam** tile or on the webcam card on Home. The window shows the same picture apps get from **Cloud Link Webcam**, so a video call keeps its camera while the window is open.
 
 - Drag the picture to move the window, and drag its edges to resize it. It keeps the picture's shape.
 - Point at the window to show its buttons: switch between the front and back cameras, turn the picture a quarter (`Ctrl+R`; only the window turns, not what apps see), keep it on top (on by default), minimize it, and close it. On macOS there's no minimize button.
@@ -73,10 +73,10 @@ When you need to insert a photo of a physical object, whiteboard, or multi-corne
 3. **In Photo mode**: Frame your shot, tap **Capture photo**, inspect the preview, and tap **Use photo** (or **Retake**).
 4. **In Scan mode**:
    - Capture the page or receipt.
-   - Drag the four corner handles (**Adjust corners**) to match the edges of the document. NectarLink corrects the perspective geometry into a flat rectangle.
+   - Drag the four corner handles (**Adjust corners**) to match the edges of the document. Cloud Link corrects the perspective geometry into a flat rectangle.
    - Toggle **Enhance document** to apply high-contrast black-and-white document enhancement for crisp, readable text.
    - Tap **Send scan**.
-5. The captured photo or enhanced scan arrives on your PC in the folder chosen in **Settings › Files › Save received files in** (`Downloads\Nectarlink` by default) and is automatically placed onto your Windows clipboard so you can press `Ctrl+V` straight into Word, Notion, Slack, email, or any image editor.
+5. The captured photo or enhanced scan arrives on your PC in the folder chosen in **Settings › Files › Save received files in** (`Downloads\Cloud Link` by default) and is automatically placed onto your Windows clipboard so you can press `Ctrl+V` straight into Word, Notion, Slack, email, or any image editor.
 
 ### 3. Phone as Speaker: Listening to PC Audio on Your Phone
 
@@ -93,7 +93,7 @@ If your desktop PC lacks speakers, or you want to walk around the room while lis
 2. Both switches stay synchronized in real time. Your PC captures system playback via Windows WASAPI loopback and streams it as uncompressed 16-bit PCM in small QUIC datagrams. The phone plays it through a regular media `AudioTrack`, so its own speaker tuning and sound effects still apply, and keeps about 40 ms buffered to absorb Wi-Fi jitter.
    - Audio goes to the phone that turned **Use phone as speaker** on. When you turn it on from the PC, it goes to the first connected phone.
    - On Linux, the PC records its sound with `parec` (in `pulseaudio-utils`) or `pw-record` (in `pipewire-bin`). If neither works, **Phone as speaker** turns off and the PC says what to install. The Connection Doctor checks for them too.
-   - On Windows, your PC's own speakers go quiet while the phone plays its sound, so you don't hear it twice, and come back as they were when it stops, when the phone disconnects or when NectarLink quits. If NectarLink crashes meanwhile, they come back at its next start. Speakers you had muted stay muted. Turn off **Mute this PC while a phone plays its sound** in **Settings › Sound and media** to keep both playing. While NectarLink plays your phone's sound or a call on the PC, the PC's speakers stay on.
+   - On Windows, your PC's own speakers go quiet while the phone plays its sound, so you don't hear it twice, and come back as they were when it stops, when the phone disconnects or when Cloud Link quits. If Cloud Link crashes meanwhile, they come back at its next start. Speakers you had muted stay muted. Turn off **Mute this PC while a phone plays its sound** in **Settings › Sound and media** to keep both playing. While Cloud Link plays your phone's sound or a call on the PC, the PC's speakers stay on.
 3. From the **PC audio** card on your phone (or in `Deck`), you can also adjust your PC's master volume slider, toggle mute, and switch between your PC's connected audio output devices.
 
 #### The other way: your phone's sound on the PC
@@ -115,8 +115,8 @@ Your phone's microphone can stand in for a PC microphone in calls, recordings an
 1. On the PC, open **Settings › Sound and media** and click **Start** next to **Phone as microphone**.
 2. On the phone, tap **Start** in the notification that asks. With **Start the camera and microphone without asking** on for that PC on its page in the phone's **Settings › Your devices** (`Elevated`), it starts right away. While it's on, the phone shows a notification with **Stop**.
 3. Pick the phone in the app that should hear it:
-   - **On Windows**, NectarLink doesn't add a microphone of its own yet. It plays the phone's sound into an output, and with no virtual audio cable that output is your speakers, so other apps don't see a new microphone. Install a virtual audio cable such as [VB-CABLE](https://vb-audio.com/Cable/) and restart the PC if its installer asks. NectarLink then plays into **CABLE Input** by itself, unless you picked another output under **Output**. In Zoom, Teams, Discord, OBS or Windows' **Settings › System › Sound › Input**, choose **CABLE Output** as the microphone. **Phone as microphone** says which output it plays into.
-   - **On Linux**, NectarLink adds a microphone named after your phone (`<phone> (NectarLink)`) through PipeWire or PulseAudio while it's on. Pick it in your app or in your desktop's sound settings.
+   - **On Windows**, Cloud Link doesn't add a microphone of its own yet. It plays the phone's sound into an output, and with no virtual audio cable that output is your speakers, so other apps don't see a new microphone. Install a virtual audio cable such as [VB-CABLE](https://vb-audio.com/Cable/) and restart the PC if its installer asks. Cloud Link then plays into **CABLE Input** by itself, unless you picked another output under **Output**. In Zoom, Teams, Discord, OBS or Windows' **Settings › System › Sound › Input**, choose **CABLE Output** as the microphone. **Phone as microphone** says which output it plays into.
+   - **On Linux**, Cloud Link adds a microphone named after your phone (`<phone> (Cloud Link)`) through PipeWire or PulseAudio while it's on. Pick it in your app or in your desktop's sound settings.
 4. Use **Microphone volume** to make it louder or quieter, and **Stop** on the PC or the phone to end it.
 
 ### 5. Voice Recorder: Record on Phone, Save on PC
@@ -127,9 +127,9 @@ Use your phone's microphone to record voice notes, interviews, or meeting memos 
 2. While recording, a live level meter shows your microphone input, and recording continues cleanly in a foreground service even if you turn your phone's screen off.
 3. Tap **Pause** and **Resume** as needed. To flag an important moment while recording, type an optional label and tap **Add marker** to record a timestamped marker.
 4. When you finish and tap **Send**:
-   - If your PC is online, the recording transfers immediately and lands in your chosen recordings folder (`Downloads\Nectarlink` or `Documents\Nectarlink Recordings` by default).
+   - If your PC is online, the recording transfers immediately and lands in your chosen recordings folder (`Downloads\Cloud Link` or `Documents\Cloud Link Recordings` by default).
    - If you chose **MP3**, **WAV**, or **FLAC** in PC **Settings › Files › Voice recordings** (instead of the default **M4A**), your PC automatically converts the audio file upon arrival.
-   - If you added markers during the recording, NectarLink writes a companion `<filename>.markers.txt` file right beside the audio file listing every marker's timestamp and label.
+   - If you added markers during the recording, Cloud Link writes a companion `<filename>.markers.txt` file right beside the audio file listing every marker's timestamp and label.
    - If your PC is offline when you finish recording, the voice note stays saved on your phone and is sent automatically as soon as your PC reconnects.
 
 ## What the Options Do
@@ -139,21 +139,21 @@ Use your phone's microphone to record voice notes, interviews, or meeting memos 
 - **Media during calls** (`Settings › Calls` on PC, default: **Pause**): Pauses PC media, lowers this PC's volume, or does nothing while your phone rings or is in a call, and puts it back when the call ends. **Not for calls my phone keeps quiet** (default: **On**) leaves it alone while a call rings that Do Not Disturb, vibrate or silent keeps quiet on the phone.
 - **Phone as microphone** (`Settings › Sound and media` on PC): **Start** asks the phone for its microphone. **Output** picks where its sound plays: a virtual audio cable's input (picked by itself when there is one), or speakers to listen in.
 - **Microphone volume** (`Settings › Sound and media` on PC): How loud the phone's microphone plays. Phones come in quieter than a headset, so it starts at 150%.
-- **Virtual camera add-on** (`Settings › Camera` on PC): Registers or removes the `NectarLink Webcam` virtual camera on Windows (Media Foundation on Windows 11, DirectShow on Windows 10), or on a Mac installs or removes the `NectarLink Webcam` camera extension (needs a signed copy of NectarLink).
-- **Source** (`Settings › Camera` on PC, default: **Camera**): Picks what streams to `NectarLink Webcam`: **Camera**, **Phone screen** (when **Screen mirroring** is on for the selected phone), **Video file** (Windows), or **PC window** (Windows and Linux X11).
+- **Virtual camera add-on** (`Settings › Camera` on PC): Registers or removes the `Cloud Link Webcam` virtual camera on Windows (Media Foundation on Windows 11, DirectShow on Windows 10), or on a Mac installs or removes the `Cloud Link Webcam` camera extension (needs a signed copy of Cloud Link).
+- **Source** (`Settings › Camera` on PC, default: **Camera**): Picks what streams to `Cloud Link Webcam`: **Camera**, **Phone screen** (when **Screen mirroring** is on for the selected phone), **Video file** (Windows), or **PC window** (Windows and Linux X11).
 - **Phone** (`Settings › Camera` on PC, shown when multiple phones are paired and a phone source is selected): Selects which paired phone is used for the webcam.
 - **Camera** (`Settings › Camera` on PC, default: **Back**, shown for **Camera** source): Selects the **Back** or **Front** phone lens.
 - **Video file** (`Settings › Camera` on PC, shown for **Video file** source): Picks the local video file to loop into the webcam.
 - **Window** (`Settings › Camera` on PC, shown for **PC window** source): Picks an open desktop window to stream, with a **Refresh** button to update the list.
 - **Mirror image** (`Settings › Camera` on PC, default: **Off**): Flips the webcam video horizontally.
 - **Resolution** (`Settings › Camera` on PC, default: **720p**): Selects **720p**, **1080p**, or **4K** (`2160p`) webcam output.
-- **Voice recordings** (`Settings › Files` on PC, default format: **M4A**): Sets the destination folder (**Choose folder** / **Reset**; a folder that can't take files isn't saved, and NectarLink says why) and output format (**M4A**, **MP3**, **WAV**, or **FLAC**) for incoming voice recordings.
+- **Voice recordings** (`Settings › Files` on PC, default format: **M4A**): Sets the destination folder (**Choose folder** / **Reset**; a folder that can't take files isn't saved, and Cloud Link says why) and output format (**M4A**, **MP3**, **WAV**, or **FLAC**) for incoming voice recordings.
 - **Take photo / Scan document shortcuts** (`Settings › Shortcuts and rules` on PC, defaults: `Ctrl+Alt+C` and `Ctrl+Alt+D`): Global Windows hotkeys for Continuity Camera.
 
 ## Data and Privacy
 
-- **Explicit camera consent on the phone**: A paired PC can never open your phone's camera unless you allowed it. Whenever you click **Start webcam** or trigger **Continuity Camera** from the PC, your phone displays a notification requiring a physical tap on the phone before the camera opens, unless you turned on **Start the camera and microphone without asking** for that PC (webcam and microphone only). While streaming, Android's green camera privacy indicator and NectarLink's persistent **Streaming camera to `<PC>`** notification remain visible on your phone with a one-tap **Stop** button.
-- **Shared memory isolation**: On Windows, decoded webcam frames are passed to the Media Foundation virtual camera DLL through a logon-session-scoped shared memory ring buffer (`Local\NectarlinkVirtualCamera_v2`) with strict atomic bounds checking (`MAX_WIDTH = 3840`, `MAX_HEIGHT = 2160`) so other Windows user accounts cannot read the feed.
+- **Explicit camera consent on the phone**: A paired PC can never open your phone's camera unless you allowed it. Whenever you click **Start webcam** or trigger **Continuity Camera** from the PC, your phone displays a notification requiring a physical tap on the phone before the camera opens, unless you turned on **Start the camera and microphone without asking** for that PC (webcam and microphone only). While streaming, Android's green camera privacy indicator and Cloud Link's persistent **Streaming camera to `<PC>`** notification remain visible on your phone with a one-tap **Stop** button.
+- **Shared memory isolation**: On Windows, decoded webcam frames are passed to the Media Foundation virtual camera DLL through a logon-session-scoped shared memory ring buffer (`Local\Cloud LinkVirtualCamera_v2`) with strict atomic bounds checking (`MAX_WIDTH = 3840`, `MAX_HEIGHT = 2160`) so other Windows user accounts cannot read the feed.
 - **Temporary camera cache**: Temporary Continuity Camera captures on the phone are stored in the app's private cache and deleted automatically within 24 hours (or immediately via **Settings › Storage and privacy › Photo thumbnails & camera cache › Clear**).
 
 ## Limits
@@ -161,5 +161,5 @@ Use your phone's microphone to record voice notes, interviews, or meeting memos 
 - **4K Webcam Hardware Support**: 4K (`3840 x 2160`) webcam streaming requires a phone camera sensor and hardware encoder that support 4K 30 fps output, plus sufficient Wi-Fi or USB bandwidth. If a phone camera only supports up to 1080p, it streams at its highest supported resolution.
 - **8-Bit SDR Webcam Pipeline**: The webcam pipeline uses 8-bit SDR color (`NV12` / `RGB32` Media Foundation media types) for broad compatibility across Zoom, Teams, Meet, Chrome, and OBS; 10-bit HDR video is not used.
 - **Platform availability for local webcam sources**: **Video file** works on Windows (via Media Foundation), not on Linux or macOS. **PC window** works on Windows and Linux X11 sessions (not Wayland or macOS yet). Individual browser tab capture is not built in; share the browser window with **PC window** instead.
-- Windows asks for administrator approval when you register or remove the virtual camera add-on. The preview inside NectarLink runs with standard user permissions.
+- Windows asks for administrator approval when you register or remove the virtual camera add-on. The preview inside Cloud Link runs with standard user permissions.
 - **Continuity Camera Request Expiry**: If you trigger **Take photo** or **Scan document** while your phone is offline, the queued request expires after **2 minutes** so your phone does not unexpectedly prompt for a photo hours later.

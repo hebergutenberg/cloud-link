@@ -259,7 +259,7 @@ pub enum Outcome {
 /// asked to (#102).
 #[cfg(windows)]
 pub fn has_desktop_shortcut() -> bool {
-    crate::platform::shortcut::public_desktop_dir().is_some_and(|dir| dir.join("NectarLink.lnk").is_file())
+    crate::platform::shortcut::public_desktop_dir().is_some_and(|dir| dir.join("Cloud Link.lnk").is_file())
 }
 
 #[cfg(not(windows))]
@@ -465,8 +465,8 @@ pub fn received_folder_label() -> String {
     let chosen = user_data_dir().and_then(|data| crate::settings::Settings::load(&data).received_folder);
     match chosen.filter(|dir| !dir.as_os_str().is_empty()) {
         Some(dir) => crate::core_host::folder_label(&dir),
-        None if cfg!(windows) => "Downloads\\Nectarlink".into(),
-        None => "Downloads/Nectarlink".into(),
+        None if cfg!(windows) => "Downloads\\Cloud Link".into(),
+        None => "Downloads/Cloud Link".into(),
     }
 }
 
