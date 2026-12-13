@@ -1,34 +1,12 @@
-# Security policy
+# Política de Segurança — Cloud Link
 
-NectarLink handles sensitive data such as notifications, messages, one-time
-codes and files, so security reports are taken seriously.
+O **Cloud Link** prioriza a segurança e a privacidade local-first de ponta a ponta.
 
-## Reporting a vulnerability
+## Arquitetura de segurança
+- **Criptografia ponta a ponta (TLS 1.3 + QUIC)** com chaves `Ed25519` geradas localmente em cada dispositivo.
+- **Zero telemetria:** nenhum dado pessoal, arquivo ou relatório é enviado sem sua ação explícita.
+- **Atualizações assinadas:** todas as atualizações automáticas são verificadas por `SHA-256`, `Ed25519` e `ML-DSA-65`.
 
-**Please don't open a public issue for security problems.**
-
-Report privately through GitHub's private vulnerability reporting: open the
-repository's **Security** tab and choose **Report a vulnerability**.
-
-If you can't use GitHub, email **security@nectarlink.org** instead.
-
-Please include:
-
-- what the issue is and its impact,
-- steps to reproduce, or a proof of concept,
-- the affected versions (desktop app, Android app, and your Windows, Linux,
-  macOS and Android versions).
-
-## What to expect
-
-- An acknowledgement within 7 days.
-- Updates as the issue is investigated and fixed.
-- Credit in the release notes once a fix ships, if you'd like it.
-
-Please give us a reasonable amount of time to release a fix before disclosing
-the issue publicly.
-
-## Supported versions
-
-Security fixes go into the latest release. Both apps update themselves from
-GitHub Releases, so keeping **Check for updates** on is the way to get them.
+## Como reportar vulnerabilidades
+Caso encontre qualquer falha de segurança, abra um reporte privado em:
+https://github.com/hebergutenberg/cloud-link/security/advisories/new
